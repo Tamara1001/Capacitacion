@@ -13,6 +13,10 @@ Es una demo propia, pensada como base para producir simuladores de capacitación
 - **Pensado para clientes:** dos modos (guiado y evaluación), reporte final y adaptación automática de calidad gráfica en la web.
 - **Documentación completa** del proceso en [`.agents/`](.agents/README.md): brief, decisiones, procedimiento, arquitectura, diseño, assets y roadmap.
 
+<p align="center">
+  <img src="docs/capturas/bomba.webp" alt="La bomba centrífuga, paso 5 de 7" width="100%" />
+</p>
+
 ## Qué se practica
 Un recorrido de 5 a 10 minutos por la secuencia basada en OSHA 29 CFR 1910.147, simplificada pero correcta:
 
