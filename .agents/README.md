@@ -9,6 +9,7 @@ Esta carpeta es la **fuente de verdad** del proyecto *Simulador LOTO* (bloqueo y
 | 1 | [BRIEF.md](BRIEF.md) | Visión, público, alcance de la v1 y lo que **no** entra. |
 | 2 | [DECISIONS.md](DECISIONS.md) | Registro de decisiones tomadas con la dueña del proyecto (no re-discutir sin motivo). |
 | 3 | [PROCEDURE.md](PROCEDURE.md) | Guion completo del procedimiento LOTO de la demo, paso a paso, con acciones, errores y feedback. |
+| 3b | [PROCEDURE_V2.md](PROCEDURE_V2.md) | Guion nuevo de la fase F1, con norma argentina. **Propuesta sin validar**: todavía no está implementado. |
 | 4 | [ARCHITECTURE.md](ARCHITECTURE.md) | Sistemas de runtime, flujo de datos, preparación para VR. |
 | 5 | [STRUCTURE.md](STRUCTURE.md) | Estructura de carpetas, escenas, assemblies, naming de assets. |
 | 6 | [CODESTYLE.md](CODESTYLE.md) | Convenciones de C#, Unity y commits. |

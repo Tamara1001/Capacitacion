@@ -79,7 +79,10 @@ Fases y motivos en [AUDIT_V2.md](AUDIT_V2.md); decisiones en [DECISIONS.md](DECI
 - [ ] Volver a generar y probar la build web
 
 ### Siguientes
-- [ ] F1 — Procedimiento v2 (guion nuevo, con norma argentina y validado por un especialista)
+- [ ] F1 — Procedimiento v2
+  - [x] Guion escrito, con norma argentina: [PROCEDURE_V2.md](PROCEDURE_V2.md)
+  - [ ] Validarlo con un profesional de higiene y seguridad (preguntas en §5) y resolver lo marcado "a confirmar" (§4.2)
+  - [ ] Implementarlo con el arte actual: código, datos, escena y tests (§6)
 - [ ] F2 en adelante: ver AUDIT_V2.md §3
 
 ## Backlog v2+
