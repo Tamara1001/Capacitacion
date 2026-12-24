@@ -75,16 +75,18 @@ Fases y motivos en [AUDIT_V2.md](AUDIT_V2.md); decisiones en [DECISIONS.md](DECI
 - [x] Tests de movimiento estables
 - [x] PumpRoom con prefabs; el constructor viejo ya no puede pisarla
 - [ ] CI: correr los tests en cada push
-- [ ] Limpiar paquetes y ejemplos de TMP que no se usan (`com.unity.ai.assistant` es el que da el MCP de Unity: decidir si se queda)
+- [ ] Limpiar paquetes y ejemplos de TMP que no se usan (`com.unity.ai.assistant` es el que da el MCP de Unity: decidir si se queda. Con él, una corrida de tests en batch llegó a 16 GB de memoria; sin él, unos 5 GB sumando los procesos auxiliares)
 - [ ] Volver a generar y probar la build web
 
 ### Siguientes
-- [ ] F1 — Procedimiento v2
-  - [x] Guion escrito, con norma argentina: [PROCEDURE_V2.md](PROCEDURE_V2.md)
+- [x] F1 — Procedimiento v2 (2026-12-24): 53 tests Play Mode y 29 Edit Mode
+  - [x] Guion escrito, con norma argentina: [PROCEDURE.md](PROCEDURE.md)
   - [x] Guion aprobado por la dueña para la demo (2026-12-24)
-  - [ ] Aviso visible "demostración, no certifica" en el inicio y el reporte
+  - [x] Aviso visible "demostración, no certifica" en el inicio y el reporte
   - Sólo si se vende una capacitación real: revisión de un profesional de higiene y seguridad (preguntas en §5) y resolver lo marcado "a confirmar" (§4.2)
-  - [ ] Implementarlo con el arte actual: código, datos, escena y tests (§6)
+  - [x] Implementado con arte provisorio: código, datos, escena y tests. Diferencias con el guion en su §6
+  - [ ] Jugarlo a mano de punta a punta: los tests no juzgan ritmo, sonido ni claridad
+  - [ ] Volver a generar la build web (la publicable sigue siendo la v1)
 - [ ] F2 en adelante: ver AUDIT_V2.md §3
 
 ## Backlog v2+

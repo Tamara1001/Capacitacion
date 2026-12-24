@@ -1,6 +1,7 @@
 # REFERENCES — Fuentes y material de referencia
 
 ## Normativa y procedimiento
+- **Argentina (referencia principal):** normas leídas y pendientes de confirmar en [PROCEDURE.md](PROCEDURE.md) §4, con sus enlaces.
 - OSHA 29 CFR 1910.147 — *The control of hazardous energy (lockout/tagout)*: https://www.osha.gov/control-hazardous-energy
 - OSHA eTool / tutorial interactivo de control de energías peligrosas (incluye perforación y servicios de pozos de petróleo y gas): https://www.osha.gov/etools/lockout-tagout
 - Procedimiento paso a paso (base del guion): https://industriakit.com/blog/procedimiento-loto-paso-a-paso.html

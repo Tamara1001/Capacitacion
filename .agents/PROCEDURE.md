@@ -1,7 +1,7 @@
-# PROCEDURE V2 — Guion del procedimiento LOTO (Bomba P-101)
+# PROCEDURE — Guion del procedimiento LOTO (Bomba P-101)
 
-Estado: **aprobado para la demo** por la dueña del proyecto (2026-12-24), sin implementar todavía. No lo revisó un profesional de higiene y seguridad: hace falta antes de usarlo en una capacitación real (§5).
-Hasta que se implemente, lo que hace el simulador es lo que dice [PROCEDURE.md](PROCEDURE.md).
+Estado: **aprobado para la demo** por la dueña del proyecto (2026-12-24) e implementado en el simulador. No lo revisó un profesional de higiene y seguridad: hace falta antes de usarlo en una capacitación real (§5).
+Los datos salen de `ProcedureDataBuilder.cs`: si cambia una tabla de acá, se cambia ahí y se regenera. Lo que el simulador hace distinto está en §6. El guion v1 quedó en el historial de git.
 
 Resuelve los hallazgos R1 a R9 de [AUDIT_V2.md](AUDIT_V2.md) con las decisiones de [DECISIONS.md](DECISIONS.md) (sección V2). Marcas usadas:
 - **[N]**: lo pide una norma argentina leída en su fuente oficial (§4).
@@ -259,7 +259,7 @@ Regla de la dueña: chorro, chispa y corte a negro con explicación; **sin herid
 
 | Causa | Antes del corte | Texto |
 |---|---|---|
-| Hay presión | Chorro corto en la junta | "Aflojaste la carcasa con presión adentro. El agua sale con fuerza y arrastra piezas. Cerrá las válvulas, bloquealas y purgá hasta 0 bar." |
+| Hay presión | Chorro corto en la junta | "Ibas a abrir la bomba con presión adentro. El agua sale con fuerza y arrastra piezas. Cerrá las válvulas, bloquealas y purgá hasta 0 bar." |
 | DS-101 sin abrir o sin candado | El eje empieza a girar | "La bomba podía arrancar con tus manos adentro. Abrí DS-101 y ponele tu candado." |
 | Válvulas sin candado | Se mueve la palanca de V-101 | "Cualquiera podía abrir la válvula mientras trabajabas. Bloqueá las dos." |
 | Sólo faltan comprobaciones | Nada | "Parecía seguro, pero no lo comprobaste. Probá el arranque, medí la tensión y confirmá 0 bar." |
@@ -376,41 +376,8 @@ Consultada el 2026-12-24 en argentina.gob.ar y en publicaciones de la SRT. No es
 
 ---
 
-## 6. Qué habría que cambiar después
-Nada de esto está implementado. Orden sugerido: motor, datos, evaluación, escena y tests en cada etapa.
-
-### 6.1 Código
-| Archivo | Cambio |
-|---|---|
-| `Procedure/TaskCondition.cs`, `IWorldState.cs`, `ProcedureRunner.cs` | Agregar `CheckValid` y `HandsPpe` al **final** de `ConditionKind`, para no romper los assets guardados. |
-| `Devices/IsolationMonitor.cs` | Guardar cada comprobación por punto, con su invalidación. Reemplazar `IsVerified` por la habilitación de S6, que informe **qué** falta. Hoy sólo cuenta comprobaciones con los tres puntos bloqueados: con el orden nuevo rechazaría las eléctricas. |
-| `Procedure/ProcedureProgress.cs` | Sin cambios si las comprobaciones son estado. **No** usar `HoldUntilFlag` con condiciones `Signal`: al limpiarse las señales se reabrirían solas. |
-| `Devices/ToggleDevice.cs`, `Device.cs`, `LotoSocket.cs` | Intentar mover un mando bloqueado registra la comprobación. Hoy el mismo click con la mano vacía **retira** un dispositivo: hay que separar los dos gestos. |
-| `Devices/PumpCasing.cs` | De una interacción con fundido a la secuencia de 4 acciones, con la habilitación controlada en cada una. |
-| Nuevos en `Devices/` | Detector de tensión con fuente de prueba y bornes, y protector del acoplamiento. |
-| Nuevo en `Interaction/` | EPP de manos (ninguno, eléctrico o mecánico). |
-| `Devices/PumpModel.cs`, `PumpSystem.cs` | Marcha sin succión, marcha con descarga cerrada y su tiempo. |
-| `Devices/ControlStation.cs` | Avisar el intento de START **antes** de arrancar, para `GUARD_MISSING`. |
-| `Evaluation/HazardMonitor.cs`, `MistakeIds.cs` | Reglas nuevas y cambiadas de §2, prioridades de §2.4 y separación entre `PRESSURIZED_BLEED` y `RESTORE_BLEED_OPEN`. Conviene pasar los ids de equipo a datos. |
-| `UI/` | Formularios de permiso, etiqueta y registro; corte a negro con texto. `TagLabel` muestra los datos elegidos. Diseñarlos para que sirvan en un panel del mundo (F3). |
-| Operador (nuevo), `Interaction/DialogueSource.cs`, `DialogueSession.cs` | Reacciones con espera entre frases, desplazamiento a la línea amarilla y diálogos nuevos. Hoy la respuesta a una opción equivocada no se muestra. |
-| `Evaluation/MistakeCatalog.cs` | Cada error admite una sola `TriggerSignal`; `NOTIFY_WRONG` y `NOTIFY_RESTORE_WRONG` pasan a dispararse desde dos diálogos. |
-| `Guidance/`, `Audio/`, efectos | Resaltados nuevos, cavitación, chispa y chorro. |
-
-### 6.2 Datos y escena
-- `ProcedureDataBuilder.cs`: S0 a S8, los 30 errores y los 5 diálogos. Después, regenerar `PROC_LOTO_P101`, los `STEP_*`, `MISTAKES_P101` y los `DLG_*`. El asset de S8 es nuevo y conviene renombrar los que cambian de tema (`STEP_S3_Isolate`, `STEP_S4_Lockout`, `STEP_S6_Verify`, `STEP_S7_Restore`).
-- **Se absorbe:** `DLG_WorkOrder` y el flag `ot.read`, dentro del permiso.
-- `PumpRoom` y prefabs: los elementos nuevos de §1.1, puestos a mano. El arte provisorio alcanza para F1.
-- Etiqueta: cambiar "PELIGRO — NO OPERAR" por "PELIGRO — PROHIBIDO MANIOBRAR".
-
-### 6.3 Tests
-- `ProcedureProgressTests`: una comprobación que pierde validez reabre su tarea, y rehacerla permite seguir.
-- Nuevos de Edit Mode: habilitación del trabajo con cada requisito faltante, y secuencia probar, medir y probar.
-- `PumpModelTests`: marcha sin succión y con descarga cerrada.
-- `PumpRoomTestBase`, `ProcedureWalkthroughTests`: recorrido S0 a S8 sin errores, con 100 puntos.
-- `MistakeCatalogTests`: escenario para los 11 nuevos y revisión de `DEADHEAD`, `RESTORE_BLEED_OPEN`, `PPE_MISSING` y `WORK_WITHOUT_VERIFY`.
-- `UnsafePathTests`: ninguna de las 4 acciones avanza sin habilitación; cerrar la descarga antes de STOP **no** suma error; hacer S4 antes que S3 funciona.
-- Modo evaluación: ni los carteles, ni el operador, ni el corte a negro dicen qué falta.
-
-### 6.4 Documentación
-Al validarse el guion, reemplazar el contenido de `PROCEDURE.md` por éste, y actualizar `DECISIONS.md` (severidades y orden), `ARCHITECTURE.md` (condiciones nuevas) y `REFERENCES.md` (normas de §4).
+## 6. Diferencias entre el guion y el simulador
+- Las palancas se mueven manteniendo apretado el click, no arrastrándolas. El arrastre queda para la versión VR.
+- La cadena se tiende sólo del lado del pasillo: del otro lado está la pared.
+- El protector auditivo, el protector del acoplamiento, los sellos y el detector tienen arte provisorio (F2).
+- `S8.run` se da por hecha al mirar el manómetro y el sello con la bomba en marcha, en cualquier orden.

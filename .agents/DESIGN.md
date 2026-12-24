@@ -46,9 +46,12 @@ Interior ~12 × 9 m, techo 4 m. Contenido:
 | Moverse | WASD | Stick izq. / teleport |
 | Mirar | Mouse | Cabeza |
 | Interactuar / colocar | Click izq. | Gatillo / grip |
+| Mover una palanca, retirar un candado, trabajar en la bomba | Mantener click izq. | Agarrar y mover |
+| Cambiar guantes (eléctrico / mecánico) | G | Tomarlos del cinturón |
+| Formularios y diálogos | 1–5, click para confirmar | Señalar |
 | Seleccionar ítem del kit | 1–4 o rueda | Tomar del cinturón |
 | Guardar ítem en mano | Click der. / R | Soltar en el cinturón |
-| Tablet | Tab (1–3 cambia de pestaña) | Mirar muñeca |
+| Tablet | Tab (1–3 cambia de pestaña, 4 firma el registro) | Mirar muñeca |
 | Diagnóstico de entrada | F3 | — |
 | Mapa de estaciones | T | Teleport |
 | Caminar rápido | Shift | — |
@@ -60,7 +63,7 @@ Nota WebGL: Esc siempre libera el pointer lock del navegador; tratar la pérdida
 - **Fuente:** Inter (OFL) — Semibold para títulos, Regular para cuerpo. Tamaño mínimo 18 px a 1080p.
 - Paneles: fondo grafito translúcido, radio 12 px, padding 16/24, sombra suave. Íconos lineales (Kenney/Lucide estilo).
 - **HUD:** crosshair puntito central; prompt de interacción debajo del crosshair ("Click · Cerrar válvula de descarga V-102"); paso actual arriba a la izquierda (título + n/7); barra del kit abajo centro; toasts arriba centro (verde OK, rojo error, ámbar aviso).
-- **Tablet:** pestañas *Pasos* (checklist con tildes), *Tarjeta LOTO* (tabla de puntos de energía y su estado en vivo), *Orden de trabajo*.
+- **Tablet:** pestañas *Pasos* (checklist con tildes), *Registro de bloqueo* (puntos de energía en vivo, comprobaciones y firma), *Orden de trabajo*.
 - **Menú:** título del simulador, botones *Iniciar (Guiado)*, *Iniciar (Evaluación)*, *Opciones*, *Créditos*. Fondo: vista de la sala.
 - **Briefing:** 3 tarjetas: ¿Qué es LOTO? · Tu tarea (OT-0427) · Controles. Botón "Comenzar".
 - **Reporte:** estado Aprobado/No aprobado, puntaje, tiempo, timeline de los 8 pasos con check/cruz, lista de errores con explicación y referencia al paso; botones *Reintentar* y *Menú*.

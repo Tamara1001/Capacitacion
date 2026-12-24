@@ -71,3 +71,13 @@ Decidido con la dueña del proyecto a partir de [AUDIT_V2.md](AUDIT_V2.md).
 | Repeticiones | Los errores de acción restan cada vez que ocurren; los de estado (EPP, rótulos, avisar) cuentan una sola vez. |
 | Cortar antes | Desde Pausa se puede terminar y ver el reporte: figura como incompleto y nunca aprueba. |
 | Modo evaluación | Los carteles no explican qué falta. |
+
+### Procedimiento v2 (F1)
+| Tema | Decisión |
+|------|----------|
+| Orden | Primero todo lo eléctrico (aislar, bloquear, probar arranque y medir) y después lo hidráulico. Hacerlo al revés no es error. |
+| Comprobaciones | Valen mientras siga puesto el candado del que dependen. Sacarlo invalida sólo las de ese punto. |
+| Descarga cerrada en marcha | Pasa de crítico a **menor** y recién a los 30 s: cerrar la descarga un momento antes de parar es una práctica válida. Sin succión sí es crítico. |
+| EPP | A lo sumo un error por acción, el más grave que no se haya registrado. |
+| Formularios | En guiado un dato equivocado se explica y se corrige; en evaluación se acepta como quedó y va al reporte. |
+| Un click y mantener | Con la mano vacía, un click prueba la palanca bloqueada; mantener apretado mueve palancas o retira el candado. |
