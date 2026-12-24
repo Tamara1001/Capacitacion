@@ -14,7 +14,7 @@ Todos salen de `Blender/scripts/`: una función `@asset` por modelo, que genera 
 | `props_pump.py` | Bomba y motor (`PumpSkid`, `PumpCasing`), acople y su protector, brida, válvula esférica con palanca aparte, purga, manómetro con aguja aparte |
 | `props_electrical.py` | Tablero, seccionador con palanca aparte, botonera, pulsador, piloto, caja de bornes |
 | `props_loto.py` | Candado, etiqueta, bloqueo de válvula, estación LOTO |
-| `props_people.py` | Casco, anteojos, guantes, gorra, protector auditivo y operador |
+| `props_people.py` | Casco, anteojos, guantes, gorra y protector auditivo |
 | `props_room.py` | Cañerías de succión y descarga, chapas de identificación con sus soportes, postes y cadena, caja de repuestos, sello mecánico, muebles, herramientas, portón, luminaria, bandeja, matafuego |
 | `loto_lib.py` | Utilidades: torneado (`lathe`), perfil extruido (`prism`), caño (`tube`), volumen orgánico (`loft`, `capsule`), texto en relieve, tornillos, biseles y exportación |
 
@@ -46,11 +46,17 @@ Formato en repo: `.wav` 44.1 kHz; import en Unity: SFX cortos *Decompress On Loa
 - Fuente: **Inter** (SIL OFL) → TMP SDF con rango Latin + español (á é í ó ú ñ ¿ ¡ ü).
 - Íconos: Kenney Game Icons / UI Pack (CC0) o set propio lineal.
 
+## Personaje (`Art/Characters/`)
+- `CH_Operator.fbx`: el operario de ModelosEmpresas (copia de `Hombre.fbx`), con esqueleto y las animaciones Idle_Neutral y Walk. Está fuera de `Art/Models` porque `ModelImportPostprocessor` les quita la animación a los de ahí.
+- El FBX trae otras ropas y tres caras encimadas: en `PF_Operator` sólo quedan las piezas `Worker_*` con **una** cara (`Worker_Face`).
+- Colores: `T_OperatorPalette`, un casillero por zona (piel, chaleco, casco…). Para otro uniforme alcanza con cambiar la paleta.
+
 ## Registro de licencias
 | Asset | Autor / Fuente | Licencia | URL | Usado en |
 |-------|----------------|----------|-----|----------|
 | Barlow (Regular/SemiBold/Bold) | The Barlow Project Authors | SIL OFL 1.1 | https://github.com/jpt/barlow | UI (TMP SDF en `UI/Fonts`). Reemplaza a Inter |
 | Kenney Impact Sounds / Interface Sounds | Kenney | CC0 | https://kenney.nl | SFX y UI en `Audio/SFX`, `Audio/UI` |
+| Operador (`CH_Operator`) | Malla del proyecto Metaverso (propia); esqueleto y animaciones de Quaternius | CC0 | https://quaternius.com | `PF_Operator` |
 | AMB_MotorHum, AMB_RoomHVAC | Propio (`Tools/audio/synth_loops.py`) | Propio | — | Ambiente |
 | Modelos `SM_*` | Propio (`Blender/scripts/`) | Propio | — | Props de la sala |
 

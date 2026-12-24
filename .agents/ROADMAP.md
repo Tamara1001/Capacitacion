@@ -49,7 +49,7 @@ Marcar `[x]` al completar. Cada hito termina con una build WebGL probada.
 - [x] Modelos Blender prioridad A (bomba, válvulas, manómetro, seccionador, botonera, candado, etiqueta, bloqueo) — falta `SM_Key`
 - [x] Modelos prioridad B: estación LOTO, locker + EPP, tablero y cañerías
 - [x] Segunda pasada de modelos y materiales (2026-12-24): todos rehechos con más detalle, rótulos y cantos gastados; ya no quedan piezas de cubos y cilindros sueltos en la bomba, el EPP ni la zona
-- [x] Sala, ambientación y señalética; [x] operador (`SM_Operator`, propio en lugar de NPC CC0)
+- [x] Sala, ambientación y señalética; [x] operador (`CH_Operator`, el operario animado de ModelosEmpresas)
 - [ ] Iluminación horneada (hoy realtime) + [x] post-procesado leve (`PP_PumpRoom`)
 - [x] Tablet diegética (pestañas Pasos / Tarjeta LOTO / OT)
 - [ ] UI estilizada: [x] fuente Barlow (reemplaza Inter), paneles; faltan íconos; evitar que el toast se superponga al panel de pasos en 16:10

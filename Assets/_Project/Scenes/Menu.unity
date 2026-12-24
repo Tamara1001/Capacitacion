@@ -3925,7 +3925,8 @@ MonoBehaviour:
     desarrollada en Unity 6 (URP). Modelos 3D propios generados en Blender.\n\n<b>Recursos
     de terceros</b>\nTipograf\xEDa Barlow \xB7 The Barlow Project Authors (SIL Open
     Font License).\nEfectos de sonido \xB7 Kenney Impact Sounds e Interface Sounds
-    (CC0, kenney.nl)."
+    (CC0, kenney.nl).\nOperador \xB7 esqueleto y animaciones de Quaternius (CC0,
+    quaternius.com)."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6da3af68e9670a9498844842af39c616, type: 2}
   m_sharedMaterial: {fileID: 5329158251549820286, guid: 6da3af68e9670a9498844842af39c616, type: 2}

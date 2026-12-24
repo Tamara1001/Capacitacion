@@ -25,7 +25,8 @@ _Project/
 │  ├─ Models/        FBX exportados desde Blender (SM_*.fbx)
 │  ├─ Materials/     M_*.mat (Greybox/M_GB_*.mat los genera `VisualStyleBuilder`)
 │  ├─ Textures/      T_*.png (las genera `SurfaceTextures`)
-│  └─ Shaders/       SurfaceLit.shader (textura en metros + resaltado)
+│  ├─ Characters/    Personaje animado: CH_*.fbx, controlador AN_*, paleta y material
+│  └─ Shaders/       SurfaceLit.shader (textura en metros + resaltado), Character.shader (paleta + resaltado)
 ├─ Audio/
 │  ├─ SFX/  Ambience/  UI/
 │  ├─ Mixer/         LotoSim.mixer

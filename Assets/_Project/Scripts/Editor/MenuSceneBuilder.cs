@@ -93,7 +93,8 @@ namespace LotoSim.Editor
                 "<b>Contenido técnico</b>\nLey 19.587 y Decreto 351/79, Anexos I y VI (Argentina).\nOSHA 29 CFR 1910.147 · The control of hazardous energy (lockout/tagout) y su tutorial interactivo.\n\n" +
                 "<b>Desarrollo</b>\nDemo desarrollada en Unity 6 (URP). Modelos 3D propios generados en Blender.\n\n" +
                 "<b>Recursos de terceros</b>\nTipografía Barlow · The Barlow Project Authors (SIL Open Font License).\n" +
-                "Efectos de sonido · Kenney Impact Sounds e Interface Sounds (CC0, kenney.nl).");
+                "Efectos de sonido · Kenney Impact Sounds e Interface Sounds (CC0, kenney.nl).\n" +
+                "Operador · esqueleto y animaciones de Quaternius (CC0, quaternius.com).");
             creditsText.margin = new Vector4(36f, 32f, 36f, 100f);
             var creditsClose = Button("Close", creditsBox.transform, new Vector2(0f, -220f), new Vector2(300f, 60f), "Cerrar");
 
