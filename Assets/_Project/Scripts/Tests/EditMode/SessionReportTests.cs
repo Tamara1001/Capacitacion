@@ -46,6 +46,21 @@ namespace LotoSim.Tests
         }
 
         [Test]
+        public void Score_RepeatedMistake_SubtractsEachTime()
+        {
+            var report = new SessionReport(GameMode.Assessment, 300f, new[] { Record(MistakeSeverity.Minor).Repeated().Repeated() });
+            Assert.AreEqual(100 - 3 * SessionReport.MinorPenalty, report.Score);
+        }
+
+        [Test]
+        public void Passed_IncompleteSession_IsFalseEvenWithoutMistakes()
+        {
+            var report = new SessionReport(GameMode.Assessment, 300f, new MistakeRecord[0], completed: false);
+            Assert.AreEqual(100, report.Score);
+            Assert.IsFalse(report.Passed);
+        }
+
+        [Test]
         public void Score_NeverNegative()
         {
             var records = new MistakeRecord[8];

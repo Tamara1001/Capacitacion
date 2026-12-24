@@ -22,10 +22,16 @@ namespace LotoSim.Tests
         {
             _previousBackground = InputSystem.settings.backgroundBehavior;
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+            // Paso de tiempo fijo: sin esto, un par de frames lentos consumen la espera y el resultado depende de la PC.
+            Time.captureDeltaTime = 1f / 60f;
         }
 
         [TearDown]
-        public void TearDown() => InputSystem.settings.backgroundBehavior = _previousBackground;
+        public void TearDown()
+        {
+            InputSystem.settings.backgroundBehavior = _previousBackground;
+            Time.captureDeltaTime = 0f;
+        }
 
         /// <summary>Espera tiempo de juego (no frames): el editor puede correr lento sin foco.</summary>
         private static IEnumerator WaitGameSeconds(float seconds)

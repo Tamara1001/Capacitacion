@@ -83,8 +83,12 @@ namespace LotoSim.Devices
             if (!energized && _controlStation.RunCommand)
             {
                 _controlStation.DropRunCommand();
-                if (deltaTime > 0f)
+                // Si venía en marcha es un corte bajo carga, no un intento de arranque.
+                if (deltaTime > 0f && !_model.IsRunning)
+                {
                     Toasts.Show("La bomba no arranca: no tiene energía.");
+                    Signals.Emit(ControlStation.StartRefusedSignal);
+                }
             }
 
             _model.Step(deltaTime, energized, _controlStation.RunCommand,

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Text;
 using LotoSim.Core;
+using LotoSim.Evaluation;
 using LotoSim.Interaction;
 using LotoSim.Player;
 using LotoSim.Procedure;
@@ -94,6 +95,9 @@ namespace LotoSim.UI
         [SerializeField]
         private Button _restartButton;
 
+        [SerializeField, Tooltip("Corta la sesión y muestra el reporte con lo hecho hasta ahora")]
+        private Button _finishButton;
+
         [SerializeField]
         private Button _menuButton;
 
@@ -119,6 +123,7 @@ namespace LotoSim.UI
         {
             _resumeButton.onClick.AddListener(Resume);
             _restartButton.onClick.AddListener(GameFlow.RestartScene);
+            _finishButton.onClick.AddListener(() => Services.Get<AssessmentTracker>()?.FinishEarly());
             _menuButton.onClick.AddListener(() => GameFlow.LoadScene(GameFlow.MenuScene));
 
             _sensitivitySlider.minValue = 0.02f;
@@ -147,6 +152,7 @@ namespace LotoSim.UI
         {
             SimEvents.Subscribe<StepStarted>(OnStepStarted);
             SimEvents.Subscribe<TaskCompleted>(OnTaskCompleted);
+            SimEvents.Subscribe<StepReopened>(OnStepReopened);
             SimEvents.Subscribe<ToastRequested>(OnToast);
             SimEvents.Subscribe<GameStateChanged>(OnGameStateChanged);
             DialogueSession.Changed += RefreshDialogue;
@@ -160,6 +166,7 @@ namespace LotoSim.UI
         {
             SimEvents.Unsubscribe<StepStarted>(OnStepStarted);
             SimEvents.Unsubscribe<TaskCompleted>(OnTaskCompleted);
+            SimEvents.Unsubscribe<StepReopened>(OnStepReopened);
             SimEvents.Unsubscribe<ToastRequested>(OnToast);
             SimEvents.Unsubscribe<GameStateChanged>(OnGameStateChanged);
             DialogueSession.Changed -= RefreshDialogue;
@@ -283,6 +290,8 @@ namespace LotoSim.UI
         private void OnStepStarted(StepStarted evt) => RefreshSteps();
 
         private void OnTaskCompleted(TaskCompleted evt) => RefreshSteps();
+
+        private void OnStepReopened(StepReopened evt) => RefreshSteps();
 
         private void OnToast(ToastRequested evt)
         {

@@ -1,6 +1,6 @@
 namespace LotoSim.Evaluation
 {
-    /// <summary>Se cometió un error evaluable (se publica una sola vez por tipo de error).</summary>
+    /// <summary>Se cometió un error evaluable (se vuelve a publicar si el error cuenta repeticiones).</summary>
     public readonly struct MistakeMade
     {
         public readonly MistakeDefinition Mistake;

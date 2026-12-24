@@ -69,7 +69,9 @@ namespace LotoSim.Interaction
         {
             if (!IsCollected)
             {
-                Toasts.Show("Primero tomá el kit LOTO de la estación de bloqueo.");
+                Toasts.Show(SessionContext.IsGuided
+                    ? "Primero tomá el kit LOTO de la estación de bloqueo."
+                    : "No tenés dispositivos LOTO.");
                 return;
             }
             if (type != LotoItemType.None && Count(type) == 0)

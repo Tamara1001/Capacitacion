@@ -5,8 +5,8 @@ using UnityEngine;
 namespace LotoSim.Devices
 {
     /// <summary>
-    /// Carcasa de la bomba: dispara el mantenimiento (cambio de sello). En v1 no se juega el
-    /// mantenimiento; al terminar aparecen herramientas olvidadas para el paso de cierre.
+    /// Carcasa de la bomba: dispara el mantenimiento (cambio de sello), sólo si el aislamiento está
+    /// verificado. En v1 no se juega el mantenimiento; al terminar aparecen herramientas olvidadas para el paso de cierre.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class PumpCasing : MonoBehaviour, IInteractable
@@ -26,8 +26,14 @@ namespace LotoSim.Devices
 
         public void Interact(IInteractor interactor)
         {
-            _inProgress = true;
             Signals.Emit(MaintenanceStartedSignal);
+            var isolation = Services.Get<IsolationMonitor>();
+            if (isolation == null || !isolation.IsVerified)
+            {
+                Toasts.Show("El trabajo no se realizó: el equipo no está en condiciones seguras.", ToastKind.Error);
+                return;
+            }
+            _inProgress = true;
             ScreenFade.Run(CompleteMaintenance);
         }
 

@@ -27,6 +27,7 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - WORK-ORDER
+    _holdUntilFlag: 
   - _id: S1.ds101
     _description: Identificar el seccionador DS-101 en el tablero
     _conditions:
@@ -36,6 +37,7 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - PLATE-DS-101
+    _holdUntilFlag: 
   - _id: S1.valves
     _description: "Identificar las v\xE1lvulas V-101 y V-102"
     _conditions:
@@ -50,6 +52,7 @@ MonoBehaviour:
     _highlightIds:
     - PLATE-V-101
     - PLATE-V-102
+    _holdUntilFlag: 
   - _id: S1.bleed
     _description: Identificar la purga V-103
     _conditions:
@@ -59,6 +62,7 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - PLATE-V-103
+    _holdUntilFlag: 
   - _id: S1.kit
     _description: "Tomar el kit LOTO de la estaci\xF3n de bloqueo"
     _conditions:
@@ -68,3 +72,4 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - LOTO-STATION
+    _holdUntilFlag: 

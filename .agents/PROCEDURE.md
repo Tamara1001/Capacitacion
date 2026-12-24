@@ -60,7 +60,7 @@ Kit LOTO (estación de bloqueo en la pared): 3 candados rojos personales (misma 
 - **Error (crítico):** abrir la purga **antes** de cerrar las válvulas → chorro de agua + aviso "Aislá antes de liberar".
 
 ## Paso 6 — Verificar el aislamiento
-- **Acción 1 (try-out):** presionar **START** en CS-101 → no pasa nada (luz roja, clic seco) → aviso "Aislamiento verificado".
+- **Acción 1 (try-out):** presionar **START** en CS-101 → no pasa nada (luz roja, clic seco). Si la bomba arranca, la prueba no se da por hecha.
 - **Acción 2:** **volver STOP** (dejar el mando en posición de parada).
 - **Acción 3:** confirmar en la tablet que el manómetro marca 0.
 - **Acción 4:** interactuar con la carcasa de la bomba: "Realizar el cambio de sello mecánico" (el mantenimiento no se juega en v1; en M2 se agrega un fade). Aparecen 2 herramientas olvidadas en el piso.
@@ -77,9 +77,9 @@ Kit LOTO (estación de bloqueo en la pared): 3 candados rojos personales (misma 
 ---
 
 ## Catálogo de errores implementado
-Menores (−5): EPP equivocado (gorra, guantes de tela, auriculares), intervención sin EPP completo, fuente mal identificada (DS-100/DS-102), comunicación incorrecta al operador (al detener y al restablecer), orden de cierre de válvulas, etiqueta sin candado, bloqueos retirados sin avisar, orden de apertura de válvulas, energizar con herramientas en el área, energizar con la purga abierta.
+Menores (−5): EPP equivocado (gorra, guantes de tela, auriculares), fuente mal identificada (DS-100/DS-102), comunicación incorrecta al operador (al detener y al restablecer), orden de cierre de válvulas, etiqueta sin candado, bloqueos retirados sin avisar, orden de apertura de válvulas, energizar con herramientas en el área, energizar con la purga abierta.
 
-Críticos (−20): corte del seccionador bajo carga, válvula cerrada con la bomba en marcha, purga abierta con la línea presurizada, trabajo sin verificar el aislamiento, bloqueo retirado antes de terminar el trabajo.
+Críticos (−20): intervención sin EPP completo, corte del seccionador bajo carga, válvula cerrada con la bomba en marcha, purga abierta con la línea presurizada, trabajo sin verificar el aislamiento, bloqueo retirado antes de terminar el trabajo.
 
 Textos editables en `Data/Mistakes/MISTAKES_P101.asset` (o en `ProcedureDataBuilder.BuildMistakes`).
 
@@ -87,7 +87,10 @@ Textos editables en `Data/Mistakes/MISTAKES_P101.asset` (o en `ProcedureDataBuil
 - **Severidades:** `Minor` (−5 pts), `Critical` (−20 pts, se marca en rojo en el reporte con explicación). Puntaje base 100, mínimo 0.
 - **Aprobado:** ≥ 70 y **sin errores críticos**.
 - **Orden de pasos:** se permite adelantar acciones; los desvíos de orden peligrosos o relevantes tienen su error específico (no hay un "fuera de orden" genérico en v1).
-- Cada tipo de error se cuenta una sola vez por sesión.
+- Los errores de acción restan **cada vez** que ocurren (`CountsRepeats` en el catálogo); los de estado se cuentan una sola vez.
+- **Aislamiento vigente:** el trabajo sólo se realiza si los tres puntos están aislados y con candado, la presión está en 0, y desde que se bloqueó se hizo la prueba de arranque y se leyó el manómetro (`IsolationMonitor`). Si no, es error crítico y el trabajo no se completa.
+- **Deshacer:** sacar un candado o mover un punto aislado antes de terminar el trabajo reabre ese paso y obliga a verificar de nuevo.
+- **Cortar antes de tiempo:** "Terminar y ver reporte" (Pausa) muestra lo hecho; queda como incompleto y no aprueba.
 - **Tiempo:** se mide desde el inicio del paso 0 hasta el arranque final; se muestra, no penaliza en v1.
 
 ## Diferencias por modo
@@ -97,3 +100,4 @@ Textos editables en `Data/Mistakes/MISTAKES_P101.asset` (o en `ProcedureDataBuil
 | Resaltado del objetivo | Sí (outline + marcador) | No |
 | Contornos fantasma | Sí | No (el snap funciona igual) |
 | Aviso inmediato de error | Sí, con explicación | Solo un sonido; explicación en el reporte |
+| Motivo por el que no se puede colocar algo | Sí | No ("No se puede colocar acá") |

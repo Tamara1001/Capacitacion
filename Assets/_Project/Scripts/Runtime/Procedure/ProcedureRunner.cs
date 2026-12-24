@@ -39,6 +39,7 @@ namespace LotoSim.Procedure
             _progress = new ProcedureProgress(_procedure, this);
             _progress.StepStarted += OnStepStarted;
             _progress.TaskCompleted += OnTaskCompleted;
+            _progress.StepReopened += OnStepReopened;
             _progress.Completed += OnCompleted;
         }
 
@@ -117,6 +118,9 @@ namespace LotoSim.Procedure
 
         private void OnTaskCompleted(int stepIndex, int taskIndex) =>
             SimEvents.Publish(new TaskCompleted(stepIndex, taskIndex));
+
+        private void OnStepReopened(int index) =>
+            SimEvents.Publish(new StepReopened(index, _procedure.Steps[index]));
 
         private void OnCompleted()
         {

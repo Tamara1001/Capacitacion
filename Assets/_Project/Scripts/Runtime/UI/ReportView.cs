@@ -50,7 +50,9 @@ namespace LotoSim.UI
 
             int minutes = Mathf.FloorToInt(report.ElapsedSeconds / 60f);
             int seconds = Mathf.FloorToInt(report.ElapsedSeconds % 60f);
-            string verdict = report.Passed
+            string verdict = !report.Completed
+                ? $"<color={HudView.ErrorColor}>PROCEDIMIENTO INCOMPLETO</color>"
+                : report.Passed
                 ? $"<color={HudView.DoneColor}>APROBADO</color>"
                 : $"<color={HudView.ErrorColor}>NO APROBADO</color>";
             string mode = report.Mode == GameMode.Guided ? "Modo guiado" : "Modo evaluación";
@@ -75,7 +77,8 @@ namespace LotoSim.UI
             for (int i = 0; i < steps.Count; i++)
             {
                 bool clean = !report.StepHasMistakes(i);
-                string mark = clean ? $"<color={HudView.DoneColor}>[ok]</color>" : $"<color={HudView.GuideColor}>[!]</color>";
+                bool pending = !report.Completed && i >= runner.Progress.CurrentStepIndex;
+                string mark = pending ? $"<color={HudView.PendingColor}>[--]</color>" : clean ? $"<color={HudView.DoneColor}>[ok]</color>" : $"<color={HudView.GuideColor}>[!]</color>";
                 string number = i == 0 ? "Previo" : $"Paso {i}";
                 _builder.Append($"{mark}  {number} · {steps[i].Title}\n");
             }
@@ -97,7 +100,9 @@ namespace LotoSim.UI
             {
                 bool critical = record.Mistake.Severity == MistakeSeverity.Critical;
                 string color = critical ? HudView.ErrorColor : HudView.GuideColor;
-                string tag = critical ? "CRÍTICO −20" : "Menor −5";
+                string tag = critical ? $"CRÍTICO −{SessionReport.CriticalPenalty}" : $"Menor −{SessionReport.MinorPenalty}";
+                if (record.Count > 1)
+                    tag += $" ×{record.Count}";
                 string step = record.StepIndex <= 0 ? "Previo" : $"Paso {record.StepIndex}";
                 _builder.Append($"<color={color}><b>{tag}</b></color>  {record.Mistake.Title} <color={HudView.PendingColor}>({step})</color>\n")
                     .Append($"<size=85%><color={HudView.PendingColor}>{record.Mistake.Explanation}</color></size>\n");

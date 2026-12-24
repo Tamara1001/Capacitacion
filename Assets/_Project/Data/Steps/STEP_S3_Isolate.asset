@@ -27,6 +27,7 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - DS-101
+    _holdUntilFlag: maintenance.done
   - _id: S3.v102
     _description: "Cerrar la v\xE1lvula de descarga V-102"
     _conditions:
@@ -36,6 +37,7 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - V-102
+    _holdUntilFlag: maintenance.done
   - _id: S3.v101
     _description: "Cerrar la v\xE1lvula de succi\xF3n V-101"
     _conditions:
@@ -45,3 +47,4 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - V-101
+    _holdUntilFlag: maintenance.done

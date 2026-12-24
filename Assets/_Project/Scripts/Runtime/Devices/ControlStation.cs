@@ -9,6 +9,8 @@ namespace LotoSim.Devices
     {
         public const string StartSignal = "control.start";
         public const string StopSignal = "control.stop";
+        /// <summary>Se pidió marcha y la bomba no respondió por falta de energía (prueba de arranque correcta).</summary>
+        public const string StartRefusedSignal = "control.start.refused";
 
         [SerializeField, Tooltip("La bomba arranca en marcha al iniciar la escena")]
         private bool _runCommandOnStart = true;

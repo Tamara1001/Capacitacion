@@ -32,6 +32,7 @@ MonoBehaviour:
     _highlightIds:
     - TOOL-WRENCH
     - TOOL-SCREWDRIVER
+    _holdUntilFlag: 
   - _id: S7.bleed
     _description: Cerrar la purga V-103
     _conditions:
@@ -41,6 +42,7 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - V-103
+    _holdUntilFlag: '*'
   - _id: S7.notify
     _description: Avisar al operador que se restablece el equipo
     _conditions:
@@ -50,6 +52,7 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - OPERATOR
+    _holdUntilFlag: 
   - _id: S7.remove
     _description: Retirar etiquetas, candados y bloqueos
     _conditions:
@@ -67,6 +70,7 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - DS-101
+    _holdUntilFlag: '*'
   - _id: S7.kit
     _description: "Devolver el kit a la estaci\xF3n LOTO"
     _conditions:
@@ -76,6 +80,7 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - LOTO-STATION
+    _holdUntilFlag: 
   - _id: S7.v101
     _description: "Abrir la v\xE1lvula de succi\xF3n V-101"
     _conditions:
@@ -85,6 +90,7 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - V-101
+    _holdUntilFlag: '*'
   - _id: S7.v102
     _description: "Abrir la v\xE1lvula de descarga V-102"
     _conditions:
@@ -94,6 +100,7 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - V-102
+    _holdUntilFlag: '*'
   - _id: S7.ds101
     _description: Subir el seccionador DS-101 a ON
     _conditions:
@@ -103,6 +110,7 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - DS-101
+    _holdUntilFlag: '*'
   - _id: S7.start
     _description: Arrancar la bomba con START
     _conditions:
@@ -112,3 +120,4 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - CS-101
+    _holdUntilFlag: 

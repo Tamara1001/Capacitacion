@@ -6,7 +6,7 @@ using UnityEngine;
 namespace LotoSim.Evaluation
 {
     /// <summary>
-    /// Registra errores (uno por tipo) y arma el reporte al completar el procedimiento.
+    /// Registra errores (uno por tipo, con sus repeticiones) y arma el reporte al completar el procedimiento o al cortarlo antes.
     /// Cualquier sistema reporta errores con <see cref="Report(string)"/>.
     /// </summary>
     [DisallowMultipleComponent]
@@ -44,19 +44,39 @@ namespace LotoSim.Evaluation
 
         public void Report(string mistakeId)
         {
-            if (_reported.Contains(mistakeId) || GameFlow.State == GameState.Completed)
+            if (GameFlow.State == GameState.Completed)
                 return;
             var mistake = _catalog.Find(mistakeId);
             if (mistake == null)
                 return;
 
-            _reported.Add(mistakeId);
+            bool isNew = _reported.Add(mistakeId);
+            if (!isNew && !mistake.CountsRepeats)
+                return;
             int stepIndex = _runner != null && _runner.Progress != null ? _runner.Progress.CurrentStepIndex : -1;
-            _records.Add(new MistakeRecord(mistake, stepIndex, _runner != null ? _runner.ElapsedSeconds : 0f));
+            if (isNew)
+                _records.Add(new MistakeRecord(mistake, stepIndex, _runner != null ? _runner.ElapsedSeconds : 0f));
+            else
+                AddRepeat(mistakeId);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             Debug.Log($"[Evaluation] Error {mistake.Severity}: {mistake.Id}");
 #endif
             SimEvents.Publish(new MistakeMade(mistake, stepIndex));
+        }
+
+        private void AddRepeat(string mistakeId)
+        {
+            int index = _records.FindIndex(r => r.Mistake.Id == mistakeId);
+            _records[index] = _records[index].Repeated();
+        }
+
+        /// <summary>Corta la sesión sin terminar el procedimiento: reporte incompleto, nunca aprobado.</summary>
+        public void FinishEarly()
+        {
+            if (GameFlow.State == GameState.Completed)
+                return;
+            GameFlow.SetState(GameState.Completed);
+            PublishReport(_runner != null ? _runner.ElapsedSeconds : 0f, completed: false);
         }
 
         private void OnActionSignal(ActionSignal evt)
@@ -68,9 +88,11 @@ namespace LotoSim.Evaluation
             }
         }
 
-        private void OnProcedureCompleted(ProcedureCompleted evt)
+        private void OnProcedureCompleted(ProcedureCompleted evt) => PublishReport(evt.ElapsedSeconds, completed: true);
+
+        private void PublishReport(float elapsedSeconds, bool completed)
         {
-            LastReport = new SessionReport(SessionContext.Mode, evt.ElapsedSeconds, _records.ToArray());
+            LastReport = new SessionReport(SessionContext.Mode, elapsedSeconds, _records.ToArray(), completed);
             SimEvents.Publish(new ReportReady(LastReport));
         }
     }

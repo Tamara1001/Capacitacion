@@ -27,6 +27,7 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - PPE-HELMET
+    _holdUntilFlag: 
   - _id: S0.glasses
     _description: Colocarse los anteojos de seguridad
     _conditions:
@@ -36,6 +37,7 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - PPE-GLASSES
+    _holdUntilFlag: 
   - _id: S0.gloves
     _description: "Colocarse los guantes diel\xE9ctricos"
     _conditions:
@@ -45,3 +47,4 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - PPE-GLOVES
+    _holdUntilFlag: 

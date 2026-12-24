@@ -27,6 +27,7 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - OPERATOR
+    _holdUntilFlag: 
   - _id: S2.stop
     _description: Detener la bomba con STOP en la botonera CS-101
     _conditions:
@@ -36,3 +37,4 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - CS-101
+    _holdUntilFlag: maintenance.done

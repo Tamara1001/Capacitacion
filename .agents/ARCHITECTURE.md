@@ -46,7 +46,8 @@ Objetivo: lógica de capacitación **desacoplada** del input y de la presentaci�
 
 ### Devices (mundo)
 - `Device` (base): `DeviceId` (ej. `DS-101`), estado, publica `DeviceStateChanged`.
-- `ToggleDevice` → `DisconnectSwitch` (ON/OFF) y `Valve` (abierta/cerrada; succión, descarga y purga usan la misma clase). `PressureGauge` (lee `PumpSystem`), `ControlStation` + `ControlButton` (START/STOP), `PumpCasing` (dispara el mantenimiento).
+- `ToggleDevice` → `DisconnectSwitch` (ON/OFF) y `Valve` (abierta/cerrada; succión, descarga y purga usan la misma clase). `PressureGauge` (lee `PumpSystem`), `ControlStation` + `ControlButton` (START/STOP), `PumpCasing` (dispara el mantenimiento, sólo con el aislamiento verificado).
+- `IsolationMonitor`: estado **actual** del aislamiento (`IsLockedOut`, `IsVerified`). Se invalida solo al sacar un candado o mover un punto. Cualquier regla sobre "¿es seguro intervenir?" lo consulta a él, no al avance del procedimiento.
 - `LotoSocket` (en el mismo GameObject del `Device`): apila bloqueo de válvula → candado → etiqueta; se retiran en orden inverso y el candado requiere la llave. El `Device` decide con un solo click si **coloca** (hay ítem en mano y se puede), **retira** (mano vacía y hay dispositivos) u **opera**.
 - `PumpModel` (C# puro, testeado) + `PumpSystem` (MonoBehaviour): energizado = DS-101 en ON; en marcha = energizado y orden de marcha; 4 bar en marcha, 2.5 bar de línea con alguna válvula abierta, presión atrapada con ambas cerradas hasta purgar. Recalcula en `LateUpdate` para que los handlers vean el estado previo a la acción.
 
@@ -55,6 +56,7 @@ Objetivo: lógica de capacitación **desacoplada** del input y de la presentaci�
 - `StepDefinition` (SO): id (`S0`…`S7`), título, descripción (guiado), lista de `TaskDefinition`.
 - `TaskDefinition` (clase serializable **dentro** del `StepDefinition`, no un asset aparte): id, texto, lista de `TaskCondition` (todas deben cumplirse) e ids a resaltar. `StepDefinition.Ordered` obliga a completar las tareas en orden.
 - `TaskCondition` (struct plano editable en el Inspector): `DeviceState`, `SocketHas`, `SocketEmpty`, `PumpRunning/Stopped/Depressurized`, `Flag` (hito persistente, `Signals.RaiseFlag`) y `Signal` (acción momentánea, `Signals.Emit`: sólo cuenta durante el paso en curso y, en pasos ordenados, después de la tarea anterior).
+- `TaskDefinition.HoldUntilFlag`: vacío = la tarea queda hecha para siempre; un flag = tiene que seguir cumpliéndose hasta que se levante; `*` = hasta el final. Si se rompe, `ProcedureProgress` vuelve a ese paso, olvida lo posterior y publica `StepReopened`.
 - `ProcedureProgress` (C# puro, testeado contra un `IWorldState` falso) + `ProcedureRunner` (MonoBehaviour que implementa `IWorldState` y publica `StepStarted`, `TaskCompleted`, `ProcedureCompleted`).
 - `HazardRule` (SO, **M2**): condición de peligro + severidad + mensaje (ej. "purga abierta con V-101 abierta").
 - Las condiciones referencian dispositivos por **`DeviceId` string**, no por referencia de escena (los SO no pueden apuntar a objetos de escena). `DeviceRegistry` resuelve el id.
@@ -62,8 +64,8 @@ Objetivo: lógica de capacitación **desacoplada** del input y de la presentaci�
 ### Evaluation
 - `MistakeCatalog` (SO, `Data/Mistakes/MISTAKES_P101`): id, severidad, título y explicación de cada error. Si un error tiene `TriggerSignal`, se detecta solo al emitirse esa señal (EPP equivocado, rótulo equivocado, mensaje incorrecto al operador).
 - `HazardMonitor`: reglas por código que dependen del estado (corte bajo carga, válvula cerrada en marcha, purga presurizada, trabajo sin verificar, bloqueo retirado antes de tiempo, orden de válvulas, etiqueta sin candado, restablecimiento sin avisar, etc.). Corre en los handlers de eventos, antes del `LateUpdate` de la bomba.
-- `AssessmentTracker`: registra cada tipo de error **una sola vez** (`MistakeRecord`), publica `MistakeMade` y, al completar el procedimiento, arma el `SessionReport` y publica `ReportReady`.
-- `SessionReport` (C# puro, testeado): puntaje 100 − 5 por menor − 20 por crítico (mín. 0); aprobado con ≥ 70 y sin críticos.
+- `AssessmentTracker`: registra cada tipo de error en un `MistakeRecord` (con `Count` si `CountsRepeats`), publica `MistakeMade` y, al completar el procedimiento o cortarlo con `FinishEarly()`, arma el `SessionReport` y publica `ReportReady`.
+- `SessionReport` (C# puro, testeado): puntaje 100 − 5 por menor − 20 por crítico (mín. 0); aprobado con ≥ 70, sin críticos y con el procedimiento completo.
 
 ### Guidance
 - `HighlightTarget`: objeto resaltable; sin ids configurados su id es el nombre del GameObject (`DS-101`, `PPE-HELMET`…). Resalta con un pulso de `_EmissionColor` vía `MaterialPropertyBlock` (los materiales greybox tienen emisión habilitada en negro).

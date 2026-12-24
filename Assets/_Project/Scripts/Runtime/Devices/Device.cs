@@ -88,6 +88,12 @@ namespace LotoSim.Devices
                     prompt = $"Colocar {LotoItems.WithArticle(selected)} en {_displayName}";
                     return ActionKind.Place;
                 }
+                // Con un dispositivo LOTO en mano, un punto ya aislado no se vuelve a operar por error.
+                if (IsIsolated)
+                {
+                    prompt = PlacePrompt(placeReason);
+                    return ActionKind.Blocked;
+                }
             }
 
             if (_socket != null && _socket.HasAny && selected == LotoItemType.None)
@@ -103,9 +109,13 @@ namespace LotoSim.Devices
                 return ActionKind.Operate;
             }
 
-            prompt = placeReason ?? "Bloqueado con LOTO: no se puede operar";
+            prompt = placeReason != null ? PlacePrompt(placeReason) : "Bloqueado con LOTO: no se puede operar";
             return ActionKind.Blocked;
         }
+
+        /// <summary>En evaluación no se explica qué falta: sería dar la respuesta.</summary>
+        private static string PlacePrompt(string reason) =>
+            SessionContext.IsGuided ? reason : "No se puede colocar acá";
 
         private static LotoItemType SelectedItem(IInteractor interactor) =>
             interactor.Kit != null ? interactor.Kit.Selected : LotoItemType.None;

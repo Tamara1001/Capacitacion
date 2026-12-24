@@ -127,7 +127,11 @@ namespace LotoSim.Editor
 
             var hazards = new GameObject("HazardMonitor").AddComponent<HazardMonitor>();
             hazards.transform.SetParent(systems, false);
-            Set(hazards, ("_tracker", tracker), ("_pump", pump), ("_runner", runner));
+            Set(hazards, ("_tracker", tracker), ("_pump", pump));
+
+            var isolation = new GameObject("IsolationMonitor").AddComponent<IsolationMonitor>();
+            isolation.transform.SetParent(systems, false);
+            Set(isolation, ("_pump", pump));
 
             var guidance = new GameObject("GuidanceController").AddComponent<GuidanceController>();
             guidance.transform.SetParent(systems, false);
@@ -839,7 +843,8 @@ namespace LotoSim.Editor
             var pauseBox = Panel("Box", pause.transform, Center, Center, Vector2.zero, new Vector2(560f, 730f));
             var pauseTitle = Text("Title", pauseBox.transform, 40, TextAlignmentOptions.Top, "<b>Pausa</b>");
             pauseTitle.margin = new Vector4(0f, 28f, 0f, 0f);
-            var resume = Button("Resume", pauseBox.transform, new Vector2(0f, 150f), new Vector2(360f, 60f), "Continuar");
+            var resume = Button("Resume", pauseBox.transform, new Vector2(0f, 225f), new Vector2(360f, 60f), "Continuar");
+            var finish = Button("Finish", pauseBox.transform, new Vector2(0f, 150f), new Vector2(360f, 60f), "Terminar y ver reporte", "#2E3238");
             var restart = Button("Restart", pauseBox.transform, new Vector2(0f, 75f), new Vector2(360f, 60f), "Reiniciar", "#2E3238");
             var menu = Button("Menu", pauseBox.transform, new Vector2(0f, 0f), new Vector2(360f, 60f), "Salir al menú", "#2E3238");
             Text("SensLabel", Rect("SensLabelRect", pauseBox.transform, Center, Center, new Vector2(0f, -80f), new Vector2(360f, 30f)),
@@ -865,7 +870,7 @@ namespace LotoSim.Editor
                 ("_kitBar", kitText), ("_toastPanel", toastPanel.gameObject), ("_toastText", toastText), ("_vignette", vignette),
                 ("_dialoguePanel", dialoguePanel.gameObject), ("_dialogueText", dialogueText),
                 ("_stationPanel", stationPanel.gameObject), ("_stationText", stationText),
-                ("_pausePanel", pause.gameObject), ("_resumeButton", resume), ("_restartButton", restart), ("_menuButton", menu),
+                ("_pausePanel", pause.gameObject), ("_resumeButton", resume), ("_restartButton", restart), ("_finishButton", finish), ("_menuButton", menu),
                 ("_sensitivitySlider", slider), ("_invertToggle", invert), ("_volumeSlider", volume), ("_lowQualityToggle", qualityToggle));
         }
 

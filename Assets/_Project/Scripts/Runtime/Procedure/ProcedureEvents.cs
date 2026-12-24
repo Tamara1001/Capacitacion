@@ -24,6 +24,19 @@ namespace LotoSim.Procedure
         }
     }
 
+    /// <summary>Se deshizo algo ya hecho y el procedimiento volvió a este paso.</summary>
+    public readonly struct StepReopened
+    {
+        public readonly int Index;
+        public readonly StepDefinition Step;
+
+        public StepReopened(int index, StepDefinition step)
+        {
+            Index = index;
+            Step = step;
+        }
+    }
+
     public readonly struct ProcedureCompleted
     {
         public readonly float ElapsedSeconds;

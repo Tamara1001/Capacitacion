@@ -5,7 +5,9 @@ namespace LotoSim.Procedure
 {
     /// <summary>
     /// Avance del procedimiento, en C# puro. Las tareas de estado se evalúan contra el mundo;
-    /// las señales sólo cuentan si ocurren durante el paso en curso. Una tarea completada queda completada.
+    /// las señales sólo cuentan si ocurren durante el paso en curso. Una tarea completada queda completada,
+    /// salvo que declare <see cref="TaskDefinition.HoldUntilFlag"/>: si se deshace antes de tiempo, se reabre
+    /// y el procedimiento vuelve a ese paso.
     /// </summary>
     public sealed class ProcedureProgress
     {
@@ -33,6 +35,8 @@ namespace LotoSim.Procedure
 
         public event Action<int> StepStarted;
         public event Action<int, int> TaskCompleted;
+        /// <summary>Se deshizo una tarea ya hecha; el índice es el paso que vuelve a estar en curso.</summary>
+        public event Action<int> StepReopened;
         public event Action Completed;
 
         public bool IsTaskDone(int stepIndex, int taskIndex) => _done[stepIndex][taskIndex];
@@ -73,6 +77,7 @@ namespace LotoSim.Procedure
 
         private void Evaluate()
         {
+            ReopenBrokenTasks();
             while (!IsComplete)
             {
                 var step = CurrentStep;
@@ -99,6 +104,36 @@ namespace LotoSim.Procedure
                 AdvanceStep();
             }
         }
+
+        private void ReopenBrokenTasks()
+        {
+            for (int s = 0; s <= CurrentStepIndex; s++)
+            {
+                var tasks = _definition.Steps[s].Tasks;
+                bool broken = false;
+                for (int t = 0; t < tasks.Count; t++)
+                {
+                    if (!_done[s][t] || !MustHold(tasks[t]) || IsSatisfied(tasks[t]))
+                        continue;
+                    _done[s][t] = false;
+                    broken = true;
+                }
+                if (!broken)
+                    continue;
+
+                // Lo hecho en los pasos siguientes se apoyaba en éste: se vuelve a evaluar desde cero.
+                for (int later = s + 1; later <= CurrentStepIndex; later++)
+                    Array.Clear(_done[later], 0, _done[later].Length);
+                CurrentStepIndex = s;
+                _stepSignals.Clear();
+                StepReopened?.Invoke(s);
+                return;
+            }
+        }
+
+        private bool MustHold(TaskDefinition task) =>
+            !string.IsNullOrEmpty(task.HoldUntilFlag) &&
+            (task.HoldUntilFlag == TaskDefinition.HoldAlways || !_world.HasFlag(task.HoldUntilFlag));
 
         private void AdvanceStep()
         {

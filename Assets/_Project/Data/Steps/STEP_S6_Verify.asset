@@ -22,11 +22,12 @@ MonoBehaviour:
     _description: 'Prueba de arranque: presionar START'
     _conditions:
     - _kind: 7
-      _target: control.start
+      _target: control.start.refused
       _state: 0
       _item: 0
     _highlightIds:
     - CS-101
+    _holdUntilFlag: 
   - _id: S6.stop
     _description: Volver el mando a STOP
     _conditions:
@@ -36,6 +37,7 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - CS-101
+    _holdUntilFlag: 
   - _id: S6.gauge
     _description: "Leer el man\xF3metro PI-101 en 0 bar"
     _conditions:
@@ -45,6 +47,7 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - PI-101
+    _holdUntilFlag: 
   - _id: S6.work
     _description: "Realizar el cambio de sello mec\xE1nico"
     _conditions:
@@ -54,3 +57,4 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - P-101
+    _holdUntilFlag: 

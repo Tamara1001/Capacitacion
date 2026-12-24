@@ -27,6 +27,7 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - V-103
+    _holdUntilFlag: 
   - _id: S5.zero
     _description: "Esperar a que la presi\xF3n llegue a 0 bar"
     _conditions:
@@ -36,3 +37,4 @@ MonoBehaviour:
       _item: 0
     _highlightIds:
     - PI-101
+    _holdUntilFlag: maintenance.done

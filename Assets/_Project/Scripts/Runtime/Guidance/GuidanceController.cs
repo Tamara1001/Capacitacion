@@ -50,6 +50,7 @@ namespace LotoSim.Guidance
         {
             SimEvents.Subscribe<StepStarted>(OnStepStarted);
             SimEvents.Subscribe<TaskCompleted>(OnTaskCompleted);
+            SimEvents.Subscribe<StepReopened>(OnStepReopened);
             SimEvents.Subscribe<ProcedureCompleted>(OnProcedureCompleted);
             SimEvents.Subscribe<MistakeMade>(OnMistakeMade);
             SimEvents.Subscribe<SocketChanged>(OnSocketChanged);
@@ -62,6 +63,7 @@ namespace LotoSim.Guidance
         {
             SimEvents.Unsubscribe<StepStarted>(OnStepStarted);
             SimEvents.Unsubscribe<TaskCompleted>(OnTaskCompleted);
+            SimEvents.Unsubscribe<StepReopened>(OnStepReopened);
             SimEvents.Unsubscribe<ProcedureCompleted>(OnProcedureCompleted);
             SimEvents.Unsubscribe<MistakeMade>(OnMistakeMade);
             SimEvents.Unsubscribe<SocketChanged>(OnSocketChanged);
@@ -94,6 +96,13 @@ namespace LotoSim.Guidance
         private void OnStepStarted(StepStarted evt) => RefreshTargets();
 
         private void OnTaskCompleted(TaskCompleted evt) => RefreshTargets();
+
+        private void OnStepReopened(StepReopened evt)
+        {
+            RefreshTargets();
+            if (Enabled)
+                Toasts.Show($"Se deshizo algo que ya estaba hecho. Volvés a: {evt.Step.Title}.", ToastKind.Warning);
+        }
 
         private void OnProcedureCompleted(ProcedureCompleted evt)
         {

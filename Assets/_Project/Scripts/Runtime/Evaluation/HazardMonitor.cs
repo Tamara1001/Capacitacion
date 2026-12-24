@@ -1,6 +1,5 @@
 using LotoSim.Core;
 using LotoSim.Devices;
-using LotoSim.Procedure;
 using UnityEngine;
 
 namespace LotoSim.Evaluation
@@ -26,15 +25,13 @@ namespace LotoSim.Evaluation
         [SerializeField]
         private PumpSystem _pump;
 
-        [SerializeField]
-        private ProcedureRunner _runner;
+        private bool _wasLeaking;
 
         private void OnEnable()
         {
             SimEvents.Subscribe<DeviceStateChanged>(OnDeviceStateChanged);
             SimEvents.Subscribe<SocketChanged>(OnSocketChanged);
             SimEvents.Subscribe<PumpStateChanged>(OnPumpStateChanged);
-            SimEvents.Subscribe<FlagRaised>(OnFlagRaised);
             SimEvents.Subscribe<ActionSignal>(OnActionSignal);
         }
 
@@ -43,7 +40,6 @@ namespace LotoSim.Evaluation
             SimEvents.Unsubscribe<DeviceStateChanged>(OnDeviceStateChanged);
             SimEvents.Unsubscribe<SocketChanged>(OnSocketChanged);
             SimEvents.Unsubscribe<PumpStateChanged>(OnPumpStateChanged);
-            SimEvents.Unsubscribe<FlagRaised>(OnFlagRaised);
             SimEvents.Unsubscribe<ActionSignal>(OnActionSignal);
         }
 
@@ -100,28 +96,24 @@ namespace LotoSim.Evaluation
 
         private void OnPumpStateChanged(PumpStateChanged evt)
         {
-            if (evt.IsLeaking)
+            // Sólo al empezar la fuga: el evento se repite con cualquier otro cambio de la bomba.
+            if (evt.IsLeaking && !_wasLeaking)
             {
                 _tracker.Report(MistakeIds.PressurizedBleed);
                 Toasts.Show("¡Sale agua por la purga! La línea sigue presurizada.", ToastKind.Error);
             }
-        }
-
-        private void OnFlagRaised(FlagRaised evt)
-        {
-            if (evt.Key == "kit.collected")
-                CheckPpe();
+            _wasLeaking = evt.IsLeaking;
         }
 
         private void OnActionSignal(ActionSignal evt)
         {
-            if (evt.Key == PumpCasing.MaintenanceStartedSignal && !IsVerified())
+            if (evt.Key != PumpCasing.MaintenanceStartedSignal)
+                return;
+            CheckPpe();
+            var isolation = Services.Get<IsolationMonitor>();
+            if (isolation == null || !isolation.IsVerified)
                 _tracker.Report(MistakeIds.WorkWithoutVerify);
         }
-
-        /// <summary>Verificado = se completó la lectura de 0 bar del paso 6 (luego del try-out).</summary>
-        private bool IsVerified() =>
-            _runner != null && _runner.Progress != null && _runner.Progress.IsTaskDone("S6.gauge");
 
         private void CheckPpe()
         {

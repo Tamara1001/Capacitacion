@@ -42,6 +42,17 @@ namespace LotoSim.Tests
             return step;
         }
 
+        private StepDefinition HoldStep(string id, string holdUntilFlag, TaskCondition condition)
+        {
+            var step = ScriptableObject.CreateInstance<StepDefinition>();
+            step.EditorInitialize(id, id, string.Empty, false, new List<TaskDefinition>
+            {
+                new($"{id}.0", "Tarea", new[] { condition }, new string[0], holdUntilFlag)
+            });
+            _created.Add(step);
+            return step;
+        }
+
         private ProcedureDefinition Procedure(params StepDefinition[] steps)
         {
             var procedure = ScriptableObject.CreateInstance<ProcedureDefinition>();
@@ -119,6 +130,52 @@ namespace LotoSim.Tests
 
             progress.Notify("stop");
             Assert.IsTrue(progress.IsComplete);
+        }
+
+        [Test]
+        public void Notify_HeldTaskUndone_GoesBackAndForgetsLaterSignals()
+        {
+            var world = new FakeWorld();
+            world.Devices["DS-101"] = DeviceState.Off;
+            var progress = new ProcedureProgress(Procedure(
+                HoldStep("S0", "work", TaskCondition.DeviceIs("DS-101", DeviceState.Off)),
+                Step("S1", false, TaskCondition.Signal("tryout")),
+                Step("S2", false, TaskCondition.Flag("work"))), world);
+            int reopened = -1;
+            progress.StepReopened += i => reopened = i;
+
+            progress.Begin();
+            progress.Notify("tryout");
+            Assert.AreEqual(2, progress.CurrentStepIndex);
+
+            world.Devices["DS-101"] = DeviceState.On;
+            progress.Notify();
+            Assert.AreEqual(0, reopened);
+            Assert.AreEqual(0, progress.CurrentStepIndex);
+
+            world.Devices["DS-101"] = DeviceState.Off;
+            progress.Notify();
+            Assert.AreEqual(1, progress.CurrentStepIndex, "La prueba anterior no vale: hay que repetirla");
+        }
+
+        [Test]
+        public void Notify_HeldTaskUndoneAfterFlag_StaysDone()
+        {
+            var world = new FakeWorld();
+            world.Devices["DS-101"] = DeviceState.Off;
+            var progress = new ProcedureProgress(Procedure(
+                HoldStep("S0", "work", TaskCondition.DeviceIs("DS-101", DeviceState.Off)),
+                Step("S1", false, TaskCondition.Flag("work")),
+                Step("S2", false, TaskCondition.Flag("end"))), world);
+
+            progress.Begin();
+            world.Flags.Add("work");
+            progress.Notify();
+            world.Devices["DS-101"] = DeviceState.On;
+            progress.Notify();
+
+            Assert.AreEqual(2, progress.CurrentStepIndex);
+            Assert.IsTrue(progress.IsTaskDone(0, 0));
         }
 
         [Test]
