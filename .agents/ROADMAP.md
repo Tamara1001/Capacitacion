@@ -81,7 +81,9 @@ Fases y motivos en [AUDIT_V2.md](AUDIT_V2.md); decisiones en [DECISIONS.md](DECI
 ### Siguientes
 - [ ] F1 — Procedimiento v2
   - [x] Guion escrito, con norma argentina: [PROCEDURE_V2.md](PROCEDURE_V2.md)
-  - [ ] Validarlo con un profesional de higiene y seguridad (preguntas en §5) y resolver lo marcado "a confirmar" (§4.2)
+  - [x] Guion aprobado por la dueña para la demo (2026-12-24)
+  - [ ] Aviso visible "demostración, no certifica" en el inicio y el reporte
+  - Sólo si se vende una capacitación real: revisión de un profesional de higiene y seguridad (preguntas en §5) y resolver lo marcado "a confirmar" (§4.2)
   - [ ] Implementarlo con el arte actual: código, datos, escena y tests (§6)
 - [ ] F2 en adelante: ver AUDIT_V2.md §3
 

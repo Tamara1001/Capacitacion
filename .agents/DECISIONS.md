@@ -54,7 +54,7 @@ Decidido con la dueña del proyecto a partir de [AUDIT_V2.md](AUDIT_V2.md).
 | Visor | Meta Quest 2 o Quest 3, autónomo | El presupuesto gráfico se fija para **Quest 2**. |
 | Destino | Demo para mostrar capacidades y atraer empresas que quieran sus propias capacitaciones | Prioriza primera impresión y que se note lo adaptable. |
 | Norma | Argentina | Reemplaza a OSHA como referencia principal. Las normas citadas se verifican con el especialista. |
-| Validación | Un profesional de higiene y seguridad revisa el guion antes de cerrarlo | |
+| Validación | Guion v2 aprobado por la dueña del proyecto (2026-12-24). Un profesional de higiene y seguridad lo revisa recién si se vende una capacitación real | Es una demo para buscar clientes, no se usa para capacitar. Tiene que mostrar un aviso visible: "demostración, no certifica" |
 | Versión web | Se mantiene, como demo de fácil acceso | |
 | Cambio de sello | Jugable, versión corta de 3 o 4 acciones | |
 | Consecuencias | Chorro, chispa y corte a negro con explicación; sin heridas | |

@@ -1,6 +1,6 @@
 # PROCEDURE V2 — Guion del procedimiento LOTO (Bomba P-101)
 
-Estado: **propuesta de F1, sin validar** (2026-12-24). Falta la revisión de un profesional de higiene y seguridad (§5).
+Estado: **aprobado para la demo** por la dueña del proyecto (2026-12-24), sin implementar todavía. No lo revisó un profesional de higiene y seguridad: hace falta antes de usarlo en una capacitación real (§5).
 Hasta que se implemente, lo que hace el simulador es lo que dice [PROCEDURE.md](PROCEDURE.md).
 
 Resuelve los hallazgos R1 a R9 de [AUDIT_V2.md](AUDIT_V2.md) con las decisiones de [DECISIONS.md](DECISIONS.md) (sección V2). Marcas usadas:
