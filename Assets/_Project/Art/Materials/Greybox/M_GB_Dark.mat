@@ -34,12 +34,15 @@ Material:
     m_Ints: []
     m_Floats:
     - _BumpScale: 1
+    - _Grime: 0.3
     - _Metallic: 0
     - _Meters: 0.12
     - _Smoothness: 0.28
+    - _Wear: 0.35
     m_Colors:
     - _BaseColor: {r: 0.14901961, g: 0.15686275, b: 0.16470589, a: 1}
     - _HighlightColor: {r: 0, g: 0, b: 0, a: 0}
+    - _WearColor: {r: 0.2901961, g: 0.3019608, b: 0.3137255, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &9009900805097731571

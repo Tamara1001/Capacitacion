@@ -25,31 +25,31 @@ namespace LotoSim.Editor
                 sheet = SurfaceTextures.Corrugated();
 
             // Sala
-            Add("Floor", "#BDBEB9", 0f, 0.5f, SurfaceTextures.Floor());
+            Add("Floor", "#BDBEB9", 0f, 0.5f, SurfaceTextures.Floor(), grime: 0.55f);
             Add("Wall", "#ECEAE3", 0f, 0.16f, plaster);
             Add("Dado", "#8FA3A8", 0f, 0.36f, plaster);
             Add("Ceiling", "#DCE0E1", 0.05f, 0.35f, sheet);
             Add("Beam", "#6F7A82", 0.1f, 0.42f, paint);
-            Add("Door", "#45627D", 0.05f, 0.45f, paint);
+            Add("Door", "#45627D", 0.05f, 0.45f, paint, 0.6f);
             Add("Wood", "#A88A68", 0f, 0.35f, wood);
 
             // Equipos
-            Add("PumpBlue", "#2B5C93", 0f, 0.55f, paint);
-            Add("PipeGreen", "#357B54", 0f, 0.55f, paint);
-            Add("Steel", "#B2B9BD", 0.8f, 0.58f, brushed);
-            Add("Graphite", "#3A4147", 0.25f, 0.42f, paint);
-            Add("GreyPaint", "#98A1A5", 0f, 0.46f, paint);
+            Add("PumpBlue", "#2B5C93", 0f, 0.55f, paint, 0.75f);
+            Add("PipeGreen", "#357B54", 0f, 0.55f, paint, 0.6f);
+            Add("Steel", "#B2B9BD", 0.8f, 0.58f, brushed, 0.5f, "#D3D8DB");
+            Add("Graphite", "#3A4147", 0.25f, 0.42f, paint, 0.7f, "#7C8489");
+            Add("GreyPaint", "#98A1A5", 0f, 0.46f, paint, 0.5f, "#C9CED0");
             Add("Plate", "#BFC6C9", 0.35f, 0.5f, brushed);
-            Add("Locker", "#53718C", 0f, 0.44f, paint);
-            Add("Panel", "#DAD8CF", 0f, 0.46f, paint);
-            Add("Dark", "#26282A", 0f, 0.28f, rubber);
+            Add("Locker", "#53718C", 0f, 0.44f, paint, 0.6f);
+            Add("Panel", "#DAD8CF", 0f, 0.46f, paint, 0.45f, "#8F9698");
+            Add("Dark", "#26282A", 0f, 0.28f, rubber, 0.35f, "#4A4D50");
             Add("Worn", "#6E5C49", 0.55f, 0.32f, brushed);
 
             // Seguridad y mano
-            Add("Orange", "#DE6F1D", 0f, 0.5f, paint);
-            Add("Red", "#BE261E", 0f, 0.55f, paint);
+            Add("Orange", "#DE6F1D", 0f, 0.5f, paint, 0.35f, "#E9A877");
+            Add("Red", "#BE261E", 0f, 0.55f, paint, 0.35f, "#D8776F");
             Add("Green", "#2C8F5B", 0f, 0.5f, paint);
-            Add("Yellow", "#E9AE1B", 0f, 0.5f, paint);
+            Add("Yellow", "#E9AE1B", 0f, 0.5f, paint, 0.6f);
             Add("Blue", "#2A5C8E", 0f, 0.42f, paint);
             Add("White", "#F1F2EE", 0f, 0.4f, paint);
             Add("Sign_2D7FF9", "#1F5FA8", 0f, 0.45f, paint);
@@ -68,7 +68,8 @@ namespace LotoSim.Editor
             Debug.Log("[Estilo] Materiales, reflejos y render regenerados");
         }
 
-        private static void Add(string name, string hex, float metallic, float smoothness, Surface surface)
+        private static void Add(string name, string hex, float metallic, float smoothness, Surface surface,
+            float wear = 0f, string wearHex = "#9AA1A5", float grime = 0.3f)
         {
             string path = $"{MaterialsFolder}M_GB_{name}.mat";
             var shader = Shader.Find("LotoSim/SurfaceLit") ?? throw new InvalidOperationException("Falta LotoSim/SurfaceLit");
@@ -89,6 +90,10 @@ namespace LotoSim.Editor
             material.SetColor("_BaseColor", color);
             material.SetFloat("_Metallic", metallic);
             material.SetFloat("_Smoothness", smoothness);
+            material.SetFloat("_Wear", wear);
+            ColorUtility.TryParseHtmlString(wearHex, out var wearColor);
+            material.SetColor("_WearColor", wearColor);
+            material.SetFloat("_Grime", grime);
             material.SetTexture("_BaseMap", surface?.Color);
             material.SetTexture("_BumpMap", surface?.Normal);
             material.SetFloat("_Meters", surface?.Meters ?? 1f);

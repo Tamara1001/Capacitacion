@@ -5,7 +5,8 @@ namespace LotoSim.Editor
 {
     /// <summary>
     /// Configuración automática de los FBX de Assets/_Project/Art/Models: sin animación,
-    /// UV2 para lightmaps y materiales remapeados por nombre a los M_GB_* existentes.
+    /// y materiales remapeados por nombre a los M_GB_* existentes. Sin UV2: la luz es en tiempo real; si algún día
+    /// se hornea, volver a activar generateSecondaryUV.
     /// </summary>
     public sealed class ModelImportPostprocessor : AssetPostprocessor
     {
@@ -25,11 +26,12 @@ namespace LotoSim.Editor
             importer.importLights = false;
             importer.importBlendShapes = false;
             importer.importVisibility = false;
-            importer.generateSecondaryUV = true;
+            importer.generateSecondaryUV = false;
             importer.useFileScale = true;
             importer.globalScale = 1f;
             importer.isReadable = false;
-            importer.meshCompression = ModelImporterMeshCompression.Medium;
+            // Baja: con más compresión los textos en relieve (décimas de milímetro) se mezclan con su chapa.
+            importer.meshCompression = ModelImporterMeshCompression.Low;
             importer.importNormals = ModelImporterNormals.Import;
             importer.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
             importer.materialLocation = ModelImporterMaterialLocation.External;

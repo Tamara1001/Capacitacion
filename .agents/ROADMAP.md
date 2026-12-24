@@ -47,7 +47,8 @@ Marcar `[x]` al completar. Cada hito termina con una build WebGL probada.
 - [x] **Bug WASD — causa encontrada**: el usuario juega por streaming desde el celular y el teclado virtual manda *caracteres* (eventos de texto), no teclas físicas: el Input System nunca ve la W "presionada". `TextKeyBridge` convierte w/a/s/d tipeadas en pasos cortos (0,4 s) y 1-5/t/r/p/Tab/Esc en atajos. Antes de dar con esto: no se podía reproducir con teclado real (funciona en el Editor y en Chrome). Se endureció igual: el movimiento cae al teclado directo (WASD/flechas) si la acción `Move` llega en cero, el Editor enruta el teclado al juego aunque la Game view no tenga foco (`LotoSim.inputsettings`) y F3 muestra un overlay de diagnóstico. Si el usuario lo sigue viendo, pedir una captura del F3.
 - [x] Materiales con textura (`LotoSim/SurfaceLit`, 2026-12-24): reemplazan al atlas de paleta y al shader de contornos, que se quitó; ghost sigue como material transparente
 - [x] Modelos Blender prioridad A (bomba, válvulas, manómetro, seccionador, botonera, candado, etiqueta, bloqueo) — falta `SM_Key`
-- [ ] Modelos prioridad B: [x] estación LOTO, locker + EPP, tablero; falta kit de cañerías (`SM_Pipe_*`) y `SM_ElectricalPanel` como modelo propio
+- [x] Modelos prioridad B: estación LOTO, locker + EPP, tablero y cañerías
+- [x] Segunda pasada de modelos y materiales (2026-12-24): todos rehechos con más detalle, rótulos y cantos gastados; ya no quedan piezas de cubos y cilindros sueltos en la bomba, el EPP ni la zona
 - [x] Sala, ambientación y señalética; [x] operador (`SM_Operator`, propio en lugar de NPC CC0)
 - [ ] Iluminación horneada (hoy realtime) + [x] post-procesado leve (`PP_PumpRoom`)
 - [x] Tablet diegética (pestañas Pasos / Tarjeta LOTO / OT)
@@ -90,7 +91,7 @@ Fases y motivos en [AUDIT_V2.md](AUDIT_V2.md); decisiones en [DECISIONS.md](DECI
 - [ ] F2 en adelante: ver AUDIT_V2.md §3
 
 ## Backlog v2+
-- Arte: iluminación horneada, `SM_Key`, kit de cañerías `SM_Pipe_*`, mixer de audio, íconos de UI.
+- Arte: iluminación horneada, `SM_Key`, mixer de audio, íconos de UI.
 - Port VR: XR Interaction Toolkit + OpenXR, `XRInteractorAdapter`, tablet en muñeca, teleport.
 - Multímetro / detector de tensión en la verificación.
 - Pinza multi-candado (hasp) y caja de bloqueo grupal (varios trabajadores).

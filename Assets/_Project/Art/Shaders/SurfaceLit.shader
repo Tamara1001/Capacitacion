@@ -12,6 +12,10 @@ Shader "LotoSim/SurfaceLit"
         _Meters ("Metros que cubre la textura", Float) = 1
         _Metallic ("Metálico", Range(0, 1)) = 0
         _Smoothness ("Brillo", Range(0, 1)) = 0.4
+        // Los modelos traen los cantos marcados en el color de vértice (0 = canto). Sin color de vértice no hay desgaste.
+        _Wear ("Desgaste de los cantos", Range(0, 1)) = 0
+        _WearColor ("Color debajo de la pintura", Color) = (0.6, 0.62, 0.63, 1)
+        _Grime ("Suciedad", Range(0, 1)) = 0.3
         [HideInInspector] _HighlightColor ("Resaltado", Color) = (0, 0, 0, 0)
     }
 
@@ -29,6 +33,9 @@ Shader "LotoSim/SurfaceLit"
             half _BumpScale;
             half _Metallic;
             half _Smoothness;
+            half4 _WearColor;
+            half _Wear;
+            half _Grime;
         CBUFFER_END
 
         float3 ObjectScale()
@@ -63,12 +70,14 @@ Shader "LotoSim/SurfaceLit"
             {
                 float4 positionOS : POSITION;
                 float3 normalOS : NORMAL;
+                half4 color : COLOR;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             struct Varyings
             {
                 float4 positionCS : SV_POSITION;
+                half edge : COLOR;
                 float3 positionWS : TEXCOORD0;
                 float3 meters : TEXCOORD1;   // posición propia del objeto, en metros
                 float3 normal : TEXCOORD2;   // normal propia, sin la escala
@@ -85,6 +94,7 @@ Shader "LotoSim/SurfaceLit"
                 float3 scale = ObjectScale();
                 output.positionWS = TransformObjectToWorld(input.positionOS.xyz);
                 output.positionCS = TransformWorldToHClip(output.positionWS);
+                output.edge = 1.0 - input.color.r;
                 output.meters = input.positionOS.xyz * scale;
                 output.normal = input.normalOS / max(scale, 1e-5);
                 return output;
@@ -127,10 +137,15 @@ Shader "LotoSim/SurfaceLit"
                 data.shadowMask = half4(1, 1, 1, 1);
 
                 SurfaceData surface = (SurfaceData)0;
-                surface.albedo = _BaseColor.rgb * tint;
-                surface.metallic = _Metallic;
+                // Dos muestras más de la misma textura, a otra escala: rompen la repetición y dan manchas y saltaduras.
+                half blotch = saturate((SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, (p.xy + p.zz * float2(0.37, 0.61)) * 0.29).g - 0.84) * 6.5);
+                half chip = saturate((SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, (p.xy + p.zz * float2(0.71, 0.43)) * 3.1).g - 0.84) * 6.5);
+                half worn = input.edge * _Wear * smoothstep(0.3, 0.75, chip * 0.6 + blotch * 0.4 + _Wear * 0.2);
+                half dirt = _Grime * (1.0 - blotch);
+                surface.albedo = lerp(_BaseColor.rgb * tint * (1.0 - dirt * 0.22), _WearColor.rgb, worn);
+                surface.metallic = lerp(_Metallic, max(_Metallic, 0.55), worn);
                 // Lo gastado o sucio (más oscuro en la textura) brilla un poco menos.
-                surface.smoothness = saturate(_Smoothness - (1.0 - tint.g) * 0.25);
+                surface.smoothness = saturate(_Smoothness - (1.0 - tint.g) * 0.25 - dirt * 0.16);
                 surface.normalTS = half3(0, 0, 1);
                 surface.occlusion = 1;
                 surface.alpha = 1;

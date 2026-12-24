@@ -4,7 +4,7 @@
 **Realismo simplificado**: formas simples con materiales creíbles, como en el proyecto `ModelosEmpresas`, que es la referencia de estilo. Debe verse *profesional*, no caricaturesco. **Sin contornos.**
 
 - Geometría low/mid-poly con **biseles** en bordes visibles (lee bien con luz).
-- Materiales con textura gris y normales generadas por código (`SurfaceTextures`) y el color puesto en el material: hormigón, revoque, pintura, metal cepillado, goma, tela, madera y chapa. Shader `LotoSim/SurfaceLit`: proyecta la textura en metros, así que no depende de las UV del modelo.
+- Materiales con textura gris y normales generadas por código (`SurfaceTextures`) y el color puesto en el material: hormigón, revoque, pintura, metal cepillado, goma, tela, madera y chapa. Shader `LotoSim/SurfaceLit`: proyecta la textura en metros, así que no depende de las UV del modelo. Suma suciedad suave y pintura gastada en los cantos (`_Wear`, `_WearColor`, `_Grime` por material).
 - Los metales reflejan un cubemap de galpón (`T_RoomReflection`).
 - Todo se regenera desde `LotoSim ▸ Estilo ▸ Regenerar materiales y render` (`VisualStyleBuilder`): los colores se cambian ahí, no en cada material.
 - Una luz principal en tiempo real con sombras suaves, ambiente claro y oclusión ambiental (SSAO). Interior bien iluminado (luminarias LED de techo). Iluminación horneada: pendiente.

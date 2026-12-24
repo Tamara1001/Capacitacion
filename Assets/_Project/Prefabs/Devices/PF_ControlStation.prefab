@@ -853,10 +853,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -5648767689465423854, guid: 6cb9d5dd7453c574d88ef7eadb0bf20b, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 3edd1a1b67e0d1e49a1b3262147e7d9d, type: 2}
     - target: {fileID: 919132149155446097, guid: 6cb9d5dd7453c574d88ef7eadb0bf20b, type: 3}
       propertyPath: m_Name
       value: SM_PushButton
@@ -1048,10 +1044,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -5648767689465423854, guid: 6cb9d5dd7453c574d88ef7eadb0bf20b, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 44552681d3d224643831da4ada0ee878, type: 2}
     - target: {fileID: -5648767689465423854, guid: 6cb9d5dd7453c574d88ef7eadb0bf20b, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 

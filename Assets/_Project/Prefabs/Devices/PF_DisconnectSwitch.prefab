@@ -667,10 +667,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -1732973582769949737, guid: 24285b079df4a4342885e67bc84b5e56, type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 9e94eefda8bac4547afccc4211e59ad5, type: 2}
     - target: {fileID: 919132149155446097, guid: 24285b079df4a4342885e67bc84b5e56, type: 3}
       propertyPath: m_Name
       value: SM_Padlock
@@ -733,10 +729,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -1071990569801666661, guid: 77cc5bd0f9ada7f40a026e2e06d1d002, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 9e94eefda8bac4547afccc4211e59ad5, type: 2}
     - target: {fileID: 919132149155446097, guid: 77cc5bd0f9ada7f40a026e2e06d1d002, type: 3}
       propertyPath: m_Name
       value: SM_DisconnectSwitch
@@ -803,10 +795,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_LotoTag
       objectReference: {fileID: 0}
-    - target: {fileID: 3425033819454991987, guid: a3f7b61770545f641a57ec790d8121bb, type: 3}
-      propertyPath: 'm_Materials.Array.data[2]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 9e94eefda8bac4547afccc4211e59ad5, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

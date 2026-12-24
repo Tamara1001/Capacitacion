@@ -89,3 +89,4 @@ Decidido con la dueña del proyecto a partir de [AUDIT_V2.md](AUDIT_V2.md).
 | Contornos | Se quitan. El objeto se aclara y la guía es una etiqueta chica en el mundo. |
 | Texturas | Generadas por código, sin descargas ni licencias; color en el material. |
 | Calidad web | Se sube el nivel *Mobile*, que es el que usa la web: antes se veía peor que en el editor. |
+| Detalle | Todo modelado por script en Blender, con bulones, rótulos y cantos biselados. El desgaste va en el color de vértice, sin texturas propias por modelo. |

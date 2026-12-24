@@ -7,35 +7,29 @@
 4. Toda pieza externa se registra en la tabla de licencias de abajo.
 
 ## Modelos a medida (Blender)
-| Prioridad | Asset | Notas de diseño |
-|-----------|-------|-----------------|
-| A | `SM_PumpCentrifugal` | Carcasa voluta + motor + acople con guarda + base. Separar carcasa/tapa para el "cambio de sello". |
-| A | `SM_LeverValve` | Válvula esférica bridada; palanca como objeto aparte con pivot en el eje; agujero para el bloqueo. |
-| A | `SM_BleedValve` | Válvula chica de purga con manija mariposa. |
-| A | `SM_PressureGauge` | Caja, dial (textura simple) y aguja separada (pivot en el centro). |
-| A | `SM_DisconnectSwitch` | Caja de seccionador con palanca roja + orejas para candado (posición OFF). |
-| A | `SM_ControlStation` | Pedestal con botón START verde, STOP rojo, luz piloto. |
-| A | `SM_Padlock` | Candado LOTO rojo, arco metálico separado (abierto/cerrado). Referencia: IFAM / Brady. |
-| A | `SM_LotoTag` | Etiqueta rectangular con ojal; la cara frontal es un quad con texto TMP en Unity. |
-| A | `SM_ValveLockout` | Bloqueo de válvula de palanca (tipo "cuna" que envuelve la palanca). |
-| A | `SM_Key` | Llave del candado. |
-| B | `SM_LotoStation` | Tablero naranja con perchas. |
-| B | `SM_Locker`, `SM_Helmet`, `SM_SafetyGlasses`, `SM_DielectricGloves` (+ distractores: gorra, guantes de tela, auriculares) | |
-| B | `SM_ElectricalPanel` | Tablero con 3 seccionadores, rótulos. |
-| B | `SM_Pipe_*` | Kit modular: recto 1 m, codo 90°, T, brida, soporte. |
-| C | Sala: paredes, piso técnico, techo, luminarias, puerta | Modular 2 m. |
-| C | `SM_Radio`, `SM_Bucket`, herramientas (`SM_Wrench`, `SM_Screwdriver`) | |
-| C | NPC operador | Personaje low-poly estilizado (Quaternius/Kenney CC0) con idle; o maniquí estilizado propio. |
+Todos salen de `Blender/scripts/`: una función `@asset` por modelo, que genera `SM_<nombre>.fbx`.
+
+| Archivo | Modelos |
+|---------|---------|
+| `props_pump.py` | Bomba y motor (`PumpSkid`, `PumpCasing`), acople y su protector, brida, válvula esférica con palanca aparte, purga, manómetro con aguja aparte |
+| `props_electrical.py` | Tablero, seccionador con palanca aparte, botonera, pulsador, piloto, caja de bornes |
+| `props_loto.py` | Candado, etiqueta, bloqueo de válvula, estación LOTO |
+| `props_people.py` | Casco, anteojos, guantes, gorra, protector auditivo y operador |
+| `props_room.py` | Cañerías de succión y descarga, chapas de identificación con sus soportes, postes y cadena, caja de repuestos, sello mecánico, muebles, herramientas, portón, luminaria, bandeja, matafuego |
+| `loto_lib.py` | Utilidades: torneado (`lathe`), perfil extruido (`prism`), caño (`tube`), volumen orgánico (`loft`, `capsule`), texto en relieve, tornillos, biseles y exportación |
+
+Pendiente: `SM_Key` (llave del candado).
 
 ## Reglas de exportación Blender → Unity
 - Unidades métricas, escala 1.0; **1 BU = 1 m**.
 - Pivots en el punto lógico de interacción (eje de la palanca, centro de la aguja, ojal del candado).
 - Aplicar transforms antes de exportar. Export FBX: *Apply Scalings: FBX All*, *Forward: -Z*, *Up: Y*, *Apply Transform* ✓, sólo mesh (sin cámaras/luces), normales con *Smoothing: Face*.
 - Nombres de objetos dentro del FBX en inglés (`Lever`, `Needle`, `Shackle`) para buscarlos desde scripts/prefabs.
-- UVs: no hacen falta para los materiales `LotoSim/SurfaceLit` (proyectan la textura en metros). UV2 para lightmaps: dejar que Unity genere (*Generate Lightmap UVs*) salvo problemas.
-- Presupuesto: props chicos < 1.5k tris; bomba completa < 15k tris; escena total visible < 300k tris.
-- Script de export reutilizable en `Blender/scripts/export_fbx.py`; cada asset tiene su script `Blender/scripts/build_<asset>.py` cuando se genera proceduralmente.
-- Ejecución: `blender -b -P Blender/scripts/build_padlock.py -- --out Assets/_Project/Art/Models/SM_Padlock.fbx`.
+- UVs: no hacen falta para los materiales `LotoSim/SurfaceLit` (proyectan la textura en metros). Sin UV2 mientras la luz sea en tiempo real; si se hornea, activar `generateSecondaryUV` en `ModelImportPostprocessor`.
+- **Color de vértice "Wear"**: 0 en los cantos biselados y 1 en las caras. El shader lo usa para gastar la pintura en los bordes; lo marcan solos los biseles de `loto_lib`.
+- **No cambiar** el nombre del FBX, de sus objetos ni de los materiales `M_GB_*`, ni mover los pivots: los prefabs dependen de eso.
+- Presupuesto: props chicos < 5k tris; piezas protagonistas (bomba, motor, operador) < 30k. Medido en la web el 2026-12-24: unos 640k triángulos dibujados por cuadro, contando sombras y profundidad. Para Quest habrá que hacer versiones livianas.
+- Ejecución (todos, o sólo los nombrados al final): `blender -b --factory-startup -P Blender/scripts/build_props.py -- Assets/_Project/Art/Models [Helmet Door ...]`.
 
 ## Audio necesario
 | Clip | Fuente sugerida |
@@ -58,6 +52,6 @@ Formato en repo: `.wav` 44.1 kHz; import en Unity: SFX cortos *Decompress On Loa
 | Barlow (Regular/SemiBold/Bold) | The Barlow Project Authors | SIL OFL 1.1 | https://github.com/jpt/barlow | UI (TMP SDF en `UI/Fonts`). Reemplaza a Inter |
 | Kenney Impact Sounds / Interface Sounds | Kenney | CC0 | https://kenney.nl | SFX y UI en `Audio/SFX`, `Audio/UI` |
 | AMB_MotorHum, AMB_RoomHVAC | Propio (`Tools/audio/synth_loops.py`) | Propio | — | Ambiente |
-| Modelos `SM_*` | Propio (`Blender/scripts/build_props.py`) | Propio | — | Props de la sala |
+| Modelos `SM_*` | Propio (`Blender/scripts/`) | Propio | — | Props de la sala |
 
 Mantener este registro actualizado; se publica como *Créditos* en el menú.
