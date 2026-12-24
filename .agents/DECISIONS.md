@@ -81,3 +81,11 @@ Decidido con la dueña del proyecto a partir de [AUDIT_V2.md](AUDIT_V2.md).
 | EPP | A lo sumo un error por acción, el más grave que no se haya registrado. |
 | Formularios | En guiado un dato equivocado se explica y se corrige; en evaluación se acepta como quedó y va al reporte. |
 | Un click y mantener | Con la mano vacía, un click prueba la palanca bloqueada; mantener apretado mueve palancas o retira el candado. |
+
+### Estilo visual (2026-12-24)
+| Tema | Decisión |
+|------|----------|
+| Referencia | Realismo simplificado al modo de `ModelosEmpresas`. Pedido de la dueña: no convencían los contornos ni el estilo anterior. |
+| Contornos | Se quitan. El objeto se aclara y la guía es una etiqueta chica en el mundo. |
+| Texturas | Generadas por código, sin descargas ni licencias; color en el material. |
+| Calidad web | Se sube el nivel *Mobile*, que es el que usa la web: antes se veía peor que en el editor. |

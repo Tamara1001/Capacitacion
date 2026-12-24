@@ -987,7 +987,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Guidance.HighlightTarget
   _ids: []
-  _markerOffset: 0.18
+  _markerOffset: 0.08
 --- !u!1 &1529742653212924400
 GameObject:
   m_ObjectHideFlags: 0
@@ -2473,7 +2473,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Guidance.HighlightTarget
   _ids: []
-  _markerOffset: 0.18
+  _markerOffset: 0.08
 --- !u!1 &3982789591322421108
 GameObject:
   m_ObjectHideFlags: 0
@@ -2828,7 +2828,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Guidance.HighlightTarget
   _ids: []
-  _markerOffset: 0.18
+  _markerOffset: 0.08
 --- !u!1 &4646794416617356340
 GameObject:
   m_ObjectHideFlags: 0
@@ -3110,7 +3110,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Guidance.HighlightTarget
   _ids: []
-  _markerOffset: 0.18
+  _markerOffset: 0.08
 --- !u!1 &4812693898144795984
 GameObject:
   m_ObjectHideFlags: 0
@@ -3197,7 +3197,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Guidance.HighlightTarget
   _ids: []
-  _markerOffset: 0.18
+  _markerOffset: 0.08
 --- !u!1 &4847784336677716720
 GameObject:
   m_ObjectHideFlags: 0
@@ -3555,7 +3555,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Guidance.HighlightTarget
   _ids: []
-  _markerOffset: 0.18
+  _markerOffset: 0.08
 --- !u!1 &5622130618800864480
 GameObject:
   m_ObjectHideFlags: 0
@@ -3833,7 +3833,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Guidance.HighlightTarget
   _ids: []
-  _markerOffset: 0.18
+  _markerOffset: 0.08
 --- !u!1 &6223112139463926110
 GameObject:
   m_ObjectHideFlags: 0
@@ -4269,7 +4269,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Guidance.HighlightTarget
   _ids: []
-  _markerOffset: 0.18
+  _markerOffset: 0.08
 --- !u!1 &7476679514858937979
 GameObject:
   m_ObjectHideFlags: 0
@@ -5560,7 +5560,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Guidance.HighlightTarget
   _ids: []
-  _markerOffset: 0.18
+  _markerOffset: 0.08
 --- !u!1001 &1610340519329964466
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5796,7 +5796,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Guidance.HighlightTarget
   _ids: []
-  _markerOffset: 0.18
+  _markerOffset: 0.08
 --- !u!1001 &4004895345273325211
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6041,7 +6041,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Guidance.HighlightTarget
   _ids: []
-  _markerOffset: 0.18
+  _markerOffset: 0.08
 --- !u!1001 &6873570844647021751
 PrefabInstance:
   m_ObjectHideFlags: 0

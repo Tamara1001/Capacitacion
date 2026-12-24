@@ -208,7 +208,7 @@ namespace LotoSim.UI
             }
             bool actionable = _interactor.TargetInReach && _interactor.TargetEnabled;
             string content = actionable ? ActionPrompt(prompt) : $"<color={PendingColor}>{prompt}</color>";
-            _prompt.text = $"<mark=#1C1F24CC padding=\"20,20,8,8\">{content}</mark>";
+            _prompt.text = content;
         }
 
         private string ActionPrompt(string prompt)

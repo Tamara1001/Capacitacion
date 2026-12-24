@@ -334,11 +334,15 @@ PrefabInstance:
     - target: {fileID: -5930041980729405407, guid: 10c886f290f178a4b8a4900eeaebcd1d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 9955e9d406766b64483e7dfeb6ab03c1, type: 2}
+      objectReference: {fileID: 2100000, guid: 9e94eefda8bac4547afccc4211e59ad5, type: 2}
     - target: {fileID: -5930041980729405407, guid: 10c886f290f178a4b8a4900eeaebcd1d, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
-      objectReference: {fileID: 2100000, guid: 9955e9d406766b64483e7dfeb6ab03c1, type: 2}
+      objectReference: {fileID: 2100000, guid: 9e94eefda8bac4547afccc4211e59ad5, type: 2}
+    - target: {fileID: -5930041980729405407, guid: 10c886f290f178a4b8a4900eeaebcd1d, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9e94eefda8bac4547afccc4211e59ad5, type: 2}
     - target: {fileID: 919132149155446097, guid: 10c886f290f178a4b8a4900eeaebcd1d, type: 3}
       propertyPath: m_Name
       value: SM_PumpCasing
@@ -416,7 +420,11 @@ PrefabInstance:
     - target: {fileID: -2211158031406018759, guid: 2cb0e5c4a78b4da46b1a67e69636a7d0, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 9955e9d406766b64483e7dfeb6ab03c1, type: 2}
+      objectReference: {fileID: 2100000, guid: 9e94eefda8bac4547afccc4211e59ad5, type: 2}
+    - target: {fileID: -2211158031406018759, guid: 2cb0e5c4a78b4da46b1a67e69636a7d0, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9e94eefda8bac4547afccc4211e59ad5, type: 2}
     - target: {fileID: 919132149155446097, guid: 2cb0e5c4a78b4da46b1a67e69636a7d0, type: 3}
       propertyPath: m_Name
       value: SM_PumpSkid
@@ -428,27 +436,31 @@ PrefabInstance:
     - target: {fileID: 1380410510977307052, guid: 2cb0e5c4a78b4da46b1a67e69636a7d0, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 9955e9d406766b64483e7dfeb6ab03c1, type: 2}
+      objectReference: {fileID: 2100000, guid: 9e94eefda8bac4547afccc4211e59ad5, type: 2}
+    - target: {fileID: 1380410510977307052, guid: 2cb0e5c4a78b4da46b1a67e69636a7d0, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9e94eefda8bac4547afccc4211e59ad5, type: 2}
     - target: {fileID: 1380410510977307052, guid: 2cb0e5c4a78b4da46b1a67e69636a7d0, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
       value: 
-      objectReference: {fileID: 2100000, guid: 9955e9d406766b64483e7dfeb6ab03c1, type: 2}
+      objectReference: {fileID: 2100000, guid: 9e94eefda8bac4547afccc4211e59ad5, type: 2}
     - target: {fileID: 1380410510977307052, guid: 2cb0e5c4a78b4da46b1a67e69636a7d0, type: 3}
       propertyPath: 'm_Materials.Array.data[3]'
       value: 
-      objectReference: {fileID: 2100000, guid: 9955e9d406766b64483e7dfeb6ab03c1, type: 2}
+      objectReference: {fileID: 2100000, guid: 9e94eefda8bac4547afccc4211e59ad5, type: 2}
     - target: {fileID: 1380410510977307052, guid: 2cb0e5c4a78b4da46b1a67e69636a7d0, type: 3}
       propertyPath: 'm_Materials.Array.data[4]'
       value: 
-      objectReference: {fileID: 2100000, guid: 9955e9d406766b64483e7dfeb6ab03c1, type: 2}
+      objectReference: {fileID: 2100000, guid: 9e94eefda8bac4547afccc4211e59ad5, type: 2}
     - target: {fileID: 8570508738602184819, guid: 2cb0e5c4a78b4da46b1a67e69636a7d0, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 9955e9d406766b64483e7dfeb6ab03c1, type: 2}
+      objectReference: {fileID: 2100000, guid: 9e94eefda8bac4547afccc4211e59ad5, type: 2}
     - target: {fileID: 8570508738602184819, guid: 2cb0e5c4a78b4da46b1a67e69636a7d0, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
-      objectReference: {fileID: 2100000, guid: 9955e9d406766b64483e7dfeb6ab03c1, type: 2}
+      objectReference: {fileID: 2100000, guid: 9e94eefda8bac4547afccc4211e59ad5, type: 2}
     - target: {fileID: 8969299704644354460, guid: 2cb0e5c4a78b4da46b1a67e69636a7d0, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 23

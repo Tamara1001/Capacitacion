@@ -37,7 +37,7 @@ Objetivo: lógica de capacitación **desacoplada** del input y de la presentaci�
 ### Interaction (clave para VR)
 - `IInteractor`: quién interactúa. Expone `HeldItem`, `Hover`, eventos. Implementaciones: `DesktopInteractor` (raycast desde el centro de la cámara) ahora; `XRInteractorAdapter` (XR Interaction Toolkit) en v2.
 - `IInteractable`: `CanInteract(IInteractor)`, `Interact(IInteractor)`, `GetPrompt()` → texto "Click: Cerrar válvula".
-- `IHoverable`: para outline y prompt.
+- `IHoverable`: para resaltado (`HoverHighlight`) y prompt.
 - `SignalInteractable`: interacción configurable que levanta un *flag* y/o emite una *signal* y muestra un aviso (EPP, rótulos de identificación, herramientas).
 - `LotoKit`: inventario de dispositivos LOTO (candado, etiqueta, bloqueo de válvula) + ítem seleccionado ("en mano") + llave. Desktop: barra inferior y teclas 1–3; VR: cinturón/caja.
 - `LotoStation`: entrega el kit y lo recibe al final (sólo con todos los dispositivos de vuelta y tras el mantenimiento).

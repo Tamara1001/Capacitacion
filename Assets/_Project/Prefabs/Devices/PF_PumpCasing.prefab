@@ -68,6 +68,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2074805ef4f4784b8721170221c7279, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Devices.PumpCasing
+  _cover: {fileID: 0}
+  _openOffset: {x: -0.12, y: 0, z: 0}
   _spawnOnDone:
   - {fileID: 0}
   - {fileID: 0}
@@ -84,7 +86,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Guidance.HighlightTarget
   _ids: []
-  _markerOffset: 0.18
+  _markerOffset: 0.08
 --- !u!1001 &4855884038045715752
 PrefabInstance:
   m_ObjectHideFlags: 0

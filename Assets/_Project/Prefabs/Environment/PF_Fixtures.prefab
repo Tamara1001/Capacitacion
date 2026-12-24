@@ -615,6 +615,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -3626586865575394361, guid: f5d090a330f37714eac2c4a89718e033, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: -1405989121903054488, guid: f5d090a330f37714eac2c4a89718e033, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 23
@@ -693,6 +697,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 23
       objectReference: {fileID: 0}
+    - target: {fileID: 3621961875806203950, guid: 7ffcbb6a0f0b9514f8e7f0f5898a0fcc, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8444964539082884567, guid: 7ffcbb6a0f0b9514f8e7f0f5898a0fcc, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 23
@@ -762,6 +770,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 7ffcbb6a0f0b9514f8e7f0f5898a0fcc, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 23
+      objectReference: {fileID: 0}
+    - target: {fileID: 3621961875806203950, guid: 7ffcbb6a0f0b9514f8e7f0f5898a0fcc, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8444964539082884567, guid: 7ffcbb6a0f0b9514f8e7f0f5898a0fcc, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -895,6 +907,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -3626586865575394361, guid: f5d090a330f37714eac2c4a89718e033, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: -1405989121903054488, guid: f5d090a330f37714eac2c4a89718e033, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 23
@@ -973,6 +989,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 23
       objectReference: {fileID: 0}
+    - target: {fileID: 3621961875806203950, guid: 7ffcbb6a0f0b9514f8e7f0f5898a0fcc, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8444964539082884567, guid: 7ffcbb6a0f0b9514f8e7f0f5898a0fcc, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 23
@@ -1042,6 +1062,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 7ffcbb6a0f0b9514f8e7f0f5898a0fcc, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 23
+      objectReference: {fileID: 0}
+    - target: {fileID: 3621961875806203950, guid: 7ffcbb6a0f0b9514f8e7f0f5898a0fcc, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8444964539082884567, guid: 7ffcbb6a0f0b9514f8e7f0f5898a0fcc, type: 3}
       propertyPath: m_StaticEditorFlags

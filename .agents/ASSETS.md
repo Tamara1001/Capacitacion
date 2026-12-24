@@ -32,7 +32,7 @@
 - Pivots en el punto lógico de interacción (eje de la palanca, centro de la aguja, ojal del candado).
 - Aplicar transforms antes de exportar. Export FBX: *Apply Scalings: FBX All*, *Forward: -Z*, *Up: Y*, *Apply Transform* ✓, sólo mesh (sin cámaras/luces), normales con *Smoothing: Face*.
 - Nombres de objetos dentro del FBX en inglés (`Lever`, `Needle`, `Shackle`) para buscarlos desde scripts/prefabs.
-- UVs: proyectar a celdas del atlas de paleta (un solo material `M_Palette` para casi todo). UV2 para lightmaps: dejar que Unity genere (*Generate Lightmap UVs*) salvo problemas.
+- UVs: no hacen falta para los materiales `LotoSim/SurfaceLit` (proyectan la textura en metros). UV2 para lightmaps: dejar que Unity genere (*Generate Lightmap UVs*) salvo problemas.
 - Presupuesto: props chicos < 1.5k tris; bomba completa < 15k tris; escena total visible < 300k tris.
 - Script de export reutilizable en `Blender/scripts/export_fbx.py`; cada asset tiene su script `Blender/scripts/build_<asset>.py` cuando se genera proceduralmente.
 - Ejecución: `blender -b -P Blender/scripts/build_padlock.py -- --out Assets/_Project/Art/Models/SM_Padlock.fbx`.

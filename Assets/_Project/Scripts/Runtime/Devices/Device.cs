@@ -84,7 +84,7 @@ namespace LotoSim.Devices
             hold = default;
             if (CanRemove(interactor))
             {
-                hold = new HoldAction($"Retirar {LotoItems.WithArticle(_socket.TopItem)} de {_displayName}", RemoveSeconds, true);
+                hold = new HoldAction($"Retirar {LotoItems.WithArticle(_socket.TopItem)} de {_displayName}".Replace(" de el ", " del "), RemoveSeconds, true);
                 return true;
             }
             if (Resolve(interactor, out var prompt) != ActionKind.Operate)

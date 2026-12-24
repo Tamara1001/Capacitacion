@@ -402,7 +402,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Guidance.HighlightTarget
   _ids: []
-  _markerOffset: 0.18
+  _markerOffset: 0.08
 --- !u!1 &6120854738203280991
 GameObject:
   m_ObjectHideFlags: 0

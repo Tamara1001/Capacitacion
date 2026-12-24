@@ -45,7 +45,7 @@ Marcar `[x]` al completar. Cada hito termina con una build WebGL probada.
 
 ## M3 — Arte y audio v1 (días 7–9)
 - [x] **Bug WASD — causa encontrada**: el usuario juega por streaming desde el celular y el teclado virtual manda *caracteres* (eventos de texto), no teclas físicas: el Input System nunca ve la W "presionada". `TextKeyBridge` convierte w/a/s/d tipeadas en pasos cortos (0,4 s) y 1-5/t/r/p/Tab/Esc en atajos. Antes de dar con esto: no se podía reproducir con teclado real (funciona en el Editor y en Chrome). Se endureció igual: el movimiento cae al teclado directo (WASD/flechas) si la acción `Move` llega en cero, el Editor enruta el teclado al juego aunque la Game view no tenga foco (`LotoSim.inputsettings`) y F3 muestra un overlay de diagnóstico. Si el usuario lo sigue viendo, pedir una captura del F3.
-- [ ] Atlas de paleta + material `M_Palette` (hoy: materiales planos `M_GB_*`); [x] shader de outline (`LotoSim/Outline`, hover blanco + objetivo ámbar); ghost sigue como material transparente
+- [x] Materiales con textura (`LotoSim/SurfaceLit`, 2026-12-24): reemplazan al atlas de paleta y al shader de contornos, que se quitó; ghost sigue como material transparente
 - [x] Modelos Blender prioridad A (bomba, válvulas, manómetro, seccionador, botonera, candado, etiqueta, bloqueo) — falta `SM_Key`
 - [ ] Modelos prioridad B: [x] estación LOTO, locker + EPP, tablero; falta kit de cañerías (`SM_Pipe_*`) y `SM_ElectricalPanel` como modelo propio
 - [x] Sala, ambientación y señalética; [x] operador (`SM_Operator`, propio en lugar de NPC CC0)
@@ -56,7 +56,7 @@ Marcar `[x]` al completar. Cada hito termina con una build WebGL probada.
 
 ## M4 — Pulido, rendimiento y entrega (días 10–12)
 - [x] Build web liviana: **12 MB** (antes 13), 1 aviso (antes 354) tras quitar `com.unity.ai.inference` (Sentis, sin dependientes)
-- [x] Control de calidad **Alta/Baja** (sombras, post-procesado y FXAA) en Pausa y Opciones, con auto-detección de FPS bajos (< 24) en la build web
+- [x] Control de calidad **Alta/Baja** (sombras, post-procesado, SSAO y MSAA) en Pausa y Opciones, con auto-detección de FPS bajos (< 24) en la build web
 - [ ] Medir en una notebook de oficina real (GPU integrada): ≥ 30 FPS, carga < 20 s. Sin hardware a mano no se pudo medir; el auto-ajuste cubre el caso
 - [x] Template WebGL propio (`Assets/WebGLTemplates/LotoSim`): responsive 16:9, pantalla de carga, errores sin `alert`, aviso en táctiles
 - [x] Zip para itch.io generado por `LotoSim ▸ Build ▸ WebGL` y guía en [PUBLISHING.md](PUBLISHING.md)
@@ -76,7 +76,7 @@ Fases y motivos en [AUDIT_V2.md](AUDIT_V2.md); decisiones en [DECISIONS.md](DECI
 - [x] PumpRoom con prefabs; el constructor viejo ya no puede pisarla
 - [ ] CI: correr los tests en cada push
 - [ ] Limpiar paquetes y ejemplos de TMP que no se usan (`com.unity.ai.assistant` es el que da el MCP de Unity: decidir si se queda. Con él, una corrida de tests en batch llegó a 16 GB de memoria; sin él, unos 5 GB sumando los procesos auxiliares)
-- [ ] Volver a generar y probar la build web
+- [x] Volver a generar y probar la build web (2026-12-24, 14 MB, con el guion v2 y el estilo nuevo)
 
 ### Siguientes
 - [x] F1 — Procedimiento v2 (2026-12-24): 53 tests Play Mode y 29 Edit Mode
@@ -86,11 +86,11 @@ Fases y motivos en [AUDIT_V2.md](AUDIT_V2.md); decisiones en [DECISIONS.md](DECI
   - Sólo si se vende una capacitación real: revisión de un profesional de higiene y seguridad (preguntas en §5) y resolver lo marcado "a confirmar" (§4.2)
   - [x] Implementado con arte provisorio: código, datos, escena y tests. Diferencias con el guion en su §6
   - [ ] Jugarlo a mano de punta a punta: los tests no juzgan ritmo, sonido ni claridad
-  - [ ] Volver a generar la build web (la publicable sigue siendo la v1)
+  - [x] Volver a generar la build web (2026-12-24)
 - [ ] F2 en adelante: ver AUDIT_V2.md §3
 
 ## Backlog v2+
-- Arte: iluminación horneada, atlas de paleta + `M_Palette`, `SM_Key`, kit de cañerías `SM_Pipe_*`, mixer de audio, íconos de UI.
+- Arte: iluminación horneada, `SM_Key`, kit de cañerías `SM_Pipe_*`, mixer de audio, íconos de UI.
 - Port VR: XR Interaction Toolkit + OpenXR, `XRInteractorAdapter`, tablet en muñeca, teleport.
 - Multímetro / detector de tensión en la verificación.
 - Pinza multi-candado (hasp) y caja de bloqueo grupal (varios trabajadores).

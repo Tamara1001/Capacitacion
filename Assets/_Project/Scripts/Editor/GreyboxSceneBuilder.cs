@@ -55,7 +55,6 @@ namespace LotoSim.Editor
             Mat("Skin", "#C9A27E", 0.3f);
             Mat("Glass", "#9FC3D9", 0.85f);
             Mat("Light", "#FFF6E0", 0.1f, emissive: true).SetColor("_EmissionColor", new Color(1f, 0.96f, 0.88f) * 2.2f);
-            Mat("Guide", "#FFC629", 0.2f, emissive: true);
             AssetDatabase.SaveAssets();
         }
 
@@ -151,9 +150,7 @@ namespace LotoSim.Editor
 
             var guidance = new GameObject("GuidanceController").AddComponent<GuidanceController>();
             guidance.transform.SetParent(systems, false);
-            var marker = Box("GuideMarker", guidance.transform, Vector3.zero, Vector3.one * 0.06f,
-                Mat("Guide", "#FFC629", 0.2f, emissive: true), false, new Vector3(45f, 0f, 45f));
-            marker.SetActive(false);
+            var marker = AssetDatabase.LoadAssetAtPath<GuideMarker>("Assets/_Project/Prefabs/UI/PF_GuideMarker.prefab");
             Set(guidance, ("_runner", runner), ("_kit", kit), ("_markerTemplate", marker));
         }
 
@@ -759,7 +756,7 @@ namespace LotoSim.Editor
             cameraGo.AddComponent<AudioListener>();
 
             var interactor = cameraGo.AddComponent<DesktopInteractor>();
-            cameraGo.AddComponent<HoverOutline>();
+            cameraGo.AddComponent<HoverHighlight>();
             Set(interactor, ("_camera", camera), ("_kit", kit));
 
             var look = player.AddComponent<DesktopLook>();

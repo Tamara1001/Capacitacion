@@ -6,30 +6,28 @@ namespace LotoSim.Guidance
 {
     /// <summary>
     /// Objeto que la guía puede resaltar. Se identifica por uno o más ids (los mismos que usan
-    /// las tareas en <c>HighlightIds</c>). El resaltado es un pulso de emisión en sus renderers.
+    /// las tareas en <c>HighlightIds</c>). El resaltado aclara la propia superficie
+    /// (<c>_HighlightColor</c> de LotoSim/SurfaceLit): no dibuja contornos.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class HighlightTarget : MonoBehaviour
     {
-        private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
-        private static readonly int OutlineColorId = Shader.PropertyToID("_Color");
-        private const string OutlineMaterialName = "M_Outline";
+        private static readonly int HighlightColorId = Shader.PropertyToID("_HighlightColor");
+        private static readonly Color HoverColor = new(0.6f, 0.6f, 0.6f);
 
         [SerializeField, Tooltip("Ids por los que la guía encuentra este objeto. Vacío = nombre del GameObject")]
         private List<string> _ids = new();
 
         [SerializeField, Tooltip("Altura extra del marcador sobre el objeto (m)")]
-        private float _markerOffset = 0.18f;
+        private float _markerOffset = 0.08f;
 
         private readonly List<Renderer> _renderers = new();
         private MaterialPropertyBlock _block;
-        private MaterialPropertyBlock _outlineBlock;
-        private List<MeshRenderer> _outlines;
-        private Color _highlightColor = new(1f, 0.78f, 0.16f);
-        private bool _hover;
+        private Color _pulse = Color.black;
 
         public IReadOnlyList<string> Ids => _ids;
         public bool IsHighlighted { get; private set; }
+        public bool IsHovered { get; private set; }
 
         private void Awake()
         {
@@ -69,17 +67,17 @@ namespace LotoSim.Guidance
         {
             IsHighlighted = highlighted;
             if (!highlighted)
-                ApplyEmission(Color.black);
-            RefreshOutline();
+                _pulse = Color.black;
+            Refresh();
         }
 
-        /// <summary>Contorno blanco fino cuando el jugador apunta al objeto (DESIGN.md §Feedback).</summary>
+        /// <summary>El jugador apunta al objeto (DESIGN.md §Feedback).</summary>
         public void SetHover(bool hover)
         {
-            if (_hover == hover)
+            if (IsHovered == hover)
                 return;
-            _hover = hover;
-            RefreshOutline();
+            IsHovered = hover;
+            Refresh();
         }
 
         /// <summary>Aplica la intensidad del pulso (0..1) si está resaltado.</summary>
@@ -87,64 +85,20 @@ namespace LotoSim.Guidance
         {
             if (!IsHighlighted)
                 return;
-            ApplyEmission(color * intensity);
-            _highlightColor = color;
-            RefreshOutline();
+            _pulse = color * intensity;
+            Refresh();
         }
 
-        private void RefreshOutline()
+        private void Refresh()
         {
-            bool visible = IsHighlighted || _hover;
-            if (visible && _outlines == null)
-                BuildOutlines();
-            if (_outlines == null)
-                return;
-            var color = IsHighlighted ? _highlightColor : Color.white;
-            _outlineBlock ??= new MaterialPropertyBlock();
-            _outlineBlock.SetColor(OutlineColorId, color);
-            foreach (var o in _outlines)
-            {
-                if (o == null)
-                    continue;
-                o.enabled = visible;
-                o.SetPropertyBlock(_outlineBlock);
-            }
-        }
-
-        private void BuildOutlines()
-        {
-            _outlines = new List<MeshRenderer>();
-            var material = Resources.Load<Material>(OutlineMaterialName);
-            if (material == null)
-                return;
-            foreach (var r in _renderers)
-            {
-                if (r is not MeshRenderer || !r.TryGetComponent<MeshFilter>(out var filter) || filter.sharedMesh == null)
-                    continue;
-                var go = new GameObject("Outline") { hideFlags = HideFlags.DontSave };
-                go.transform.SetParent(r.transform, false);
-                go.AddComponent<MeshFilter>().sharedMesh = filter.sharedMesh;
-                var outline = go.AddComponent<MeshRenderer>();
-                var materials = new Material[filter.sharedMesh.subMeshCount];
-                for (int i = 0; i < materials.Length; i++)
-                    materials[i] = material;
-                outline.sharedMaterials = materials;
-                outline.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                outline.receiveShadows = false;
-                outline.enabled = false;
-                _outlines.Add(outline);
-            }
-        }
-
-        private void ApplyEmission(Color color)
-        {
+            var color = _pulse + (IsHovered ? HoverColor : Color.black);
             _block ??= new MaterialPropertyBlock();
             foreach (var r in _renderers)
             {
                 if (r == null)
                     continue;
                 r.GetPropertyBlock(_block);
-                _block.SetColor(EmissionColorId, color);
+                _block.SetColor(HighlightColorId, color);
                 r.SetPropertyBlock(_block);
             }
         }

@@ -8,7 +8,7 @@ Desde Unity: menú **LotoSim ▸ Build ▸ WebGL** (≈ 3 minutos). Deja:
 
 Ambas rutas están en `.gitignore` (no se versionan).
 
-Estado de referencia (2026-10-16): **12 MB**, 0 errores, 1 aviso. Template propio `Assets/WebGLTemplates/LotoSim` (canvas 16:9 responsive, pantalla de carga, errores sin `alert`, clic derecho y Tab sin interferir con el navegador, aviso en dispositivos táctiles).
+Estado de referencia (2026-12-24): **14 MB**, 0 errores, 1 aviso. Template propio `Assets/WebGLTemplates/LotoSim` (canvas 16:9 responsive, pantalla de carga, errores sin `alert`, clic derecho y Tab sin interferir con el navegador, aviso en dispositivos táctiles).
 
 ## Configuración de la página en itch.io
 Esto lo hace la dueña del proyecto (cuenta personal; el agente no maneja credenciales).

@@ -1,17 +1,21 @@
 # DESIGN — Arte, UX, controles y audio
 
 ## Dirección de arte
-**Estilizado limpio, industrial y legible** — como el video de referencia de VR (tablero gris oscuro, gabinete naranja, piso técnico claro, contornos amarillos). Debe verse *profesional*, no caricaturesco.
+**Realismo simplificado**: formas simples con materiales creíbles, como en el proyecto `ModelosEmpresas`, que es la referencia de estilo. Debe verse *profesional*, no caricaturesco. **Sin contornos.**
 
 - Geometría low/mid-poly con **biseles** en bordes visibles (lee bien con luz).
-- **Colores planos** desde un atlas de paleta (`T_PaletteAtlas`, 256×256 con celdas de color) + 2–3 materiales especiales (metal, vidrio del manómetro, emisivo de luces). Sin texturas fotográficas.
-- Iluminación **horneada** (lightmaps) + 1 luz realtime principal; Ambient Occlusion horneado. Interior frío y bien iluminado (luminarias LED de techo).
+- Materiales con textura gris y normales generadas por código (`SurfaceTextures`) y el color puesto en el material: hormigón, revoque, pintura, metal cepillado, goma, tela, madera y chapa. Shader `LotoSim/SurfaceLit`: proyecta la textura en metros, así que no depende de las UV del modelo.
+- Los metales reflejan un cubemap de galpón (`T_RoomReflection`).
+- Todo se regenera desde `LotoSim ▸ Estilo ▸ Regenerar materiales y render` (`VisualStyleBuilder`): los colores se cambian ahí, no en cada material.
+- Una luz principal en tiempo real con sombras suaves, ambiente claro y oclusión ambiental (SSAO). Interior bien iluminado (luminarias LED de techo). Iluminación horneada: pendiente.
+- La web usa el nivel de calidad *Mobile* (`Mobile_RPAsset`): resolución completa, MSAA 4 y SSAO a media resolución. En calidad Baja se apagan sombras, SSAO y suavizado.
 - Post-procesado mínimo (Tonemapping Neutral/ACES suave, Bloom leve para emisivos). Nada de DOF ni motion blur.
 
 ### Paleta
 | Uso | Color | Hex |
 |-----|-------|-----|
-| Piso técnico / paredes | Gris claro | `#D9DCE0` / `#C9CDD2` |
+| Piso / paredes | Hormigón claro / blanco cálido | `#BDBEB9` / `#ECEAE3` |
+| Franja inferior de la pared | Gris azulado | `#8FA3A8` |
 | Tableros, estructuras | Gris grafito | `#2E3238` |
 | Bomba y motor | Azul industrial | `#2F5D8C` |
 | Cañerías agua de proceso | Verde (código cañerías) | `#3E8E5A` |
@@ -70,8 +74,8 @@ Nota WebGL: Esc siempre libera el pointer lock del navegador; tratar la pérdida
 - **Pausa/Opciones:** sensibilidad del mouse, invertir Y, volumen (Master/SFX/Ambiente), calidad (Baja/Alta), reiniciar, salir al menú.
 
 ### Feedback de interacción (guiado)
-- Hover sobre interactuable: outline blanco fino.
-- Objetivo de la tarea actual: outline ámbar pulsante + marcador flotante (chevron) si está fuera de vista.
+- Hover sobre interactuable: el objeto se aclara con su propio color.
+- Objetivo de la tarea actual: el objeto se aclara con un pulso suave + etiqueta blanca chica con punto ámbar (`GuideMarker`). Sólo la más cercana a la mirada muestra el texto; las demás quedan como punto, y se oculta al apuntar al objeto.
 - Socket de colocación: **ghost** semitransparente ámbar del objeto esperado (como en el video).
 - Tarea completada: tilde verde + sonido "ok" corto; paso completado: toast + sonido más largo.
 - Error: toast rojo con explicación de 1 línea + sonido de alerta; crítico además con viñeta roja breve en pantalla.

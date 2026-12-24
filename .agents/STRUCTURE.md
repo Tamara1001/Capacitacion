@@ -23,9 +23,9 @@ Capacitacion/
 _Project/
 ├─ Art/
 │  ├─ Models/        FBX exportados desde Blender (SM_*.fbx)
-│  ├─ Materials/     M_*.mat (Greybox/M_GB_*.mat los genera el builder)
-│  ├─ Textures/      T_*.png (incluye T_PaletteAtlas)
-│  └─ Shaders/       Shader Graphs (outline, ghost, highlight pulse)
+│  ├─ Materials/     M_*.mat (Greybox/M_GB_*.mat los genera `VisualStyleBuilder`)
+│  ├─ Textures/      T_*.png (las genera `SurfaceTextures`)
+│  └─ Shaders/       SurfaceLit.shader (textura en metros + resaltado)
 ├─ Audio/
 │  ├─ SFX/  Ambience/  UI/
 │  ├─ Mixer/         LotoSim.mixer

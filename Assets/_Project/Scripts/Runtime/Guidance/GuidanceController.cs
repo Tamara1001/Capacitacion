@@ -9,7 +9,7 @@ using UnityEngine;
 namespace LotoSim.Guidance
 {
     /// <summary>
-    /// Modo guiado: resalta los objetivos de las tareas pendientes, muestra un marcador flotante,
+    /// Modo guiado: resalta los objetivos de las tareas pendientes con una etiqueta chica,
     /// dibuja fantasmas donde se puede colocar el dispositivo LOTO en mano y explica los errores.
     /// En modo evaluación no muestra nada de esto.
     /// </summary>
@@ -22,20 +22,24 @@ namespace LotoSim.Guidance
         [SerializeField]
         private LotoKit _kit;
 
-        [SerializeField, Tooltip("Objeto inactivo que se clona como marcador sobre cada objetivo")]
-        private GameObject _markerTemplate;
+        [SerializeField, Tooltip("Etiqueta que se clona sobre cada objetivo")]
+        private GuideMarker _markerTemplate;
 
         [SerializeField]
         private Color _pulseColor = new(1f, 0.78f, 0.16f);
 
         [SerializeField]
-        private float _pulseSpeed = 3f;
+        private float _pulseSpeed = 2.2f;
+
+        [SerializeField, Tooltip("Ángulo máximo entre la mirada y el objetivo para mostrar el texto de la tarea")]
+        private float _labelAngle = 32f;
 
         private readonly List<HighlightTarget> _targets = new();
         private readonly List<HighlightTarget> _active = new();
-        private readonly List<GameObject> _markers = new();
-        private readonly HashSet<string> _activeIds = new();
+        private readonly List<GuideMarker> _markers = new();
+        private readonly Dictionary<string, string> _activeIds = new();
         private LotoSocket[] _sockets;
+        private Transform _view;
 
         private static bool Enabled => SessionContext.IsGuided;
 
@@ -43,6 +47,8 @@ namespace LotoSim.Guidance
         {
             _targets.AddRange(FindObjectsByType<HighlightTarget>(FindObjectsInactive.Include, FindObjectsSortMode.None));
             _sockets = FindObjectsByType<LotoSocket>(FindObjectsSortMode.None);
+            if (Camera.main != null)
+                _view = Camera.main.transform;
             RefreshTargets();
         }
 
@@ -72,25 +78,43 @@ namespace LotoSim.Guidance
                 _kit.Changed -= RefreshGhosts;
         }
 
-        private void Update()
+        private void LateUpdate()
         {
-            if (_active.Count == 0)
+            if (_active.Count == 0 || _view == null)
                 return;
-            float intensity = 0.35f + 0.35f * Mathf.Sin(Time.time * _pulseSpeed);
-            float bob = Mathf.Sin(Time.time * 2.5f) * 0.04f;
+            float intensity = 0.6f + 0.3f * Mathf.Sin(Time.time * _pulseSpeed);
+            int labeled = ClosestToView();
             for (int i = 0; i < _active.Count; i++)
             {
                 var target = _active[i];
                 if (target == null || !target.isActiveAndEnabled)
                 {
-                    _markers[i].SetActive(false);
+                    _markers[i].gameObject.SetActive(false);
                     continue;
                 }
                 target.Pulse(_pulseColor, intensity);
-                _markers[i].SetActive(true);
-                _markers[i].transform.position = target.MarkerPosition() + Vector3.up * bob;
-                _markers[i].transform.Rotate(Vector3.up, 90f * Time.deltaTime, Space.World);
+                // Al apuntar al objeto ya aparece la acción en pantalla: la etiqueta sobra.
+                _markers[i].gameObject.SetActive(!target.IsHovered);
+                _markers[i].Place(target.MarkerPosition(), _view, i == labeled);
             }
+        }
+
+        /// <summary>Con varios objetivos a la vez, sólo uno muestra el texto; el resto queda como un punto.</summary>
+        private int ClosestToView()
+        {
+            int closest = -1;
+            float best = _labelAngle;
+            for (int i = 0; i < _active.Count; i++)
+            {
+                if (_active[i] == null || !_active[i].isActiveAndEnabled)
+                    continue;
+                float angle = Vector3.Angle(_view.forward, _active[i].MarkerPosition() - _view.position);
+                if (angle >= best)
+                    continue;
+                best = angle;
+                closest = i;
+            }
+            return closest;
         }
 
         private void OnStepStarted(StepStarted evt) => RefreshTargets();
@@ -136,7 +160,7 @@ namespace LotoSim.Guidance
                     if (progress.IsTaskDone(progress.CurrentStepIndex, t))
                         continue;
                     foreach (var id in step.Tasks[t].HighlightIds)
-                        _activeIds.Add(id);
+                        _activeIds.TryAdd(id, step.Tasks[t].Description);
                     if (step.Ordered)
                         break;
                 }
@@ -144,7 +168,7 @@ namespace LotoSim.Guidance
             SetActiveTargets(_activeIds);
         }
 
-        private void SetActiveTargets(HashSet<string> ids)
+        private void SetActiveTargets(Dictionary<string, string> ids)
         {
             foreach (var target in _active)
             {
@@ -157,21 +181,22 @@ namespace LotoSim.Guidance
             {
                 foreach (var target in _targets)
                 {
-                    foreach (var id in ids)
+                    foreach (var (id, description) in ids)
                     {
                         if (!target.HasId(id))
                             continue;
                         target.SetHighlight(true);
                         _active.Add(target);
+                        while (_markers.Count < _active.Count)
+                            _markers.Add(Instantiate(_markerTemplate, transform));
+                        _markers[_active.Count - 1].SetText(description);
                         break;
                     }
                 }
             }
 
-            while (_markers.Count < _active.Count)
-                _markers.Add(Instantiate(_markerTemplate, transform));
             for (int i = 0; i < _markers.Count; i++)
-                _markers[i].SetActive(i < _active.Count);
+                _markers[i].gameObject.SetActive(i < _active.Count);
         }
 
         private void RefreshGhosts()

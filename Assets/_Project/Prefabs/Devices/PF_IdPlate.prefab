@@ -66,7 +66,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 2a3fad46240b7c149959d674c37713de, type: 2}
+  - {fileID: 2100000, guid: d0c3d35e85e45bb4caeec64e0229fbeb, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -152,7 +152,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 5329158251549820286, guid: 6da3af68e9670a9498844842af39c616, type: 2}
+  - {fileID: 3195216466062217371, guid: 82d670224d8a3384482a445418cdf618, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -200,8 +200,8 @@ MonoBehaviour:
 
     Compresor C-201'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 6da3af68e9670a9498844842af39c616, type: 2}
-  m_sharedMaterial: {fileID: 5329158251549820286, guid: 6da3af68e9670a9498844842af39c616, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 82d670224d8a3384482a445418cdf618, type: 2}
+  m_sharedMaterial: {fileID: 3195216466062217371, guid: 82d670224d8a3384482a445418cdf618, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -225,8 +225,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.34
-  m_fontSizeBase: 0.34
+  m_fontSize: 0.38
+  m_fontSizeBase: 0.38
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

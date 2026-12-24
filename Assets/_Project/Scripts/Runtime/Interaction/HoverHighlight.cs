@@ -4,12 +4,12 @@ using UnityEngine;
 namespace LotoSim.Interaction
 {
     /// <summary>
-    /// Contorno blanco sobre el objeto interactuable apuntado. Va en el mismo GameObject que el
+    /// Aclara suavemente el objeto interactuable apuntado, sin contorno. Va en el mismo GameObject que el
     /// <see cref="DesktopInteractor"/> (lo agrega el builder de la escena).
     /// </summary>
     [RequireComponent(typeof(DesktopInteractor))]
     [DisallowMultipleComponent]
-    public sealed class HoverOutline : MonoBehaviour
+    public sealed class HoverHighlight : MonoBehaviour
     {
         private DesktopInteractor _interactor;
         private HighlightTarget _current;

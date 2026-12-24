@@ -6,8 +6,8 @@ using UnityEngine.Rendering.Universal;
 namespace LotoSim.Core
 {
     /// <summary>
-    /// Calidad gráfica de la sala: Alta (sombras suaves, post-procesado, FXAA) o Baja (sin sombras
-    /// en tiempo real, sin post-procesado). En la build web vigila los FPS al empezar y baja la
+    /// Calidad gráfica de la sala: Alta (sombras suaves, sombras de contacto, bordes suavizados y
+    /// post-procesado) o Baja (sin nada de eso). En la build web vigila los FPS al empezar y baja la
     /// calidad sola en equipos lentos (notebooks de oficina con GPU integrada).
     /// </summary>
     [DisallowMultipleComponent]
@@ -21,6 +21,9 @@ namespace LotoSim.Core
 
         [SerializeField, Tooltip("Segundos que se mide el promedio de FPS")]
         private float _sampleSeconds = 6f;
+
+        /// <summary>Segundo renderer de la configuración web: igual al primero, sin oclusión ambiental.</summary>
+        private const int LowRenderer = 1;
 
         private Light _sun;
         private Volume _post;
@@ -64,7 +67,13 @@ namespace LotoSim.Core
             if (_camera != null)
             {
                 _camera.renderPostProcessing = !low;
-                _camera.antialiasing = low ? AntialiasingMode.None : AntialiasingMode.FastApproximateAntialiasing;
+                // El suavizado lo hace el MSAA de la configuración de render: el FXAA emborronaba los rótulos.
+                _camera.antialiasing = AntialiasingMode.None;
+                if (_camera.TryGetComponent<Camera>(out var camera))
+                    camera.allowMSAA = !low;
+                if (GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset pipeline &&
+                    pipeline.rendererDataList.Length > LowRenderer)
+                    _camera.SetRenderer(low ? LowRenderer : 0);
             }
         }
 
