@@ -98,6 +98,8 @@ Por qué VR (F3) va antes del arte completo (F4): fija las medidas, los agarres 
 - Procedimiento revisado por un profesional de higiene y seguridad.
 
 ## 4. Decisiones abiertas
+
+> **Cerradas el 2026-12-24.** Las respuestas están en [DECISIONS.md](DECISIONS.md) (sección V2). La fase F0 está en curso: ver [ROADMAP.md](ROADMAP.md).
 1. **Visor**: Quest autónomo, PC VR o ambos.
 2. **Destino**: producto para vender, pieza de portfolio o cliente concreto.
 3. **Norma y país** de referencia (hoy OSHA, EE. UU.).

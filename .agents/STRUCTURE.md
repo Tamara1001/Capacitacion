@@ -37,11 +37,11 @@ _Project/
 │  ├─ Mistakes/      MISTAKES_P101.asset (catálogo de errores)
 ├─ Input/            LotoSim.inputactions (asignado como acciones project-wide)
 ├─ Prefabs/
-│  ├─ Devices/       PF_DisconnectSwitch, PF_LeverValve, PF_BleedValve, PF_Gauge, PF_ControlStation
-│  ├─ Loto/          PF_Padlock, PF_Tag, PF_ValveLockout, PF_LotoStation
-│  ├─ Environment/   PF_Wall_*, PF_Pipe_*, PF_Locker …
-│  ├─ Player/        PF_PlayerDesktop
-│  └─ UI/            PF_Tablet, PF_HUD, PF_Toast …
+│  ├─ Devices/       PF_ElectricalPanel (con PF_DisconnectSwitch), PF_PumpP101 (con PF_BallValve_V101/V102, PF_BleedValve, PF_PressureGauge, PF_PumpCasing), PF_ControlStation, PF_IdPlate
+│  ├─ Loto/          PF_LotoStation, PF_PpeArea, PF_WorkOrder
+│  ├─ Environment/   PF_Room, PF_Fixtures, PF_SparePump, PF_Operator, PF_OperatorDesk
+│  ├─ Player/        PF_Player
+│  └─ UI/            PF_HUD
 ├─ Scenes/
 │  ├─ Boot.unity     Bootstrap de servicios (opcional, puede fusionarse con Menu)
 │  ├─ Menu.unity

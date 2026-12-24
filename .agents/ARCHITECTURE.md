@@ -102,8 +102,12 @@ Objetivo: lógica de capacitación **desacoplada** del input y de la presentaci�
 
 ## Construcción de contenido por código
 - `LotoSim/Datos/Regenerar procedimiento P-101` (`ProcedureDataBuilder`): genera pasos y diálogos desde el guion. Editar ahí y regenerar, o ajustar los assets a mano.
-- `LotoSim/Greybox/Construir PumpRoom` (`GreyboxSceneBuilder`): reconstruye la escena completa (sala, equipos, jugador, HUD) de forma idempotente. Cuando lleguen los modelos de Blender se reemplazan los hijos visuales y se mantienen los componentes.
+- **PumpRoom ya no se genera por código** (2026-12-24): se edita a mano y está hecha con prefabs de `Prefabs/`. `GreyboxSceneBuilder` queda como referencia y se niega a reconstruirla para no borrar ese trabajo. El menú (`MenuSceneBuilder`) sí se sigue generando.
 
 ## Testing
 - Edit Mode tests (Unity Test Framework) para `ProcedureRunner`, condiciones, `HazardRule`s y `AssessmentTracker` usando un `PumpSystem` falso.
-- Play Mode: `ProcedureWalkthroughTests` recorre los 8 pasos invocando `Interact()` sobre los objetos reales de la escena (valida escena + datos + lógica).
+- Play Mode, sobre la escena real (valida escena + datos + lógica). `PumpRoomTestBase` trae los pasos bien hechos (`WearPpe`, `Isolate`, `Verify`…) para armar escenarios:
+  - `ProcedureWalkthroughTests`: recorrido completo sin errores.
+  - `MistakeCatalogTests`: un escenario por cada error del catálogo. Agregar un error sin su escenario hace fallar el test.
+  - `UnsafePathTests`: atajos inseguros que no deben completar ni aprobar.
+  - `PlayerMovementTests`: con paso de tiempo fijo, para que no dependan de la velocidad de la PC.

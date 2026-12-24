@@ -59,9 +59,25 @@ namespace LotoSim.Editor
             AssetDatabase.SaveAssets();
         }
 
+        private static bool SceneUsesPrefabs()
+        {
+            foreach (var path in AssetDatabase.GetDependencies(ScenePath, false))
+            {
+                if (path.StartsWith("Assets/_Project/Prefabs/"))
+                    return true;
+            }
+            return false;
+        }
+
         [MenuItem("LotoSim/Greybox/Construir PumpRoom", priority = 40)]
         public static void Build()
         {
+            if (SceneUsesPrefabs())
+            {
+                Debug.LogError("PumpRoom ya está armada con prefabs y se edita a mano: reconstruirla borraría ese trabajo. " +
+                               "Para actualizar los datos usá LotoSim/Datos/Regenerar procedimiento P-101.");
+                return;
+            }
             ProcedureDataBuilder.Build();
             var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
             // Cargar después de abrir la escena: OpenScene descarga los assets no referenciados.

@@ -66,6 +66,22 @@ Marcar `[x]` al completar. Cada hito termina con una build WebGL probada.
 - [x] Créditos (Barlow OFL, Kenney CC0)
 - [ ] Pasada final de calidad visual con la dueña del proyecto (ver backlog de arte abajo)
 
+## V2 — a producción
+Fases y motivos en [AUDIT_V2.md](AUDIT_V2.md); decisiones en [DECISIONS.md](DECISIONS.md).
+
+### F0 — Base
+- [x] Corregir la evaluación (E1 a E7): ningún atajo inseguro completa el trabajo ni aprueba
+- [x] Un test por cada uno de los 19 errores + regresiones de E1 a E7
+- [x] Tests de movimiento estables
+- [x] PumpRoom con prefabs; el constructor viejo ya no puede pisarla
+- [ ] CI: correr los tests en cada push
+- [ ] Limpiar paquetes y ejemplos de TMP que no se usan (`com.unity.ai.assistant` es el que da el MCP de Unity: decidir si se queda)
+- [ ] Volver a generar y probar la build web
+
+### Siguientes
+- [ ] F1 — Procedimiento v2 (guion nuevo, con norma argentina y validado por un especialista)
+- [ ] F2 en adelante: ver AUDIT_V2.md §3
+
 ## Backlog v2+
 - Arte: iluminación horneada, atlas de paleta + `M_Palette`, `SM_Key`, kit de cañerías `SM_Pipe_*`, mixer de audio, íconos de UI.
 - Port VR: XR Interaction Toolkit + OpenXR, `XRInteractorAdapter`, tablet en muñeca, teleport.
