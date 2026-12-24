@@ -13,38 +13,69 @@ MonoBehaviour:
   m_Name: STEP_S0_PPE
   m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Procedure.StepDefinition
   _id: S0
-  _title: "Equipo de protecci\xF3n personal"
-  _description: "Antes de intervenir, equipate en el locker con el EPP adecuado para
-    trabajar sobre equipos con riesgo el\xE9ctrico."
+  _title: Permiso de trabajo y EPP
+  _description: "Revis\xE1 y firm\xE1 el permiso de trabajo. Despu\xE9s equipate
+    en el locker."
   _ordered: 0
   _tasks:
+  - _id: S0.permit
+    _description: Completar y firmar el permiso de trabajo
+    _conditions:
+    - _kind: 6
+      _target: permit.signed
+      _state: 0
+      _item: 0
+      _hands: 0
+    _highlightIds:
+    - WORK-ORDER
+    _holdUntilFlag: 
   - _id: S0.helmet
-    _description: Colocarse el casco de seguridad
+    _description: Ponerse el casco
     _conditions:
     - _kind: 6
       _target: ppe.helmet
       _state: 0
       _item: 0
+      _hands: 0
     _highlightIds:
     - PPE-HELMET
     _holdUntilFlag: 
   - _id: S0.glasses
-    _description: Colocarse los anteojos de seguridad
+    _description: Ponerse los anteojos de seguridad
     _conditions:
     - _kind: 6
       _target: ppe.glasses
       _state: 0
       _item: 0
+      _hands: 0
     _highlightIds:
     - PPE-GLASSES
     _holdUntilFlag: 
-  - _id: S0.gloves
-    _description: "Colocarse los guantes diel\xE9ctricos"
+  - _id: S0.hearing
+    _description: Ponerse el protector auditivo
     _conditions:
     - _kind: 6
-      _target: ppe.gloves
+      _target: ppe.hearing
       _state: 0
       _item: 0
+      _hands: 0
+    _highlightIds:
+    - PPE-EARMUFFS
+    _holdUntilFlag: 
+  - _id: S0.hands
+    _description: "Tomar el EPP el\xE9ctrico y los guantes mec\xE1nicos"
+    _conditions:
+    - _kind: 6
+      _target: ppe.kit.electrical
+      _state: 0
+      _item: 0
+      _hands: 0
+    - _kind: 6
+      _target: ppe.kit.mechanical
+      _state: 0
+      _item: 0
+      _hands: 0
     _highlightIds:
     - PPE-GLOVES
+    - PPE-MECH-GLOVES
     _holdUntilFlag: 

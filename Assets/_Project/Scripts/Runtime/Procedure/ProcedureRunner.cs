@@ -33,10 +33,14 @@ namespace LotoSim.Procedure
         private void Awake()
         {
             Signals.ClearFlags();
+            FormSession.Clear();
+            DangerCut.Dismiss();
             Services.Register(this);
-            DialogueSource.CurrentStepIdProvider = () => CurrentStep != null ? CurrentStep.Id : null;
+            DialogueSource.IsCurrentProvider = id => CurrentStep != null && (CurrentStep.Id == id || _progress.CurrentTaskId == id);
 
             _progress = new ProcedureProgress(_procedure, this);
+            WorkGate.IsReadyProvider = _progress.IsReadyFor;
+            ZoneChain.CanRemoveProvider = () => Signals.HasFlag(PumpCasing.MaintenanceDoneFlag) && _pump.IsRunning;
             _progress.StepStarted += OnStepStarted;
             _progress.TaskCompleted += OnTaskCompleted;
             _progress.StepReopened += OnStepReopened;
@@ -48,6 +52,8 @@ namespace LotoSim.Procedure
             SimEvents.Subscribe<DeviceStateChanged>(OnDeviceStateChanged);
             SimEvents.Subscribe<SocketChanged>(OnSocketChanged);
             SimEvents.Subscribe<PumpStateChanged>(OnPumpStateChanged);
+            SimEvents.Subscribe<ChecksChanged>(OnChecksChanged);
+            SimEvents.Subscribe<HandPpeChanged>(OnHandPpeChanged);
             SimEvents.Subscribe<FlagRaised>(OnFlagRaised);
             SimEvents.Subscribe<ActionSignal>(OnActionSignal);
             SimEvents.Subscribe<GameStateChanged>(OnGameStateChanged);
@@ -70,6 +76,8 @@ namespace LotoSim.Procedure
             SimEvents.Unsubscribe<DeviceStateChanged>(OnDeviceStateChanged);
             SimEvents.Unsubscribe<SocketChanged>(OnSocketChanged);
             SimEvents.Unsubscribe<PumpStateChanged>(OnPumpStateChanged);
+            SimEvents.Unsubscribe<ChecksChanged>(OnChecksChanged);
+            SimEvents.Unsubscribe<HandPpeChanged>(OnHandPpeChanged);
             SimEvents.Unsubscribe<FlagRaised>(OnFlagRaised);
             SimEvents.Unsubscribe<ActionSignal>(OnActionSignal);
             SimEvents.Unsubscribe<GameStateChanged>(OnGameStateChanged);
@@ -78,7 +86,9 @@ namespace LotoSim.Procedure
         private void OnDestroy()
         {
             Services.Unregister(this);
-            DialogueSource.CurrentStepIdProvider = null;
+            DialogueSource.IsCurrentProvider = null;
+            WorkGate.IsReadyProvider = null;
+            ZoneChain.CanRemoveProvider = null;
         }
 
         public bool TryGetDeviceState(string deviceId, out DeviceState state)
@@ -102,9 +112,23 @@ namespace LotoSim.Procedure
 
         public bool HasFlag(string key) => Signals.HasFlag(key);
 
+        public bool CheckValid(string key)
+        {
+            var isolation = Services.Get<IsolationMonitor>();
+            return isolation != null && isolation.IsValid(key);
+        }
+
+        public bool WearsHands(HandPpe hands)
+        {
+            var protection = Services.Get<HandProtection>();
+            return protection != null && protection.Worn == hands;
+        }
+
         private void OnDeviceStateChanged(DeviceStateChanged evt) => _progress.Notify();
         private void OnSocketChanged(SocketChanged evt) => _progress.Notify();
         private void OnPumpStateChanged(PumpStateChanged evt) => _progress.Notify();
+        private void OnChecksChanged(ChecksChanged evt) => _progress.Notify();
+        private void OnHandPpeChanged(HandPpeChanged evt) => _progress.Notify();
         private void OnFlagRaised(FlagRaised evt) => _progress.Notify();
         private void OnActionSignal(ActionSignal evt) => _progress.Notify(evt.Key);
 

@@ -1,3 +1,4 @@
+using LotoSim.Core;
 using LotoSim.Devices;
 using UnityEngine;
 
@@ -28,6 +29,9 @@ namespace LotoSim.Audio
         [SerializeField]
         private float _motorVolume = 0.55f;
 
+        [SerializeField, Range(0f, 1f), Tooltip("Cuánto se oye la bomba con el protector auditivo puesto")]
+        private float _protectedFactor = 0.45f;
+
         private void Start()
         {
             foreach (var source in new[] { _motor, _drain, _spray })
@@ -44,9 +48,16 @@ namespace LotoSim.Audio
 
         private void Update()
         {
-            float motorTarget = _pump.IsRunning ? _motorVolume : 0f;
+            float hearing = Signals.HasFlag("ppe.hearing") ? _protectedFactor : 1f;
+            float motorTarget = _pump.IsRunning ? _motorVolume * hearing : 0f;
             _motor.volume = Mathf.MoveTowards(_motor.volume, motorTarget, _fadeSpeed * 0.5f * Time.deltaTime);
-            _motor.pitch = Mathf.Lerp(0.6f, 1f, _motor.volume / Mathf.Max(0.01f, _motorVolume));
+            float speed = Mathf.Lerp(0.6f, 1f, _motor.volume / Mathf.Max(0.01f, _motorVolume * hearing));
+            // Forzada contra la descarga suena más grave; sin succión cavita y el tono tiembla.
+            if (_pump.IsDeadheaded)
+                speed *= 0.82f;
+            else if (_pump.IsRunningDry)
+                speed *= 1.1f + 0.25f * (Mathf.PerlinNoise(Time.time * 14f, 0f) - 0.5f);
+            _motor.pitch = speed;
 
             bool draining = _bleed.IsOpen && !_pump.IsLeaking && _pump.Pressure > 0.05f;
             _drain.volume = Mathf.MoveTowards(_drain.volume, draining ? 0.45f * Mathf.Clamp01(_pump.Pressure) + 0.15f : 0f, _fadeSpeed * Time.deltaTime);

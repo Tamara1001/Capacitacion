@@ -17,16 +17,21 @@ namespace LotoSim.Interaction
         [SerializeField]
         private List<DialogueOption> _options = new();
 
+        [SerializeField, Tooltip("Señal de una respuesta equivocada. Vacío = dialogue.wrong.<nombre del asset>")]
+        private string _wrongSignal;
+
         public string Speaker => _speaker;
+        public string WrongSignal => string.IsNullOrEmpty(_wrongSignal) ? $"dialogue.wrong.{name}" : _wrongSignal;
         public string Line => _line;
         public IReadOnlyList<DialogueOption> Options => _options;
 
 #if UNITY_EDITOR
-        public void EditorInitialize(string speaker, string line, List<DialogueOption> options)
+        public void EditorInitialize(string speaker, string line, List<DialogueOption> options, string wrongSignal = null)
         {
             _speaker = speaker;
             _line = line;
             _options = options;
+            _wrongSignal = wrongSignal;
         }
 #endif
     }
@@ -43,7 +48,7 @@ namespace LotoSim.Interaction
         [SerializeField, Tooltip("Flag que se levanta al elegir esta opción correcta")]
         private string _flag;
 
-        [SerializeField, TextArea(1, 3), Tooltip("Mensaje que se muestra al elegirla")]
+        [SerializeField, TextArea(1, 3), Tooltip("Lo que contesta el personaje")]
         private string _feedback;
 
         public DialogueOption(string text, bool isCorrect, string flag, string feedback)

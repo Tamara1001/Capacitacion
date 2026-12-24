@@ -18,7 +18,11 @@ namespace LotoSim.Tests
             public bool TryGetDeviceState(string deviceId, out DeviceState state) => Devices.TryGetValue(deviceId, out state);
             public bool SocketHas(string deviceId, LotoItemType item) => false;
             public bool SocketIsEmpty(string deviceId) => true;
+            public readonly HashSet<string> Checks = new();
+            public HandPpe Hands { get; set; }
             public bool HasFlag(string key) => Flags.Contains(key);
+            public bool CheckValid(string key) => Checks.Contains(key);
+            public bool WearsHands(HandPpe hands) => Hands == hands;
         }
 
         private readonly List<Object> _created = new();
@@ -59,6 +63,46 @@ namespace LotoSim.Tests
             procedure.EditorInitialize("Test", new List<StepDefinition>(steps));
             _created.Add(procedure);
             return procedure;
+        }
+
+        [Test]
+        public void Check_LosesValidity_ReopensTaskAndCanBeRedone()
+        {
+            var world = new FakeWorld();
+            var progress = new ProcedureProgress(
+                Procedure(HoldStep("S0", "work", TaskCondition.CheckValid("tryout")), Step("S1", false, TaskCondition.Flag("b"))), world);
+            progress.Begin();
+            world.Checks.Add("tryout");
+            progress.Notify();
+            Assert.AreEqual(1, progress.CurrentStepIndex);
+
+            world.Checks.Clear();
+            progress.Notify();
+            Assert.AreEqual(0, progress.CurrentStepIndex);
+
+            world.Checks.Add("tryout");
+            progress.Notify();
+            Assert.AreEqual(1, progress.CurrentStepIndex);
+        }
+
+        [Test]
+        public void IsReadyFor_OrderedStep_NeedsPreviousStepsAndTasks()
+        {
+            var world = new FakeWorld();
+            var progress = new ProcedureProgress(
+                Procedure(Step("S0", false, TaskCondition.WearsHands(HandPpe.Mechanical)),
+                    Step("S1", true, TaskCondition.Flag("zone"), TaskCondition.Flag("guard"))), world);
+            progress.Begin();
+            Assert.IsFalse(progress.IsReadyFor("S1.1"), "Falta el paso anterior");
+
+            world.Hands = HandPpe.Mechanical;
+            progress.Notify();
+            Assert.IsFalse(progress.IsReadyFor("S1.1"), "Falta la tarea anterior");
+            Assert.AreEqual("S1.0", progress.CurrentTaskId);
+
+            world.Flags.Add("zone");
+            progress.Notify();
+            Assert.IsTrue(progress.IsReadyFor("S1.1"));
         }
 
         [Test]

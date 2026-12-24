@@ -38,7 +38,7 @@ namespace LotoSim.Player
         public bool UsedTextFallback { get; private set; }
 
         public bool CanMove =>
-            GameFlow.State == GameState.Playing && !DialogueSession.IsOpen && CursorControl.HasControl;
+            GameFlow.State == GameState.Playing && !Modal.IsOpen && CursorControl.HasControl;
 
         private void Awake()
         {

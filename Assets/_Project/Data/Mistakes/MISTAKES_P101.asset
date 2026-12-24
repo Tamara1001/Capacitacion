@@ -13,6 +13,24 @@ MonoBehaviour:
   m_Name: MISTAKES_P101
   m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Evaluation.MistakeCatalog
   _mistakes:
+  - _id: PERMIT_MISSING
+    _severity: 1
+    _title: Trabajo sin permiso
+    _explanation: "Empezaste sin permiso de trabajo. El permiso confirma qu\xE9 equipo
+      se interviene, con qu\xE9 riesgos y qui\xE9n responde."
+    _triggerSignal: 
+    _countsRepeats: 0
+    _reactionGuided: "Par\xE1, \xBFten\xE9s el permiso firmado?"
+    _reactionAssessment: "\xBFTodo en orden para empezar?"
+  - _id: PERMIT_WRONG
+    _severity: 0
+    _title: Permiso mal completado
+    _explanation: "El permiso no coincide con la tarea: la P-101 tiene energ\xEDa
+      el\xE9ctrica, hidr\xE1ulica y presi\xF3n residual."
+    _triggerSignal: permit.wrong
+    _countsRepeats: 0
+    _reactionGuided: 
+    _reactionAssessment: 
   - _id: PPE_CAP
     _severity: 0
     _title: 'EPP inadecuado: gorra'
@@ -20,76 +38,214 @@ MonoBehaviour:
       obligatorio.
     _triggerSignal: ppe.wrong.cap
     _countsRepeats: 0
+    _reactionGuided: 
+    _reactionAssessment: 
   - _id: PPE_CLOTH_GLOVES
     _severity: 0
     _title: 'EPP inadecuado: guantes de tela'
-    _explanation: "Los guantes de tela no a\xEDslan. Frente a riesgo el\xE9ctrico
-      se usan guantes diel\xE9ctricos."
+    _explanation: "Los guantes de tela no a\xEDslan la electricidad ni resisten cortes.
+      Us\xE1 los aislantes en el tablero y los mec\xE1nicos en la bomba."
     _triggerSignal: ppe.wrong.cloth-gloves
     _countsRepeats: 0
+    _reactionGuided: 
+    _reactionAssessment: 
   - _id: PPE_HEADPHONES
     _severity: 0
     _title: "Distracci\xF3n: auriculares de m\xFAsica"
-    _explanation: "Los auriculares impiden escuchar alarmas y avisos. No son elementos
-      de protecci\xF3n."
+    _explanation: "Los auriculares de m\xFAsica no protegen del ruido y tapan avisos
+      y alarmas. Us\xE1 el protector auditivo."
     _triggerSignal: ppe.wrong.headphones
     _countsRepeats: 0
+    _reactionGuided: 
+    _reactionAssessment: 
   - _id: PPE_MISSING
     _severity: 1
-    _title: "Intervenci\xF3n sin EPP completo"
-    _explanation: "Antes de intervenir hay que colocarse casco, anteojos de seguridad
-      y guantes diel\xE9ctricos."
+    _title: Sin casco o sin anteojos
+    _explanation: Operaste el equipo sin casco o sin anteojos. Son obligatorios durante
+      toda la tarea.
     _triggerSignal: 
     _countsRepeats: 0
+    _reactionGuided: "\xA1Eh! As\xED no. Te falta protecci\xF3n."
+    _reactionAssessment: "\xBFSeguro que est\xE1s listo para eso?"
+  - _id: PPE_ELECTRICAL
+    _severity: 1
+    _title: "Sin EPP el\xE9ctrico en el tablero"
+    _explanation: En el tablero se trabaja con guantes aislantes y protector facial,
+      sobre la alfombra aislante.
+    _triggerSignal: 
+    _countsRepeats: 0
+    _reactionGuided: "\xA1Eh! As\xED no. Te falta protecci\xF3n."
+    _reactionAssessment: "\xBFSeguro que est\xE1s listo para eso?"
+  - _id: PPE_MECHANICAL
+    _severity: 0
+    _title: "Guantes inadecuados para la parte mec\xE1nica"
+    _explanation: "Para la parte mec\xE1nica van los guantes mec\xE1nicos. Los aislantes
+      se da\xF1an con filos y grasa, y dejan de proteger."
+    _triggerSignal: 
+    _countsRepeats: 0
+    _reactionGuided: 
+    _reactionAssessment: 
+  - _id: PPE_HEARING
+    _severity: 0
+    _title: Sin protector auditivo
+    _explanation: Junto a la bomba en marcha se usa protector auditivo.
+    _triggerSignal: 
+    _countsRepeats: 0
+    _reactionGuided: 
+    _reactionAssessment: 
   - _id: ID_WRONG_DS100
     _severity: 0
     _title: Fuente mal identificada (DS-100)
     _explanation: "DS-100 alimenta al compresor C-201, no a la P-101. Verific\xE1
-      siempre el r\xF3tulo del equipo."
+      siempre el r\xF3tulo."
     _triggerSignal: identify.wrong.DS-100
     _countsRepeats: 0
+    _reactionGuided: 
+    _reactionAssessment: 
   - _id: ID_WRONG_DS102
     _severity: 0
     _title: Fuente mal identificada (DS-102)
     _explanation: "DS-102 alimenta a la ventilaci\xF3n, no a la P-101. Verific\xE1
-      siempre el r\xF3tulo del equipo."
+      siempre el r\xF3tulo."
     _triggerSignal: identify.wrong.DS-102
     _countsRepeats: 0
+    _reactionGuided: 
+    _reactionAssessment: 
+  - _id: TAG_WRONG_DATA
+    _severity: 0
+    _title: Etiqueta con datos equivocados
+    _explanation: "La etiqueta tiene que decir qui\xE9n responde, qu\xE9 equipo es
+      y por qu\xE9 est\xE1 bloqueado."
+    _triggerSignal: tags.wrong
+    _countsRepeats: 0
+    _reactionGuided: 
+    _reactionAssessment: 
   - _id: NOTIFY_WRONG
     _severity: 0
     _title: "Comunicaci\xF3n incompleta al operador"
-    _explanation: "Hay que avisar qu\xE9 equipo se interviene, por qu\xE9 y que quedar\xE1
+    _explanation: "Hay que avisar qu\xE9 equipo se interviene, por qu\xE9 y que queda
       fuera de servicio."
     _triggerSignal: dialogue.wrong.DLG_NotifyStop
     _countsRepeats: 1
+    _reactionGuided: 
+    _reactionAssessment: 
   - _id: NOTIFY_RESTORE_WRONG
     _severity: 0
     _title: Restablecimiento mal comunicado
-    _explanation: "Quien coloc\xF3 el bloqueo avisa al personal y restablece el equipo
-      de forma controlada."
+    _explanation: El responsable avisa al personal, comprueba que se haya alejado
+      y restablece el equipo.
     _triggerSignal: dialogue.wrong.DLG_NotifyRestore
     _countsRepeats: 1
+    _reactionGuided: 
+    _reactionAssessment: 
+  - _id: SWITCH_UNDER_LOAD
+    _severity: 1
+    _title: Corte del seccionador bajo carga
+    _explanation: 'El seccionador no se abre con el equipo en marcha: primero se
+      detiene con STOP.'
+    _triggerSignal: 
+    _countsRepeats: 1
+    _reactionGuided: "\xA1Eso hizo chispa! Primero parala con STOP."
+    _reactionAssessment: "\xA1Epa! \xBFQu\xE9 fue eso?"
+  - _id: SUCTION_CLOSED_RUNNING
+    _severity: 1
+    _title: "Bomba en marcha sin succi\xF3n"
+    _explanation: "Sin succi\xF3n la bomba trabaja en seco: cavita, se recalienta
+      y rompe el sello."
+    _triggerSignal: 
+    _countsRepeats: 1
+    _reactionGuided: "Escuch\xE1 c\xF3mo suena: est\xE1 trabajando ahogada."
+    _reactionAssessment: Suena raro la bomba.
+  - _id: DEADHEAD
+    _severity: 0
+    _title: Bomba en marcha con la descarga cerrada
+    _explanation: "La bomba sigui\xF3 en marcha con la descarga cerrada. Es aceptable
+      unos segundos al parar o arrancar; m\xE1s tiempo la recalienta."
+    _triggerSignal: 
+    _countsRepeats: 1
+    _reactionGuided: "Escuch\xE1 c\xF3mo suena: est\xE1 trabajando ahogada."
+    _reactionAssessment: Suena raro la bomba.
   - _id: VALVE_ORDER
     _severity: 0
     _title: "Orden de cierre de v\xE1lvulas incorrecto"
-    _explanation: "Primero se cierra la descarga (V-102) y despu\xE9s la succi\xF3n
-      (V-101)."
+    _explanation: "Cerr\xE1 primero la descarga y despu\xE9s la succi\xF3n: as\xED
+      la bomba no queda expuesta a la presi\xF3n de la l\xEDnea de descarga."
     _triggerSignal: 
     _countsRepeats: 1
+    _reactionGuided: 
+    _reactionAssessment: 
   - _id: TAG_WITHOUT_LOCK
     _severity: 0
     _title: Etiqueta sin candado
-    _explanation: "La etiqueta sola no impide operar el equipo: primero se coloca
-      el candado y despu\xE9s la etiqueta."
+    _explanation: La etiqueta avisa, pero no impide mover el mando. Si el punto admite
+      candado, va primero el candado.
     _triggerSignal: 
     _countsRepeats: 1
-  - _id: RESTORE_NO_NOTIFY
+    _reactionGuided: 
+    _reactionAssessment: 
+  - _id: TESTER_NOT_PROVEN
     _severity: 0
-    _title: Bloqueos retirados sin avisar
-    _explanation: Antes de retirar los bloqueos hay que avisar al personal afectado
-      que el equipo se va a restablecer.
+    _title: "Medici\xF3n con el detector sin probar"
+    _explanation: "Un detector roto tambi\xE9n marca 0. Probalo antes y despu\xE9s
+      de medir."
+    _triggerSignal: tester.not.proven
+    _countsRepeats: 1
+    _reactionGuided: 
+    _reactionAssessment: 
+  - _id: PRESSURIZED_BLEED
+    _severity: 1
+    _title: "Purga abierta con la l\xEDnea presurizada"
+    _explanation: "Abriste la purga sin aislar: con una v\xE1lvula abierta o la bomba
+      en marcha, descarga sin control."
+    _triggerSignal: 
+    _countsRepeats: 1
+    _reactionGuided: "\xA1Cerr\xE1 eso! La l\xEDnea todav\xEDa tiene presi\xF3n."
+    _reactionAssessment: "\xA1Est\xE1 saliendo agua!"
+  - _id: WORK_WITHOUT_VERIFY
+    _severity: 1
+    _title: "Trabajo sin controlar las energ\xEDas"
+    _explanation: "Quisiste intervenir sin estar seguro de que no hab\xEDa energ\xEDa.
+      Bloque\xE1, liber\xE1 la presi\xF3n, prob\xE1 el arranque y med\xED la tensi\xF3n."
+    _triggerSignal: work.unsafe
+    _countsRepeats: 1
+    _reactionGuided: "Fren\xE1. Antes de abrirla, comprob\xE1 que no qued\xF3 energ\xEDa."
+    _reactionAssessment: "\xBFEst\xE1s seguro de abrirla?"
+  - _id: WORK_NOT_READY
+    _severity: 0
+    _title: Trabajo sin habilitar
+    _explanation: "Las energ\xEDas est\xE1n controladas, pero falta un paso para
+      habilitar el trabajo."
+    _triggerSignal: work.not-ready
+    _countsRepeats: 1
+    _reactionGuided: 
+    _reactionAssessment: 
+  - _id: SEAL_WRONG_PART
+    _severity: 0
+    _title: Sello equivocado
+    _explanation: "Ese sello no es el de la orden de trabajo. Verific\xE1 el c\xF3digo
+      antes de montarlo."
+    _triggerSignal: seal.wrong
+    _countsRepeats: 1
+    _reactionGuided: 
+    _reactionAssessment: 
+  - _id: LOCK_REMOVED_EARLY
+    _severity: 1
+    _title: Bloqueo retirado antes de terminar el trabajo
+    _explanation: "Los candados se retiran s\xF3lo cuando el trabajo termin\xF3 y
+      el \xE1rea es segura."
     _triggerSignal: 
     _countsRepeats: 0
+    _reactionGuided: "\xBFYa terminaste? Si no, dej\xE1 el candado."
+    _reactionAssessment: "\xBFYa terminaste?"
+  - _id: RESTORE_NO_NOTIFY
+    _severity: 1
+    _title: Bloqueos retirados sin avisar
+    _explanation: Sacaste bloqueos sin avisar. Puede haber alguien junto a la bomba
+      que la cree fuera de servicio.
+    _triggerSignal: 
+    _countsRepeats: 0
+    _reactionGuided: "\xA1Avisame antes! Estoy al lado de la bomba."
+    _reactionAssessment: "\xA1Uy! No sab\xEDa que ya la soltabas."
   - _id: RESTORE_VALVE_ORDER
     _severity: 0
     _title: "Orden de apertura de v\xE1lvulas incorrecto"
@@ -97,51 +253,31 @@ MonoBehaviour:
       la descarga (V-102)."
     _triggerSignal: 
     _countsRepeats: 1
+    _reactionGuided: 
+    _reactionAssessment: 
   - _id: RESTORE_TOOLS
     _severity: 0
-    _title: "Equipo energizado con herramientas en el \xE1rea"
-    _explanation: "Antes de energizar, el \xE1rea debe quedar libre de herramientas
+    _title: "Equipo energizado con cosas en el \xE1rea"
+    _explanation: "Antes de energizar, el \xE1rea tiene que quedar libre de herramientas
       y materiales."
     _triggerSignal: 
     _countsRepeats: 0
+    _reactionGuided: 
+    _reactionAssessment: 
   - _id: RESTORE_BLEED_OPEN
     _severity: 0
-    _title: Equipo energizado con la purga abierta
-    _explanation: "Cerr\xE1 la purga V-103 antes de restablecer la energ\xEDa."
+    _title: Bomba restablecida con la purga abierta
+    _explanation: "Cerr\xE1 la purga V-103 antes de volver a llenar la bomba."
     _triggerSignal: 
     _countsRepeats: 0
-  - _id: SWITCH_UNDER_LOAD
+    _reactionGuided: 
+    _reactionAssessment: 
+  - _id: GUARD_MISSING
     _severity: 1
-    _title: Corte del seccionador bajo carga
-    _explanation: 'El seccionador no se abre con el equipo en marcha: primero se
-      detiene con su mando normal (STOP).'
-    _triggerSignal: 
+    _title: Arranque sin el protector del acoplamiento
+    _explanation: Ibas a arrancar con el acoplamiento descubierto. Las protecciones
+      se colocan antes de energizar.
+    _triggerSignal: control.start.unguarded
     _countsRepeats: 1
-  - _id: DEADHEAD
-    _severity: 1
-    _title: "V\xE1lvula cerrada con la bomba en marcha"
-    _explanation: "Cerrar v\xE1lvulas con la bomba funcionando la da\xF1a y puede
-      romper la l\xEDnea. Primero deten\xE9 el equipo."
-    _triggerSignal: 
-    _countsRepeats: 1
-  - _id: PRESSURIZED_BLEED
-    _severity: 1
-    _title: "Purga abierta con la l\xEDnea presurizada"
-    _explanation: "Se liber\xF3 presi\xF3n sin aislar: con una v\xE1lvula abierta
-      o la bomba en marcha la purga descarga sin control."
-    _triggerSignal: 
-    _countsRepeats: 1
-  - _id: WORK_WITHOUT_VERIFY
-    _severity: 1
-    _title: Trabajo sin verificar el aislamiento
-    _explanation: "Nunca se interviene el equipo sin bloquear, liberar la energ\xEDa
-      y verificar con la prueba de arranque y el man\xF3metro."
-    _triggerSignal: 
-    _countsRepeats: 1
-  - _id: LOCK_REMOVED_EARLY
-    _severity: 1
-    _title: Bloqueo retirado antes de terminar el trabajo
-    _explanation: "Los candados y bloqueos s\xF3lo se retiran cuando el trabajo termin\xF3
-      y el \xE1rea es segura."
-    _triggerSignal: 
-    _countsRepeats: 0
+    _reactionGuided: Te falta poner el protector.
+    _reactionAssessment: Mirala bien antes de arrancar.

@@ -11,5 +11,8 @@ namespace LotoSim.Procedure
         bool IsPumpRunning { get; }
         bool IsPumpDepressurized { get; }
         bool HasFlag(string key);
+        /// <summary>La comprobación se hizo y nada la invalidó desde entonces.</summary>
+        bool CheckValid(string key);
+        bool WearsHands(HandPpe hands);
     }
 }

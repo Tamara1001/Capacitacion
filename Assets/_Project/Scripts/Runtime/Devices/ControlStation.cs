@@ -12,6 +12,9 @@ namespace LotoSim.Devices
         /// <summary>Se pidió marcha y la bomba no respondió por falta de energía (prueba de arranque correcta).</summary>
         public const string StartRefusedSignal = "control.start.refused";
 
+        /// <summary>Se pidió marcha con tensión y el acoplamiento descubierto: no se deja arrancar.</summary>
+        public const string StartUnguardedSignal = "control.start.unguarded";
+
         [SerializeField, Tooltip("La bomba arranca en marcha al iniciar la escena")]
         private bool _runCommandOnStart = true;
 
@@ -32,14 +35,27 @@ namespace LotoSim.Devices
 
         public void PressStart()
         {
-            RunCommand = true;
             Signals.Emit(StartSignal);
+            if (IsState(CouplingGuard.Id, DeviceState.Open) && IsState("DS-101", DeviceState.On))
+            {
+                Signals.Emit(StartUnguardedSignal);
+                DangerCut.Show("Ibas a arrancar con el acoplamiento descubierto. El eje puede atrapar ropa o manos.\n" +
+                               "Colocá el protector antes de energizar.");
+                return;
+            }
+            RunCommand = true;
         }
 
         public void PressStop()
         {
             RunCommand = false;
             Signals.Emit(StopSignal);
+        }
+
+        private static bool IsState(string deviceId, DeviceState state)
+        {
+            var device = DeviceRegistry.Get(deviceId);
+            return device != null && device.State == state;
         }
 
         /// <summary>Sin energía el contactor cae y la orden de marcha se pierde.</summary>

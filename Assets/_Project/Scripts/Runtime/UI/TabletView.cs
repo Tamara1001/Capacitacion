@@ -11,13 +11,14 @@ using UnityEngine.UI;
 namespace LotoSim.UI
 {
     /// <summary>
-    /// Tablet diegética (Tab): pestañas Pasos, Tarjeta LOTO (estado en vivo de los puntos de energía)
+    /// Tablet diegética (Tab): pestañas Pasos, Registro de bloqueo (estado en vivo de los puntos de energía)
     /// y Orden de trabajo. En desktop se sostiene frente a la cámara; en VR irá en la muñeca.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class TabletView : MonoBehaviour
     {
-        private static readonly string[] TabNames = { "Pasos", "Tarjeta LOTO", "Orden de trabajo" };
+        private static readonly string[] TabNames = { "Pasos", "Registro de bloqueo", "Orden de trabajo" };
+        private const int RegisterTab = 1;
 
         [SerializeField]
         private GameObject _root;
@@ -37,6 +38,7 @@ namespace LotoSim.UI
         private readonly StringBuilder _builder = new();
         private InputAction _toggle;
         private InputAction[] _slots;
+        private InputAction _sign;
         private int _tab;
         private float _nextRefresh;
 
@@ -52,6 +54,7 @@ namespace LotoSim.UI
                 actions.FindAction("Player/Slot2", true),
                 actions.FindAction("Player/Slot3", true)
             };
+            _sign = actions.FindAction("Player/Slot4", true);
             _root.SetActive(false);
         }
 
@@ -59,7 +62,7 @@ namespace LotoSim.UI
 
         private void Update()
         {
-            if (GameFlow.State != GameState.Playing || DialogueSession.IsOpen)
+            if (GameFlow.State != GameState.Playing || Modal.IsOpen)
             {
                 SetOpen(false);
                 return;
@@ -77,11 +80,30 @@ namespace LotoSim.UI
                     _nextRefresh = 0f;
                 }
             }
+            if (_tab == RegisterTab && (_sign.WasPressedThisFrame() || TextKeyBridge.Typed('4')))
+            {
+                SignRegister();
+                _nextRefresh = 0f;
+            }
             if (Time.unscaledTime >= _nextRefresh)
             {
                 _nextRefresh = Time.unscaledTime + _refreshSeconds;
                 Refresh();
             }
+        }
+
+        /// <summary>Firma el registro de bloqueo: sólo vale con todas las energías controladas y comprobadas.</summary>
+        public static void SignRegister()
+        {
+            var isolation = Services.Get<IsolationMonitor>();
+            if (isolation == null || isolation.IsValid(IsolationMonitor.Register))
+                return;
+            if (isolation.Record(IsolationMonitor.Register))
+                Toasts.Show("Registro de bloqueo firmado.", ToastKind.Success);
+            else
+                Toasts.Show(SessionContext.IsGuided
+                    ? "Todavía no se puede firmar: falta controlar o comprobar una energía."
+                    : "El registro quedó sin firmar.", ToastKind.Warning);
         }
 
         private void SetOpen(bool open)
@@ -144,7 +166,7 @@ namespace LotoSim.UI
         private string LotoCardText()
         {
             _builder.Clear();
-            _builder.Append("<b>Tarjeta de bloqueo · P-101</b>\n\n");
+            _builder.Append($"<b>Registro de bloqueo · P-101 · OT-0427</b>   <color={HudView.PendingColor}>Responsable: {SessionContext.TraineeName}</color>\n\n");
             _builder.Append($"<color={HudView.PendingColor}>Punto<pos=17%>Energía<pos=55%>Estado<pos=78%>LOTO</color>\n");
             Row("DS-101", "Eléctrica 380 V");
             Row("V-101", "Hidráulica (succ.)");
@@ -157,10 +179,26 @@ namespace LotoSim.UI
                     ? $"<color={HudView.DoneColor}>{pump.Pressure:0.0} bar</color>"
                     : $"<color={HudView.ErrorColor}>{pump.Pressure:0.0} bar</color>";
                 string running = pump.IsRunning ? $"<color={HudView.ErrorColor}>EN MARCHA</color>" : $"<color={HudView.DoneColor}>DETENIDA</color>";
-                _builder.Append($"\nPI-101 presión: {pressure}      Bomba: {running}");
+                _builder.Append($"\nPI-101 presión: {pressure}      Bomba: {running}\n");
+            }
+            var isolation = Services.Get<IsolationMonitor>();
+            if (isolation != null)
+            {
+                Check(isolation, "Arranque", IsolationMonitor.Tryout);
+                Check(isolation, "Tensión", IsolationMonitor.Voltage);
+                Check(isolation, "0 bar", IsolationMonitor.PressureZero);
+                Check(isolation, "Purga seca", IsolationMonitor.BleedDry);
+                _builder.Append(isolation.IsValid(IsolationMonitor.Register)
+                    ? $"\n<color={HudView.DoneColor}><b>FIRMADO</b></color>"
+                    : $"\n<color={HudView.GuideColor}><b>[4] Firmar el registro</b></color>");
             }
             return _builder.ToString();
         }
+
+        private void Check(IsolationMonitor isolation, string label, string check) =>
+            _builder.Append(isolation.IsValid(check)
+                ? $"<color={HudView.DoneColor}>[x] {label}</color>   "
+                : $"<color={HudView.PendingColor}>[  ] {label}</color>   ");
 
         private void Row(string id, string energy)
         {

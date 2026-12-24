@@ -19,3 +19,4 @@ MonoBehaviour:
     _isCorrect: 1
     _flag: 
     _feedback: 
+  _wrongSignal: 

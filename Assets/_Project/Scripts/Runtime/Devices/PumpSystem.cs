@@ -45,6 +45,8 @@ namespace LotoSim.Devices
         public bool IsEnergized => _model.IsEnergized;
         public bool IsDepressurized => _model.IsDepressurized;
         public bool IsLeaking => _model.IsLeaking;
+        public bool IsRunningDry => _model.IsRunningDry;
+        public bool IsDeadheaded => _model.IsDeadheaded;
 
         private void Awake()
         {

@@ -114,6 +114,7 @@ namespace LotoSim.UI
         private Toggle _lowQualityToggle;
 
         private const int MaxToasts = 3;
+        private const int HoldBarLength = 20;
 
         private readonly StringBuilder _builder = new();
         private readonly List<(string text, float expires)> _toasts = new();
@@ -155,7 +156,10 @@ namespace LotoSim.UI
             SimEvents.Subscribe<StepReopened>(OnStepReopened);
             SimEvents.Subscribe<ToastRequested>(OnToast);
             SimEvents.Subscribe<GameStateChanged>(OnGameStateChanged);
+            SimEvents.Subscribe<HandPpeChanged>(OnHandPpeChanged);
+            SimEvents.Subscribe<FlagRaised>(OnFlagRaised);
             DialogueSession.Changed += RefreshDialogue;
+            FormSession.Changed += RefreshDialogue;
             StationTeleport.MenuChanged += RefreshStations;
             if (_kit != null)
                 _kit.Changed += RefreshKit;
@@ -169,7 +173,10 @@ namespace LotoSim.UI
             SimEvents.Unsubscribe<StepReopened>(OnStepReopened);
             SimEvents.Unsubscribe<ToastRequested>(OnToast);
             SimEvents.Unsubscribe<GameStateChanged>(OnGameStateChanged);
+            SimEvents.Unsubscribe<HandPpeChanged>(OnHandPpeChanged);
+            SimEvents.Unsubscribe<FlagRaised>(OnFlagRaised);
             DialogueSession.Changed -= RefreshDialogue;
+            FormSession.Changed -= RefreshDialogue;
             StationTeleport.MenuChanged -= RefreshStations;
             if (_kit != null)
                 _kit.Changed -= RefreshKit;
@@ -188,7 +195,7 @@ namespace LotoSim.UI
         {
             bool playing = GameFlow.State == GameState.Playing;
             bool hasControl = CursorControl.HasControl;
-            bool modal = DialogueSession.IsOpen || OverlayMenu.IsOpen;
+            bool modal = Modal.IsOpen || OverlayMenu.IsOpen;
 
             _hint.gameObject.SetActive(playing && !hasControl);
             _crosshair.enabled = playing && hasControl && !modal;
@@ -200,10 +207,22 @@ namespace LotoSim.UI
                 return;
             }
             bool actionable = _interactor.TargetInReach && _interactor.TargetEnabled;
-            string content = actionable
-                ? $"<color={GuideColor}>Click</color>  ·  {prompt}"
-                : $"<color={PendingColor}>{prompt}</color>";
+            string content = actionable ? ActionPrompt(prompt) : $"<color={PendingColor}>{prompt}</color>";
             _prompt.text = $"<mark=#1C1F24CC padding=\"20,20,8,8\">{content}</mark>";
+        }
+
+        private string ActionPrompt(string prompt)
+        {
+            if (_interactor.Hold is not { } hold)
+                return $"<color={GuideColor}>Click</color>  ·  {prompt}";
+            string holdLine = $"<color={GuideColor}>Mantené click</color>  ·  {hold.Prompt}";
+            if (_interactor.HoldProgress > 0f)
+            {
+                int filled = Mathf.RoundToInt(_interactor.HoldProgress * HoldBarLength);
+                holdLine = $"<color={GuideColor}>{new string('|', filled)}</color>" +
+                           $"<color={PendingColor}>{new string('|', HoldBarLength - filled)}</color>  ·  {hold.Prompt}";
+            }
+            return hold.TapAlsoActs ? $"<color={GuideColor}>Click</color>  ·  {prompt}\n{holdLine}" : holdLine;
         }
 
         private void RefreshSteps()
@@ -242,13 +261,25 @@ namespace LotoSim.UI
         {
             if (_kit == null || !_kit.IsCollected)
             {
-                _kitBar.text = $"Kit LOTO: está en la estación de bloqueo     <color={PendingColor}>T: mapa de estaciones  ·  Esc: pausa</color>";
+                _kitBar.text = $"Kit LOTO: está en la estación de bloqueo{Hands()}    <color={PendingColor}>T: mapa  ·  Esc: pausa</color>";
                 return;
             }
             _kitBar.text =
                 $"{Slot(1, LotoItemType.Padlock)}    {Slot(2, LotoItemType.Tag)}    {Slot(3, LotoItemType.ValveLockout)}" +
-                $"    <color={PendingColor}>Llave: sí  ·  R: guardar  ·  T: mapa</color>";
+                $"{Hands()}    <color={PendingColor}>R: guardar  ·  T: mapa</color>";
         }
+
+        /// <summary>Guantes puestos. No aparece hasta tomar algún conjunto del locker.</summary>
+        private static string Hands()
+        {
+            var hands = Services.Get<HandProtection>();
+            bool ownsAny = HandProtection.Owns(HandPpe.Electrical) || HandProtection.Owns(HandPpe.Mechanical);
+            return hands == null || !ownsAny ? string.Empty : $"    [G] {HandProtection.Name(hands.Worn)}";
+        }
+
+        private void OnHandPpeChanged(HandPpeChanged evt) => RefreshKit();
+
+        private void OnFlagRaised(FlagRaised evt) => RefreshKit();
 
         private string Slot(int key, LotoItemType type)
         {
@@ -259,7 +290,12 @@ namespace LotoSim.UI
         private void RefreshDialogue()
         {
             var dialogue = DialogueSession.Current;
-            _dialoguePanel.SetActive(dialogue != null);
+            _dialoguePanel.SetActive(dialogue != null || FormSession.IsOpen);
+            if (FormSession.IsOpen)
+            {
+                _dialogueText.text = FormText();
+                return;
+            }
             if (dialogue == null)
                 return;
 
@@ -271,6 +307,25 @@ namespace LotoSim.UI
                 _builder.Append($"<b>[{i + 1}]</b>  {dialogue.Options[i].Text}\n");
             _builder.Append($"\n<size=80%><color={PendingColor}>Elegí con 1-{dialogue.Options.Count} · Esc para cerrar</color></size>");
             _dialogueText.text = _builder.ToString();
+        }
+
+        private string FormText()
+        {
+            var form = FormSession.Current;
+            var field = FormSession.Field;
+            _builder.Clear();
+            _builder.Append($"<b><color={GuideColor}>{form.Title}</color></b>   ")
+                .Append($"<size=80%><color={PendingColor}>{FormSession.FieldIndex + 1} de {form.Fields.Count}</color></size>\n")
+                .Append(field.Question)
+                .Append("\n\n");
+            for (int i = 0; i < field.Options.Count; i++)
+            {
+                string mark = !field.IsMultiple ? string.Empty : FormSession.IsMarked(i) ? $"<color={DoneColor}>[x]</color> " : "[  ] ";
+                _builder.Append($"<b>[{i + 1}]</b>  {mark}{field.Options[i]}\n");
+            }
+            string help = field.IsMultiple ? $"Marcá con 1-{field.Options.Count} · Click para confirmar" : $"Elegí con 1-{field.Options.Count}";
+            _builder.Append($"\n<size=80%><color={PendingColor}>{help} · Esc para cerrar</color></size>");
+            return _builder.ToString();
         }
 
         private void RefreshStations()

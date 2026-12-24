@@ -5,48 +5,115 @@ using UnityEngine;
 namespace LotoSim.Devices
 {
     /// <summary>
-    /// Carcasa de la bomba: dispara el mantenimiento (cambio de sello), sólo si el aislamiento está
-    /// verificado. En v1 no se juega el mantenimiento; al terminar aparecen herramientas olvidadas para el paso de cierre.
+    /// Carcasa de la bomba: abrir y cerrar durante el cambio de sello, y mirar el sello nuevo después.
+    /// Entre abrir y cerrar se coloca una <see cref="SealPart"/>. Cada acción pide habilitación.
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class PumpCasing : MonoBehaviour, IInteractable
+    public sealed class PumpCasing : MonoBehaviour, IHoldInteractable
     {
+        public const string OpenFlag = "seal.open";
+        public const string ReplacedFlag = "seal.replaced";
         public const string MaintenanceDoneFlag = "maintenance.done";
-        public const string MaintenanceStartedSignal = "maintenance.start";
+        public const string SealCheckedFlag = "seal.checked";
+        public const string RunSealFlag = "run.seal";
+
+        private const float WorkSeconds = 1.2f;
+
+        [SerializeField, Tooltip("Pieza que se separa al abrir (opcional)")]
+        private Transform _cover;
+
+        [SerializeField, Tooltip("Desplazamiento local de la pieza al abrir")]
+        private Vector3 _openOffset = new(-0.12f, 0f, 0f);
 
         [SerializeField, Tooltip("Objetos que aparecen al terminar el mantenimiento")]
         private GameObject[] _spawnOnDone;
 
-        private bool _inProgress;
+        private enum Stage
+        {
+            Closed,
+            WaitingForSeal,
+            ReadyToClose,
+            Done
+        }
 
-        public bool CanInteract(IInteractor interactor) => !_inProgress && !Signals.HasFlag(MaintenanceDoneFlag);
+        private static Stage Current =>
+            Signals.HasFlag(MaintenanceDoneFlag) ? Stage.Done :
+            Signals.HasFlag(ReplacedFlag) ? Stage.ReadyToClose :
+            Signals.HasFlag(OpenFlag) ? Stage.WaitingForSeal : Stage.Closed;
 
-        public string GetPrompt(IInteractor interactor) =>
-            Signals.HasFlag(MaintenanceDoneFlag) ? "Sello mecánico reemplazado" : "Realizar el cambio de sello mecánico";
+        public bool CanInteract(IInteractor interactor) => Current != Stage.WaitingForSeal;
+
+        public string GetPrompt(IInteractor interactor) => Current switch
+        {
+            Stage.Closed => "Aflojar los pernos y abrir la carcasa",
+            Stage.WaitingForSeal => "Carcasa abierta: falta colocar el sello nuevo",
+            Stage.ReadyToClose => "Cerrar la carcasa, ajustar en cruz y girar el eje a mano",
+            _ => "Mirar el sello nuevo"
+        };
+
+        public bool TryGetHold(IInteractor interactor, out HoldAction hold)
+        {
+            bool works = Current is Stage.Closed or Stage.ReadyToClose;
+            hold = works ? new HoldAction(GetPrompt(interactor), WorkSeconds, false) : default;
+            return works;
+        }
+
+        public void InteractHold(IInteractor interactor) => Interact(interactor);
 
         public void Interact(IInteractor interactor)
         {
-            Signals.Emit(MaintenanceStartedSignal);
-            var isolation = Services.Get<IsolationMonitor>();
-            if (isolation == null || !isolation.IsVerified)
+            switch (Current)
             {
-                Toasts.Show("El trabajo no se realizó: el equipo no está en condiciones seguras.", ToastKind.Error);
-                return;
+                case Stage.Closed:
+                    if (!WorkGate.TryAuthorize("S6.open"))
+                        return;
+                    MoveCover(true);
+                    Signals.RaiseFlag(OpenFlag);
+                    Toasts.Show("Carcasa abierta.", ToastKind.Success);
+                    break;
+                case Stage.ReadyToClose:
+                    if (!WorkGate.TryAuthorize("S6.close"))
+                        return;
+                    MoveCover(false);
+                    foreach (var spawned in _spawnOnDone)
+                    {
+                        if (spawned != null)
+                            spawned.SetActive(true);
+                    }
+                    Signals.RaiseFlag(MaintenanceDoneFlag);
+                    Toasts.Show("Sello cambiado: el eje gira libre.", ToastKind.Success);
+                    break;
+                case Stage.Done:
+                    LookAtSeal();
+                    break;
             }
-            _inProgress = true;
-            ScreenFade.Run(CompleteMaintenance);
         }
 
-        private void CompleteMaintenance()
+        private static void LookAtSeal()
         {
-            _inProgress = false;
-            Signals.RaiseFlag(MaintenanceDoneFlag);
-            foreach (var spawned in _spawnOnDone)
+            var pump = Services.Get<PumpSystem>();
+            if (pump == null)
+                return;
+            if (pump.IsRunning)
             {
-                if (spawned != null)
-                    spawned.SetActive(true);
+                Signals.RaiseFlag(RunSealFlag);
+                Toasts.Show("El sello no gotea con la bomba en marcha.", ToastKind.Success);
             }
-            Toasts.Show("Se realizó el cambio de sello mecánico.", ToastKind.Success);
+            else if (!pump.IsDepressurized)
+            {
+                Signals.RaiseFlag(SealCheckedFlag);
+                Toasts.Show("El sello nuevo no gotea.", ToastKind.Success);
+            }
+            else
+            {
+                Toasts.Show("El sello está seco: la bomba todavía no tiene agua.");
+            }
+        }
+
+        private void MoveCover(bool open)
+        {
+            if (_cover != null)
+                _cover.localPosition += open ? _openOffset : -_openOffset;
         }
     }
 }

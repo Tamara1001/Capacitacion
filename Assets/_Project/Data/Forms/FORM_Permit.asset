@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e259effe3cba692498142bbcbfe0ab1b, type: 3}
+  m_Name: FORM_Permit
+  m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Interaction.FormDefinition
+  _title: "Permiso de trabajo \xB7 OT-0427"
+  _doneFlag: permit.signed
+  _wrongSignal: permit.wrong
+  _doneMessage: Permiso firmado.
+  _fields:
+  - _key: permit.equipment
+    _question: "Reemplazo del sello mec\xE1nico (c\xF3digo SM-35) de la bomba centr\xEDfuga
+      de agua de proceso.\n\xBFQu\xE9 equipo se interviene?"
+    _isMultiple: 0
+    _options:
+    - Bomba P-101
+    - Bomba P-102
+    - Compresor C-201
+    _correct: 00000000
+    _correction: 'El permiso no coincide: la orden OT-0427 es para la bomba P-101.'
+  - _key: permit.energies
+    _question: "\xBFQu\xE9 energ\xEDas hay que controlar? Marc\xE1 todas y firm\xE1
+      con un click."
+    _isMultiple: 1
+    _options:
+    - "El\xE9ctrica"
+    - "Neum\xE1tica"
+    - "Hidr\xE1ulica"
+    - "Presi\xF3n residual"
+    - "T\xE9rmica"
+    _correct: 000000000200000003000000
+    _correction: "Las energ\xEDas no coinciden: la P-101 tiene el\xE9ctrica, hidr\xE1ulica
+      y presi\xF3n residual."

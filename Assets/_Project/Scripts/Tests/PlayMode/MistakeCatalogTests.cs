@@ -23,7 +23,10 @@ namespace LotoSim.Tests
             MistakeIds.ValveCloseOrder, MistakeIds.TagWithoutLock, MistakeIds.RestoreNoNotify,
             MistakeIds.RestoreValveOrder, MistakeIds.RestoreTools, MistakeIds.RestoreBleedOpen,
             MistakeIds.SwitchUnderLoad, MistakeIds.Deadhead, MistakeIds.PressurizedBleed,
-            MistakeIds.WorkWithoutVerify, MistakeIds.LockRemovedEarly
+            MistakeIds.WorkWithoutVerify, MistakeIds.LockRemovedEarly,
+            MistakeIds.PermitMissing, MistakeIds.PermitWrong, MistakeIds.PpeHearing, MistakeIds.PpeElectrical,
+            MistakeIds.PpeMechanical, MistakeIds.TagWrongData, MistakeIds.SuctionClosedRunning,
+            MistakeIds.TesterNotProven, MistakeIds.WorkNotReady, MistakeIds.SealWrongPart, MistakeIds.GuardMissing
         };
 
         [UnityTest]
@@ -61,9 +64,11 @@ namespace LotoSim.Tests
                     Use("PPE-HEADPHONES");
                     break;
                 case MistakeIds.PpeMissing:
+                    SignPermit();
                     Use("PPE-HELMET");
-                    Use("StopButton");
-                    yield return null;
+                    Use("PPE-EARMUFFS");
+                    Use("PPE-GLOVES");
+                    yield return Stop();
                     Use("DS-101");
                     break;
                 case "ID_WRONG_DS100":
@@ -73,7 +78,7 @@ namespace LotoSim.Tests
                     Use("PLATE-DS-102");
                     break;
                 case "NOTIFY_WRONG":
-                    WearPpe();
+                    Equip();
                     Prepare();
                     Use("OPERATOR");
                     DialogueSession.Choose(0);
@@ -84,67 +89,147 @@ namespace LotoSim.Tests
                     DialogueSession.Choose(1);
                     break;
                 case MistakeIds.ValveCloseOrder:
-                    WearPpe();
-                    Use("StopButton");
-                    yield return null;
+                    Equip();
+                    yield return Stop();
+                    WearHands(HandPpe.Mechanical);
                     Use("V-101");
                     break;
                 case MistakeIds.TagWithoutLock:
-                    WearPpe();
-                    Prepare();
-                    yield return NotifyAndStop();
-                    yield return Isolate();
+                    yield return DoUntilStopped();
+                    WearHands(HandPpe.Electrical);
+                    Use("DS-101");
                     Place("DS-101", LotoItemType.Tag);
                     break;
                 case MistakeIds.RestoreNoNotify:
                     yield return DoUntilWorkDone();
-                    RemoveLocks();
+                    UnlockValves();
                     break;
                 case MistakeIds.RestoreValveOrder:
                     yield return DoUntilWorkDone();
-                    Use("V-103");
-                    NotifyRestore();
-                    RemoveLocks();
+                    LeaveReady();
+                    UnlockValves();
                     Use("V-102");
                     break;
                 case MistakeIds.RestoreTools:
                     yield return DoUntilWorkDone();
+                    Use("GUARD-101");
+                    Use("TOOL-WRENCH");
+                    Use("TOOL-SCREWDRIVER"); // queda el sello usado
                     Use("V-103");
                     NotifyRestore();
-                    RemoveLocks();
+                    UnlockSwitch();
                     Use("DS-101");
                     break;
                 case MistakeIds.RestoreBleedOpen:
                     yield return DoUntilWorkDone();
+                    Use("GUARD-101");
                     PickUpTools();
                     NotifyRestore();
-                    RemoveLocks();
-                    Use("DS-101");
+                    UnlockValves();
+                    Use("V-101");
                     break;
                 case MistakeIds.SwitchUnderLoad:
-                    WearPpe();
+                    Equip();
                     Use("DS-101");
                     break;
                 case MistakeIds.Deadhead:
-                    WearPpe();
+                    Equip();
+                    WearHands(HandPpe.Mechanical);
                     Use("V-102");
+                    yield return RunDeadheaded();
                     break;
                 case MistakeIds.PressurizedBleed:
-                    WearPpe();
+                    Equip();
+                    WearHands(HandPpe.Mechanical);
                     Use("V-103");
                     break;
                 case MistakeIds.WorkWithoutVerify:
                     yield return DoUntilLockedOut();
-                    Use("P-101");
+                    Use("GUARD-101");
                     break;
                 case MistakeIds.LockRemovedEarly:
                     yield return DoUntilLockedOut();
-                    Kit.ClearSelection();
-                    Remove("DS-101", 2);
+                    UnlockSwitch();
+                    break;
+                case MistakeIds.PermitMissing:
+                    WearPpe();
+                    yield return Stop();
+                    Use("DS-101");
+                    break;
+                case MistakeIds.PermitWrong:
+                    Use("WORK-ORDER");
+                    FormSession.Choose(1); // P-102
+                    FormSession.Choose(0);
+                    FormSession.Choose(2);
+                    FormSession.Choose(3);
+                    FormSession.Confirm();
+                    break;
+                case MistakeIds.PpeHearing:
+                    Use("StopButton");
+                    break;
+                case MistakeIds.PpeElectrical:
+                    Equip();
+                    yield return Stop();
+                    WearHands(HandPpe.Mechanical);
+                    Use("DS-101");
+                    break;
+                case MistakeIds.PpeMechanical:
+                    Equip();
+                    yield return Stop();
+                    Use("V-102"); // siguen puestos los guantes aislantes
+                    break;
+                case MistakeIds.TagWrongData:
+                    Use("LOTO-STATION");
+                    Use("LOTO-STATION");
+                    FormSession.Choose(0); // P-102
+                    FormSession.Choose(0);
+                    FormSession.Choose(1);
+                    break;
+                case MistakeIds.SuctionClosedRunning:
+                    Equip();
+                    WearHands(HandPpe.Mechanical);
+                    Use("V-101");
+                    break;
+                case MistakeIds.TesterNotProven:
+                    yield return DoUntilStopped();
+                    yield return LockOutSwitch();
+                    Use("TERMINALS-DS-101");
+                    break;
+                case MistakeIds.WorkNotReady:
+                    yield return DoUntilVerified();
+                    Use("GUARD-101"); // falta delimitar y firmar
+                    break;
+                case MistakeIds.SealWrongPart:
+                    yield return DoUntilVerified();
+                    Authorize();
+                    Use("GUARD-101");
+                    Use("P-101");
+                    Use("SEAL-SM-38");
+                    break;
+                case MistakeIds.GuardMissing:
+                    yield return DoUntilWorkDone();
+                    PickUpTools();
+                    Use("V-103");
+                    NotifyRestore();
+                    UnlockSwitch();
+                    Use("DS-101");
+                    Use("StartButton");
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(mistakeId), mistakeId, "Error sin escenario");
             }
+        }
+
+        private IEnumerator RunDeadheaded()
+        {
+            float seconds = UnityEngine.Object.FindFirstObjectByType<HazardMonitor>().DeadheadTolerance;
+            yield return null;
+            AssertMistakes(); // cerrar la descarga un momento antes de parar es válido
+            Time.timeScale = 20f;
+            float until = Time.time + seconds + 2f;
+            while (Time.time < until)
+                yield return null;
+            Time.timeScale = 1f;
         }
     }
 }

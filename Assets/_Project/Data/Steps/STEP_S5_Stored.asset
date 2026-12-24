@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: STEP_S5_Stored
   m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Procedure.StepDefinition
   _id: S5
-  _title: "Controlar la energ\xEDa almacenada"
-  _description: "Qued\xF3 presi\xF3n atrapada en la carcasa. Abr\xED la purga V-103
-    y esper\xE1 a que el man\xF3metro marque 0 bar."
+  _title: "Energ\xEDa almacenada: liberar la presi\xF3n"
+  _description: "Entre las v\xE1lvulas qued\xF3 presi\xF3n atrapada. Abr\xED la purga
+    y comprob\xE1 que no queda nada."
   _ordered: 1
   _tasks:
   - _id: S5.bleed
@@ -25,16 +25,29 @@ MonoBehaviour:
       _target: V-103
       _state: 3
       _item: 0
+      _hands: 0
     _highlightIds:
     - V-103
-    _holdUntilFlag: 
-  - _id: S5.zero
-    _description: "Esperar a que la presi\xF3n llegue a 0 bar"
+    _holdUntilFlag: maintenance.done
+  - _id: S5.gauge
+    _description: "Leer el man\xF3metro PI-101 en 0 bar"
     _conditions:
-    - _kind: 5
-      _target: 
+    - _kind: 8
+      _target: pressure.zero
       _state: 0
       _item: 0
+      _hands: 0
     _highlightIds:
     - PI-101
+    _holdUntilFlag: maintenance.done
+  - _id: S5.dry
+    _description: 'Mirar la salida de la purga: ya no sale agua'
+    _conditions:
+    - _kind: 8
+      _target: bleed.dry
+      _state: 0
+      _item: 0
+      _hands: 0
+    _highlightIds:
+    - BLEED-OUTLET
     _holdUntilFlag: maintenance.done

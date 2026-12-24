@@ -45,7 +45,7 @@ namespace LotoSim.Player
 
         private void Update()
         {
-            if (GameFlow.State != GameState.Playing || DialogueSession.IsOpen)
+            if (GameFlow.State != GameState.Playing || Modal.IsOpen)
             {
                 SetOpen(false);
                 return;

@@ -33,6 +33,21 @@ namespace LotoSim.Procedure
         public StepDefinition CurrentStep =>
             IsStarted && !IsComplete ? _definition.Steps[CurrentStepIndex] : null;
 
+        /// <summary>Primera tarea pendiente del paso en curso; null si no hay.</summary>
+        public string CurrentTaskId
+        {
+            get
+            {
+                var step = CurrentStep;
+                for (int t = 0; step != null && t < step.Tasks.Count; t++)
+                {
+                    if (!_done[CurrentStepIndex][t])
+                        return step.Tasks[t].Id;
+                }
+                return null;
+            }
+        }
+
         public event Action<int> StepStarted;
         public event Action<int, int> TaskCompleted;
         /// <summary>Se deshizo una tarea ya hecha; el índice es el paso que vuelve a estar en curso.</summary>
@@ -51,6 +66,32 @@ namespace LotoSim.Procedure
                 {
                     if (tasks[t].Id == taskId)
                         return _done[s][t];
+                }
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Se puede hacer esta tarea: los pasos anteriores están completos y, si el paso es ordenado,
+        /// también las tareas que van antes.
+        /// </summary>
+        public bool IsReadyFor(string taskId)
+        {
+            for (int s = 0; s < _definition.Steps.Count; s++)
+            {
+                var tasks = _definition.Steps[s].Tasks;
+                for (int t = 0; t < tasks.Count; t++)
+                {
+                    if (tasks[t].Id != taskId)
+                        continue;
+                    if (CurrentStepIndex < s)
+                        return false;
+                    for (int before = 0; before < t && _definition.Steps[s].Ordered; before++)
+                    {
+                        if (!_done[s][before])
+                            return false;
+                    }
+                    return true;
                 }
             }
             return false;
@@ -168,6 +209,8 @@ namespace LotoSim.Procedure
             ConditionKind.PumpDepressurized => _world.IsPumpDepressurized,
             ConditionKind.Flag => _world.HasFlag(c.Target),
             ConditionKind.Signal => _stepSignals.Contains(c.Target),
+            ConditionKind.CheckValid => _world.CheckValid(c.Target),
+            ConditionKind.HandsPpe => _world.WearsHands(c.Hands),
             _ => false
         };
     }

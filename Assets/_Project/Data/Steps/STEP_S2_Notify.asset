@@ -14,27 +14,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Procedure.StepDefinition
   _id: S2
   _title: Comunicar y detener
-  _description: "Avis\xE1 al operador que la bomba quedar\xE1 fuera de servicio y
-    detenela con su mando normal (STOP)."
+  _description: "Avis\xE1 al operador que la bomba queda fuera de servicio y detenela
+    con STOP."
   _ordered: 1
   _tasks:
   - _id: S2.notify
-    _description: Notificar al operador
+    _description: Avisar al operador
     _conditions:
     - _kind: 6
       _target: notify.stop
       _state: 0
       _item: 0
+      _hands: 0
     _highlightIds:
     - OPERATOR
     _holdUntilFlag: 
   - _id: S2.stop
-    _description: Detener la bomba con STOP en la botonera CS-101
+    _description: Detener la bomba con STOP en CS-101
     _conditions:
     - _kind: 4
       _target: 
       _state: 0
       _item: 0
+      _hands: 0
     _highlightIds:
     - CS-101
     _holdUntilFlag: maintenance.done

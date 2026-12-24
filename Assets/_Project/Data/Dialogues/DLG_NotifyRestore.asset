@@ -15,17 +15,17 @@ MonoBehaviour:
   _speaker: Operador
   _line: "\xBFTerminaste con la P-101?"
   _options:
-  - _text: "Termin\xE9. Voy a retirar los bloqueos y arrancar la bomba: mantenete
-      alejado del equipo."
+  - _text: "Termin\xE9. Voy a sacar mis bloqueos y a arrancarla. Alejate del equipo,
+      por favor."
     _isCorrect: 1
     _flag: notify.restore
-    _feedback: "Operador avisado. Pod\xE9s retirar los bloqueos."
+    _feedback: "Perfecto, me corro detr\xE1s de la l\xEDnea."
   - _text: "Ya est\xE1, arrancala vos cuando quieras."
     _isCorrect: 0
     _flag: 
-    _feedback: "Quien coloc\xF3 el bloqueo debe retirarlo y restablecer el equipo
-      de forma controlada."
-  - _text: No hace falta avisar, ya termino.
+    _feedback: "Los candados son tuyos: los sac\xE1s vos."
+  - _text: No hace falta que te muevas, es un segundo.
     _isCorrect: 0
     _flag: 
-    _feedback: "Hay que avisar al personal afectado antes de restablecer la energ\xEDa."
+    _feedback: "Prefiero correrme. \xBFLa vas a arrancar?"
+  _wrongSignal: dialogue.wrong.DLG_NotifyRestore

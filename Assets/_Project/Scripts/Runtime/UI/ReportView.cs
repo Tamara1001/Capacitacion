@@ -60,7 +60,8 @@ namespace LotoSim.UI
                 $"<size=60%><color={HudView.PendingColor}>{mode.ToUpperInvariant()} · {SessionContext.TraineeName}</color></size>\n" +
                 $"<size=150%><b>{verdict}</b></size>\n" +
                 $"Puntaje <b>{report.Score}</b>/100   ·   Tiempo <b>{minutes:00}:{seconds:00}</b>   ·   " +
-                $"Errores críticos <b>{report.CriticalCount}</b>";
+                $"Errores críticos <b>{report.CriticalCount}</b>\n" +
+                $"<size=70%><color={HudView.PendingColor}>{AppInfo.DemoNotice}</color></size>";
 
             BuildSteps(report);
             BuildMistakes(report);

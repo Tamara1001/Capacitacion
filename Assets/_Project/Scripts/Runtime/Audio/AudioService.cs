@@ -130,6 +130,8 @@ namespace LotoSim.Audio
         {
             if (evt.Key == ControlStation.StartSignal || evt.Key == ControlStation.StopSignal)
                 Play2D(SoundId.Button);
+            else if (evt.Key == Device.ProbeSignal)
+                Play2D(SoundId.LockoutAttach);
             else if (evt.Key == PressureGauge.ReadSignal)
                 Play2D(SoundId.UiTick);
         }

@@ -13,6 +13,9 @@ namespace LotoSim.Devices
     [DisallowMultipleComponent]
     public sealed class LotoSocket : MonoBehaviour
     {
+        /// <summary>Se completaron los datos de las etiquetas del kit.</summary>
+        public const string TagsFilledFlag = "tags.filled";
+
         [SerializeField, Tooltip("Las válvulas de palanca requieren bloqueo de válvula antes del candado")]
         private bool _requiresLockout;
 
@@ -74,6 +77,7 @@ namespace LotoSim.Devices
                     break;
                 case LotoItemType.Tag:
                     if (_hasTag) reason = "Ya tiene etiqueta";
+                    else if (!Signals.HasFlag(TagsFilledFlag)) reason = "Primero completá los datos de las etiquetas";
                     break;
                 default:
                     reason = "Nada para colocar";

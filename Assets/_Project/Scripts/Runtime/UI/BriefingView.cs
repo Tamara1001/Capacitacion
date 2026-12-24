@@ -35,6 +35,7 @@ namespace LotoSim.UI
             _modeLabel.text = SessionContext.IsGuided
                 ? $"<color={HudView.GuideColor}>MODO GUIADO</color>  ·  Te vamos a indicar cada paso y explicar los errores."
                 : $"<color={HudView.ErrorColor}>MODO EVALUACIÓN</color>  ·  Sin ayudas: los errores se informan al final.";
+            _modeLabel.text += $"\n<size=75%><color={HudView.PendingColor}>{AppInfo.DemoNotice}</color></size>";
         }
 
         private static void Begin()

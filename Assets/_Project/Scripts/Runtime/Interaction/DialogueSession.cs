@@ -22,19 +22,16 @@ namespace LotoSim.Interaction
         {
             if (!IsOpen || index < 0 || index >= Current.Options.Count)
                 return;
-            var dialogueId = Current.name;
+            var dialogue = Current;
             var option = Current.Options[index];
             Close();
+            if (!string.IsNullOrEmpty(option.Feedback))
+                Toasts.Show($"{dialogue.Speaker}: “{option.Feedback}”");
+            // Por qué está mal lo explica el sistema de evaluación (sólo en modo guiado).
             if (option.IsCorrect)
-            {
                 Signals.RaiseFlag(option.Flag);
-                Toasts.Show(option.Feedback, ToastKind.Success);
-            }
             else
-            {
-                // El sistema de evaluación explica el error (sólo en modo guiado).
-                Signals.Emit($"dialogue.wrong.{dialogueId}");
-            }
+                Signals.Emit(dialogue.WrongSignal);
         }
 
         public static void Close()

@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3e770c70b6dcec4292667b020d3dcb2, type: 3}
+  m_Name: STEP_S4_Lockout
+  m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Procedure.StepDefinition
+  _id: S4
+  _title: "Energ\xEDa hidr\xE1ulica: aislar y bloquear"
+  _description: "Cambiate a los guantes mec\xE1nicos (G). Cerr\xE1 la descarga, despu\xE9s
+    la succi\xF3n, y bloque\xE1 las dos."
+  _ordered: 0
+  _tasks:
+  - _id: S4.ppe
+    _description: "Ponerse los guantes mec\xE1nicos (G)"
+    _conditions:
+    - _kind: 9
+      _target: 
+      _state: 0
+      _item: 0
+      _hands: 2
+    _highlightIds: []
+    _holdUntilFlag: 
+  - _id: S4.v102
+    _description: Cerrar la descarga V-102
+    _conditions:
+    - _kind: 0
+      _target: V-102
+      _state: 2
+      _item: 0
+      _hands: 0
+    _highlightIds:
+    - V-102
+    _holdUntilFlag: maintenance.done
+  - _id: S4.v101
+    _description: "Cerrar la succi\xF3n V-101"
+    _conditions:
+    - _kind: 0
+      _target: V-101
+      _state: 2
+      _item: 0
+      _hands: 0
+    _highlightIds:
+    - V-101
+    _holdUntilFlag: maintenance.done
+  - _id: S4.lock
+    _description: Bloqueo, candado y etiqueta en las dos (3, 1 y 2)
+    _conditions:
+    - _kind: 1
+      _target: V-102
+      _state: 0
+      _item: 3
+      _hands: 0
+    - _kind: 1
+      _target: V-102
+      _state: 0
+      _item: 1
+      _hands: 0
+    - _kind: 1
+      _target: V-102
+      _state: 0
+      _item: 2
+      _hands: 0
+    - _kind: 1
+      _target: V-101
+      _state: 0
+      _item: 3
+      _hands: 0
+    - _kind: 1
+      _target: V-101
+      _state: 0
+      _item: 1
+      _hands: 0
+    - _kind: 1
+      _target: V-101
+      _state: 0
+      _item: 2
+      _hands: 0
+    _highlightIds:
+    - V-101
+    - V-102
+    _holdUntilFlag: maintenance.done
+  - _id: S4.lever
+    _description: Probar que las dos palancas no se mueven
+    _conditions:
+    - _kind: 8
+      _target: lever.V-101
+      _state: 0
+      _item: 0
+      _hands: 0
+    - _kind: 8
+      _target: lever.V-102
+      _state: 0
+      _item: 0
+      _hands: 0
+    _highlightIds:
+    - V-101
+    - V-102
+    _holdUntilFlag: maintenance.done

@@ -13,19 +13,19 @@ MonoBehaviour:
   m_Name: DLG_NotifyStop
   m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Interaction.DialogueDefinition
   _speaker: Operador
-  _line: "Hola, \xBFnecesit\xE1s algo de la P-101?"
+  _line: "Hola. \xBFVen\xEDs por la P-101?"
   _options:
-  - _text: "Voy a revisar la bomba, vos segu\xED trabajando normal."
+  - _text: "Voy a revisarla un segundo, vos segu\xED normal."
     _isCorrect: 0
     _flag: 
-    _feedback: No informaste que el equipo va a quedar fuera de servicio.
-  - _text: "Voy a bloquear la P-101 para cambiar el sello mec\xE1nico. Queda fuera
-      de servicio hasta que te avise."
+    _feedback: "\xBFPero la vas a parar o no? Necesito saberlo."
+  - _text: "S\xED. Voy a bloquear la P-101 para cambiar el sello. Queda fuera de
+      servicio hasta que yo te avise."
     _isCorrect: 1
     _flag: notify.stop
-    _feedback: "Operador notificado. Ahora deten\xE9 la bomba con su mando normal."
+    _feedback: "Listo, paso la producci\xF3n a la otra l\xEDnea. Pod\xE9s pararla."
   - _text: "Apag\xE1 todo el sector, voy a trabajar."
     _isCorrect: 0
     _flag: 
-    _feedback: "Mensaje impreciso: hay que indicar qu\xE9 equipo se interviene y
-      por qu\xE9."
+    _feedback: "No puedo parar todo. \xBFQu\xE9 equipo necesit\xE1s?"
+  _wrongSignal: dialogue.wrong.DLG_NotifyStop

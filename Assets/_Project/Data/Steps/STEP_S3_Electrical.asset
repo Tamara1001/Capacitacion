@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3e770c70b6dcec4292667b020d3dcb2, type: 3}
+  m_Name: STEP_S3_Isolate
+  m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Procedure.StepDefinition
+  _id: S3
+  _title: "Energ\xEDa el\xE9ctrica: aislar, bloquear y comprobar"
+  _description: "Con el EPP el\xE9ctrico (G cambia los guantes), abr\xED DS-101,
+    bloquealo y comprob\xE1 que no qued\xF3 tensi\xF3n."
+  _ordered: 1
+  _tasks:
+  - _id: S3.ppe
+    _description: "Ponerse el EPP el\xE9ctrico (G)"
+    _conditions:
+    - _kind: 9
+      _target: 
+      _state: 0
+      _item: 0
+      _hands: 1
+    _highlightIds: []
+    _holdUntilFlag: 
+  - _id: S3.off
+    _description: "Bajar DS-101 a OFF (manten\xE9 apretado)"
+    _conditions:
+    - _kind: 0
+      _target: DS-101
+      _state: 0
+      _item: 0
+      _hands: 0
+    _highlightIds:
+    - DS-101
+    _holdUntilFlag: maintenance.done
+  - _id: S3.lock
+    _description: Colocar candado y etiqueta en DS-101 (1 y 2)
+    _conditions:
+    - _kind: 1
+      _target: DS-101
+      _state: 0
+      _item: 1
+      _hands: 0
+    - _kind: 1
+      _target: DS-101
+      _state: 0
+      _item: 2
+      _hands: 0
+    _highlightIds:
+    - DS-101
+    _holdUntilFlag: maintenance.done
+  - _id: S3.lever
+    _description: "Con la mano vac\xEDa (R), probar que la palanca no se mueve"
+    _conditions:
+    - _kind: 8
+      _target: lever.DS-101
+      _state: 0
+      _item: 0
+      _hands: 0
+    _highlightIds:
+    - DS-101
+    _holdUntilFlag: maintenance.done
+  - _id: S3.tryout
+    _description: 'Prueba de arranque: presionar START'
+    _conditions:
+    - _kind: 8
+      _target: tryout
+      _state: 0
+      _item: 0
+      _hands: 0
+    _highlightIds:
+    - CS-101
+    _holdUntilFlag: maintenance.done
+  - _id: S3.reset
+    _description: Volver el mando a STOP
+    _conditions:
+    - _kind: 8
+      _target: tryout.reset
+      _state: 0
+      _item: 0
+      _hands: 0
+    _highlightIds:
+    - CS-101
+    _holdUntilFlag: maintenance.done
+  - _id: S3.voltage
+    _description: Probar el detector, medir en los bornes y volver a probarlo
+    _conditions:
+    - _kind: 8
+      _target: voltage.DS-101
+      _state: 0
+      _item: 0
+      _hands: 0
+    _highlightIds:
+    - TEST-SOURCE
+    - TERMINALS-DS-101
+    _holdUntilFlag: maintenance.done

@@ -1,7 +1,9 @@
 using System.Collections;
 using LotoSim.Core;
 using LotoSim.Evaluation;
+using LotoSim.Interaction;
 using NUnit.Framework;
+using UnityEngine;
 using UnityEngine.TestTools;
 
 namespace LotoSim.Tests
@@ -18,33 +20,43 @@ namespace LotoSim.Tests
             Assert.IsTrue(Pump.IsRunning, "La bomba debe arrancar en marcha");
 
             AssertStep("S0");
-            WearPpe();
+            Equip();
             AssertStep("S1");
             Prepare();
             Assert.IsTrue(Kit.IsCollected);
             AssertStep("S2");
             yield return NotifyAndStop();
             AssertStep("S3");
-            yield return Isolate();
+            yield return LockOutSwitch();
+            yield return TryStart();
+            MeasureVoltage();
             AssertStep("S4");
-            LockOut();
+            yield return CloseValves();
+            LockValves();
             AssertStep("S5");
             yield return Bleed();
             AssertStep("S6");
-            yield return Verify();
-            yield return Work();
-
+            Authorize();
+            Work();
             AssertStep("S7");
-            PickUpTools();
-            Use("V-103");
-            NotifyRestore();
-            RemoveLocks();
-            Use("LOTO-STATION");
+            LeaveReady();
+            AssertStep("S8");
+
+            UnlockValves();
             Use("V-101");
+            yield return new WaitForSeconds(0.5f); // se llena la carcasa
+            Use("P-101"); // mirar el sello
             Use("V-102");
+            UnlockSwitch();
             Use("DS-101");
             Use("StartButton");
-            yield return null;
+            yield return new WaitForSeconds(1.5f);
+            Use("PI-101");
+            Use("P-101");
+            Use("ZONE-CHAIN");
+            Use("LOTO-STATION");
+            Use("OPERATOR");
+            DialogueSession.Choose(0);
             yield return null;
 
             Assert.IsTrue(Pump.IsRunning, "La bomba debe volver a operar");
@@ -63,7 +75,7 @@ namespace LotoSim.Tests
         {
             Use("DS-101");
             yield return null;
-            AssertMistakes(MistakeIds.SwitchUnderLoad, MistakeIds.PpeMissing);
+            AssertMistakes(MistakeIds.SwitchUnderLoad, MistakeIds.PermitMissing, MistakeIds.PpeMissing);
         }
     }
 }

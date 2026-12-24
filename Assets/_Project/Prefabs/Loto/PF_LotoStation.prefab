@@ -366,6 +366,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb0042296810e7447a9b3a63c1755b07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Interaction.LotoStation
+  _tagForm: {fileID: 11400000, guid: 20408044a7a032f49a73910fffc893b4, type: 2}
 --- !u!65 &8825160415638338691
 BoxCollider:
   m_ObjectHideFlags: 0

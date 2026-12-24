@@ -23,11 +23,16 @@ namespace LotoSim.Interaction
         [SerializeField, Tooltip("Distancia a la que se detecta un objeto y se pide acercarse (m)")]
         private float _detectRange = 6f;
 
+        /// <summary>Distancia a la que se puede interactuar (m).</summary>
+        public float Reach => _reach;
+
         private InputAction _interact;
         private InputAction _stow;
         private InputAction _cycle;
         private InputAction[] _slots;
         private bool _wasLockedLastFrame;
+        private IInteractable _pressed;
+        private float _holdSeconds;
 
         public Transform ViewOrigin => _camera.transform;
         public LotoKit Kit => _kit;
@@ -37,6 +42,11 @@ namespace LotoSim.Interaction
         public bool TargetInReach { get; private set; }
         public bool TargetEnabled { get; private set; }
         public string Prompt { get; private set; }
+        /// <summary>Acción sostenida disponible sobre el objeto apuntado.</summary>
+        public HoldAction? Hold { get; private set; }
+        /// <summary>Avance del gesto de mantener, de 0 a 1.</summary>
+        public float HoldProgress =>
+            _pressed != null && Hold is { } hold ? Mathf.Clamp01(_holdSeconds / hold.Seconds) : 0f;
 
         private void Awake()
         {
@@ -48,7 +58,9 @@ namespace LotoSim.Interaction
             {
                 actions.FindAction("Player/Slot1", true),
                 actions.FindAction("Player/Slot2", true),
-                actions.FindAction("Player/Slot3", true)
+                actions.FindAction("Player/Slot3", true),
+                actions.FindAction("Player/Slot4", true),
+                actions.FindAction("Player/Slot5", true)
             };
         }
 
@@ -66,10 +78,10 @@ namespace LotoSim.Interaction
                 ClearTarget();
                 return;
             }
-            if (DialogueSession.IsOpen)
+            if (Modal.IsOpen)
             {
                 ClearTarget();
-                HandleDialogueInput();
+                HandleModalInput(canAct && _interact.WasPressedThisFrame());
                 return;
             }
             if (OverlayMenu.IsOpen)
@@ -81,18 +93,72 @@ namespace LotoSim.Interaction
             HandleKitInput();
             UpdateTarget();
 
-            if (canAct && _interact.WasPressedThisFrame() && Target != null && TargetInReach && TargetEnabled)
-                Target.Interact(this);
+            HandleInteract(canAct);
         }
 
-        private void HandleDialogueInput()
+        /// <summary>
+        /// Sin acción sostenida se actúa al apretar. Si la hay, se actúa al completar el tiempo,
+        /// o al soltar antes cuando el toque corto también hace algo.
+        /// </summary>
+        private void HandleInteract(bool canAct)
         {
+            bool usable = canAct && Target != null && TargetInReach && TargetEnabled;
+            if (usable && _interact.WasPressedThisFrame())
+            {
+                if (Hold == null)
+                {
+                    Target.Interact(this);
+                    return;
+                }
+                _pressed = Target;
+                _holdSeconds = 0f;
+            }
+            if (_pressed == null)
+                return;
+            if (!usable || Target != _pressed || Hold is not { } hold)
+            {
+                _pressed = null;
+                return;
+            }
+            if (!_interact.IsPressed())
+            {
+                _pressed = null;
+                if (hold.TapAlsoActs)
+                    Target.Interact(this);
+                return;
+            }
+            _holdSeconds += Time.deltaTime;
+            if (_holdSeconds < hold.Seconds)
+                return;
+            _pressed = null;
+            ((IHoldInteractable)Target).InteractHold(this);
+        }
+
+        private void HandleModalInput(bool clicked)
+        {
+            if (DangerCut.IsOpen)
+            {
+                if (clicked || SlotPressed(0))
+                    DangerCut.Dismiss();
+                return;
+            }
+            // Una sola respuesta por frame: la siguiente página no tiene que recibir la misma tecla.
             for (int i = 0; i < _slots.Length; i++)
             {
-                if (_slots[i].WasPressedThisFrame() || TextKeyBridge.Typed((char)('1' + i)))
+                if (!SlotPressed(i))
+                    continue;
+                if (FormSession.IsOpen)
+                    FormSession.Choose(i);
+                else
                     DialogueSession.Choose(i);
+                return;
             }
+            if (clicked)
+                FormSession.Confirm();
         }
+
+        private bool SlotPressed(int index) =>
+            _slots[index].WasPressedThisFrame() || TextKeyBridge.Typed((char)('1' + index));
 
         private void HandleKitInput()
         {
@@ -102,6 +168,9 @@ namespace LotoSim.Interaction
             if (_slots[1].WasPressedThisFrame() || TextKeyBridge.Typed('2')) _kit.Select(LotoItemType.Tag);
             if (_slots[2].WasPressedThisFrame() || TextKeyBridge.Typed('3')) _kit.Select(LotoItemType.ValveLockout);
             if (_stow.WasPressedThisFrame() || TextKeyBridge.Typed('r')) _kit.ClearSelection();
+
+            if ((Keyboard.current != null && Keyboard.current.gKey.wasPressedThisFrame) || TextKeyBridge.Typed('g'))
+                Services.Get<HandProtection>()?.Cycle();
 
             float scroll = _cycle.ReadValue<float>();
             if (Mathf.Abs(scroll) > 0.01f && _cycle.WasPressedThisFrame())
@@ -125,7 +194,8 @@ namespace LotoSim.Interaction
             }
 
             TargetInReach = hit.distance <= _reach;
-            TargetEnabled = Target.CanInteract(this);
+            Hold = Target is IHoldInteractable holdable && holdable.TryGetHold(this, out var hold) ? hold : null;
+            TargetEnabled = Hold != null || Target.CanInteract(this);
             Prompt = TargetInReach ? Target.GetPrompt(this) : "Acercate";
         }
 
@@ -135,6 +205,8 @@ namespace LotoSim.Interaction
             TargetInReach = false;
             TargetEnabled = false;
             Prompt = null;
+            Hold = null;
+            _pressed = null;
         }
     }
 }

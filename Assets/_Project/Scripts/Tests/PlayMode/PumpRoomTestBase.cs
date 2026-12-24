@@ -14,7 +14,7 @@ namespace LotoSim.Tests
 {
     /// <summary>
     /// Base para tests sobre la sala real: carga la escena e interactúa con sus objetos sin input.
-    /// Los métodos de fase (WearPpe, Isolate…) hacen bien esa parte del procedimiento.
+    /// Los métodos de fase (Equip, LockOutSwitch…) hacen bien esa parte del procedimiento.
     /// </summary>
     public abstract class PumpRoomTestBase
     {
@@ -59,7 +59,7 @@ namespace LotoSim.Tests
         {
             Time.timeScale = 1f;
             SessionContext.Mode = GameMode.Guided;
-            DialogueSession.Close();
+            Modal.Close();
         }
 
         // ---------------------------------------------------------------- Fases bien hechas
@@ -68,47 +68,115 @@ namespace LotoSim.Tests
         {
             Use("PPE-HELMET");
             Use("PPE-GLASSES");
+            Use("PPE-EARMUFFS");
             Use("PPE-GLOVES");
+            Use("PPE-MECH-GLOVES");
+        }
+
+        protected void SignPermit()
+        {
+            Use("WORK-ORDER");
+            FormSession.Choose(0); // bomba P-101
+            FormSession.Choose(0); // eléctrica
+            FormSession.Choose(2); // hidráulica
+            FormSession.Choose(3); // presión residual
+            FormSession.Confirm();
+            Assert.IsFalse(FormSession.IsOpen, "El permiso bien completado se debe firmar");
+        }
+
+        protected void FillTags()
+        {
+            Use("LOTO-STATION");
+            FormSession.Choose(1); // P-101
+            FormSession.Choose(0); // cambio de sello
+            FormSession.Choose(1); // OT-0427
+            Assert.IsFalse(FormSession.IsOpen, "La etiqueta bien completada se debe aceptar");
+        }
+
+        protected void Equip()
+        {
+            WearPpe();
+            SignPermit();
         }
 
         protected void Prepare()
         {
-            Use("WORK-ORDER");
-            DialogueSession.Choose(0);
             Use("PLATE-DS-101");
             Use("PLATE-V-101");
             Use("PLATE-V-102");
             Use("PLATE-V-103");
             Use("LOTO-STATION");
+            FillTags();
         }
 
         protected IEnumerator NotifyAndStop()
         {
             Use("OPERATOR");
             DialogueSession.Choose(1);
+            yield return Stop();
+        }
+
+        protected IEnumerator Stop()
+        {
             Use("StopButton");
             yield return null;
             Assert.IsFalse(Pump.IsRunning, "STOP debe detener la bomba");
         }
 
-        protected IEnumerator Isolate()
+        protected void WearHands(HandPpe hands) => Services.Get<HandProtection>().Wear(hands);
+
+        protected IEnumerator LockOutSwitch()
         {
+            WearHands(HandPpe.Electrical);
             Use("DS-101");
+            yield return null;
+            Place("DS-101", LotoItemType.Padlock, LotoItemType.Tag);
+            Kit.ClearSelection();
+            Use("DS-101"); // probar la palanca
+        }
+
+        protected IEnumerator TryStart()
+        {
+            Use("StartButton");
+            yield return null;
+            Assert.IsFalse(Pump.IsRunning, "Con el aislamiento aplicado la bomba no debe arrancar");
+            Use("StopButton");
+        }
+
+        protected void MeasureVoltage()
+        {
+            Use("TEST-SOURCE");
+            Use("TERMINALS-DS-101");
+            Use("TEST-SOURCE");
+        }
+
+        protected IEnumerator CloseValves()
+        {
+            WearHands(HandPpe.Mechanical);
             Use("V-102");
             Use("V-101");
             yield return null;
         }
 
-        protected void LockOut()
+        protected void LockValves()
         {
-            Place("DS-101", LotoItemType.Padlock, LotoItemType.Tag);
             Place("V-102", LotoItemType.ValveLockout, LotoItemType.Padlock, LotoItemType.Tag);
             Place("V-101", LotoItemType.ValveLockout, LotoItemType.Padlock, LotoItemType.Tag);
+            Kit.ClearSelection();
+            Use("V-102"); // probar las palancas
+            Use("V-101");
         }
 
         protected IEnumerator Bleed()
         {
             Use("V-103");
+            yield return Drain();
+            Use("PI-101");
+            Use("BLEED-OUTLET");
+        }
+
+        protected IEnumerator Drain()
+        {
             Time.timeScale = 5f;
             float timeout = Time.time + 10f;
             while (!Pump.IsDepressurized && Time.time < timeout)
@@ -118,21 +186,18 @@ namespace LotoSim.Tests
             Assert.IsTrue(Pump.IsDepressurized, "La purga debe llevar la presión a 0");
         }
 
-        protected IEnumerator Verify()
+        protected void Authorize()
         {
-            Use("StartButton");
-            yield return null;
-            Assert.IsFalse(Pump.IsRunning, "Con el aislamiento aplicado la bomba no debe arrancar");
-            Use("StopButton");
-            Use("PI-101");
+            Use("ZONE-CHAIN");
+            UI.TabletView.SignRegister();
         }
 
-        protected IEnumerator Work()
+        protected void Work()
         {
+            Use("GUARD-101");
             Use("P-101");
-            float timeout = Time.realtimeSinceStartup + 3f; // fundido del mantenimiento
-            while (!Signals.HasFlag(PumpCasing.MaintenanceDoneFlag) && Time.realtimeSinceStartup < timeout)
-                yield return null;
+            Use("SEAL-SM-35");
+            Use("P-101");
             Assert.IsTrue(Signals.HasFlag(PumpCasing.MaintenanceDoneFlag), "El trabajo debía completarse");
         }
 
@@ -140,6 +205,7 @@ namespace LotoSim.Tests
         {
             Use("TOOL-WRENCH");
             Use("TOOL-SCREWDRIVER");
+            Use("TOOL-OLD-SEAL");
         }
 
         protected void NotifyRestore()
@@ -148,35 +214,65 @@ namespace LotoSim.Tests
             DialogueSession.Choose(0);
         }
 
-        protected void RemoveLocks()
+        /// <summary>Protector, herramientas, purga y aviso: lo que va antes de sacar los candados.</summary>
+        protected void LeaveReady()
+        {
+            Use("GUARD-101");
+            PickUpTools();
+            Use("V-103");
+            NotifyRestore();
+        }
+
+        protected void UnlockValves()
         {
             Kit.ClearSelection();
-            Remove("DS-101", 2);
+            WearHands(HandPpe.Mechanical);
             Remove("V-102", 3);
             Remove("V-101", 3);
         }
 
-        /// <summary>De la llegada a la sala hasta los bloqueos puestos (listo para purgar).</summary>
-        protected IEnumerator DoUntilLockedOut()
+        protected void UnlockSwitch()
         {
-            WearPpe();
+            Kit.ClearSelection();
+            WearHands(HandPpe.Electrical);
+            Remove("DS-101", 2);
+        }
+
+        /// <summary>De la llegada a la sala hasta la bomba detenida.</summary>
+        protected IEnumerator DoUntilStopped()
+        {
+            Equip();
             Prepare();
             yield return NotifyAndStop();
-            yield return Isolate();
-            LockOut();
+        }
+
+        protected IEnumerator DoUntilElectricalSafe()
+        {
+            yield return DoUntilStopped();
+            yield return LockOutSwitch();
+            yield return TryStart();
+            MeasureVoltage();
+        }
+
+        /// <summary>Hasta los tres puntos bloqueados y probados (listo para purgar).</summary>
+        protected IEnumerator DoUntilLockedOut()
+        {
+            yield return DoUntilElectricalSafe();
+            yield return CloseValves();
+            LockValves();
         }
 
         protected IEnumerator DoUntilVerified()
         {
             yield return DoUntilLockedOut();
             yield return Bleed();
-            yield return Verify();
         }
 
         protected IEnumerator DoUntilWorkDone()
         {
             yield return DoUntilVerified();
-            yield return Work();
+            Authorize();
+            Work();
         }
 
         // ---------------------------------------------------------------- Acciones
@@ -206,8 +302,13 @@ namespace LotoSim.Tests
 
         protected void Remove(string deviceName, int count)
         {
+            var device = (IHoldInteractable)Find(deviceName);
             for (int i = 0; i < count; i++)
-                Use(deviceName);
+            {
+                Assert.IsTrue(device.TryGetHold(_interactor, out var hold) && hold.TapAlsoActs,
+                    $"'{deviceName}' no permite retirar el dispositivo");
+                device.InteractHold(_interactor);
+            }
         }
 
         private static IInteractable Find(string objectName)

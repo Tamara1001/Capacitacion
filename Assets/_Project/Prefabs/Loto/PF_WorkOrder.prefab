@@ -9,8 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8910669590285486558}
-  - component: {fileID: 1205375764834846105}
   - component: {fileID: 1780066874777068245}
+  - component: {fileID: 6657690668248157173}
   m_Layer: 0
   m_Name: PF_WorkOrder
   m_TagString: Untagged
@@ -36,21 +36,6 @@ Transform:
   - {fileID: 4900646335528922101}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1205375764834846105
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2752890969698024517}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 39aa04935b7f8ff4f8b47971b4ed21fa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Interaction.DialogueSource
-  _prompt: Leer la orden de trabajo OT-0427
-  _stepDialogues: []
-  _fallback: {fileID: 11400000, guid: e24271a749393164db9a01bc92a19834, type: 2}
 --- !u!114 &1780066874777068245
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -65,6 +50,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Guidance.HighlightTarget
   _ids: []
   _markerOffset: 0.18
+--- !u!114 &6657690668248157173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2752890969698024517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1883b4abe94fc6543af03e77847b4e86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Interaction.FormSource
+  _prompt: Completar el permiso de trabajo OT-0427
+  _donePrompt: Permiso de trabajo firmado
+  _form: {fileID: 11400000, guid: 847cd09a2c175b74e991edb1348aa09f, type: 2}
 --- !u!1 &5708860354745977775
 GameObject:
   m_ObjectHideFlags: 0
@@ -261,7 +261,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'ORDEN DE TRABAJO
+  m_text: 'PERMISO DE TRABAJO
 
     OT-0427'
   m_isRightToLeft: 0

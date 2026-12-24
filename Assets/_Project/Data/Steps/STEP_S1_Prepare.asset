@@ -13,21 +13,11 @@ MonoBehaviour:
   m_Name: STEP_S1_Prepare
   m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Procedure.StepDefinition
   _id: S1
-  _title: "Preparar la intervenci\xF3n"
-  _description: "Le\xE9 la orden de trabajo, identific\xE1 cada fuente de energ\xEDa
-    de la P-101 haciendo click en su r\xF3tulo blanco, y tom\xE1 el kit LOTO."
+  _title: "Identificar las energ\xEDas y preparar el bloqueo"
+  _description: "Ubic\xE1 cada fuente de energ\xEDa de la P-101 por su r\xF3tulo
+    blanco y prepar\xE1 los candados y las etiquetas."
   _ordered: 0
   _tasks:
-  - _id: S1.order
-    _description: Leer la orden de trabajo OT-0427
-    _conditions:
-    - _kind: 6
-      _target: ot.read
-      _state: 0
-      _item: 0
-    _highlightIds:
-    - WORK-ORDER
-    _holdUntilFlag: 
   - _id: S1.ds101
     _description: Identificar el seccionador DS-101 en el tablero
     _conditions:
@@ -35,6 +25,7 @@ MonoBehaviour:
       _target: identify.DS-101
       _state: 0
       _item: 0
+      _hands: 0
     _highlightIds:
     - PLATE-DS-101
     _holdUntilFlag: 
@@ -45,10 +36,12 @@ MonoBehaviour:
       _target: identify.V-101
       _state: 0
       _item: 0
+      _hands: 0
     - _kind: 6
       _target: identify.V-102
       _state: 0
       _item: 0
+      _hands: 0
     _highlightIds:
     - PLATE-V-101
     - PLATE-V-102
@@ -60,6 +53,7 @@ MonoBehaviour:
       _target: identify.V-103
       _state: 0
       _item: 0
+      _hands: 0
     _highlightIds:
     - PLATE-V-103
     _holdUntilFlag: 
@@ -70,6 +64,18 @@ MonoBehaviour:
       _target: kit.collected
       _state: 0
       _item: 0
+      _hands: 0
+    _highlightIds:
+    - LOTO-STATION
+    _holdUntilFlag: 
+  - _id: S1.tags
+    _description: Completar los datos de las etiquetas
+    _conditions:
+    - _kind: 6
+      _target: tags.filled
+      _state: 0
+      _item: 0
+      _hands: 0
     _highlightIds:
     - LOTO-STATION
     _holdUntilFlag: 

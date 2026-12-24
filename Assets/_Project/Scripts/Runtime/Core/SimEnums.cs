@@ -16,6 +16,14 @@ namespace LotoSim.Core
         ValveLockout = 3
     }
 
+    /// <summary>Protección de manos puesta. No hay un guante que sirva para todo el trabajo.</summary>
+    public enum HandPpe
+    {
+        None = 0,
+        Electrical = 1,
+        Mechanical = 2
+    }
+
     public enum ToastKind
     {
         Info = 0,

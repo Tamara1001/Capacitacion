@@ -61,8 +61,8 @@ namespace LotoSim.Player
 
             if (_pause.WasPressedThisFrame() || TextKeyBridge.Typed((char)27) || TextKeyBridge.Typed('p'))
             {
-                if (DialogueSession.IsOpen)
-                    DialogueSession.Close();
+                if (Modal.IsOpen)
+                    Modal.Close();
                 else
                     GameFlow.TogglePause();
             }
@@ -71,7 +71,7 @@ namespace LotoSim.Player
                 UpdatePointerLock(locked);
             }
 
-            if (GameFlow.State == GameState.Playing && CursorControl.HasControl && !DialogueSession.IsOpen)
+            if (GameFlow.State == GameState.Playing && CursorControl.HasControl && !Modal.IsOpen)
                 ApplyLook(_look.ReadValue<Vector2>());
 
             _wasLocked = CursorControl.IsLocked;

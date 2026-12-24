@@ -1,0 +1,148 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3e770c70b6dcec4292667b020d3dcb2, type: 3}
+  m_Name: STEP_S8_Restore
+  m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Procedure.StepDefinition
+  _id: S8
+  _title: Restablecer y entregar
+  _description: "Retir\xE1 tus bloqueos (manten\xE9 apretado), volv\xE9 a llenar
+    la bomba y ponela en marcha. Al final cerr\xE1 el permiso."
+  _ordered: 1
+  _tasks:
+  - _id: S8.unlockValves
+    _description: Retirar los bloqueos de V-101 y V-102
+    _conditions:
+    - _kind: 2
+      _target: V-101
+      _state: 0
+      _item: 0
+      _hands: 0
+    - _kind: 2
+      _target: V-102
+      _state: 0
+      _item: 0
+      _hands: 0
+    _highlightIds:
+    - V-101
+    - V-102
+    _holdUntilFlag: '*'
+  - _id: S8.v101
+    _description: "Abrir la succi\xF3n V-101"
+    _conditions:
+    - _kind: 0
+      _target: V-101
+      _state: 3
+      _item: 0
+      _hands: 0
+    _highlightIds:
+    - V-101
+    _holdUntilFlag: '*'
+  - _id: S8.leak
+    _description: 'Mirar el sello nuevo: no gotea'
+    _conditions:
+    - _kind: 6
+      _target: seal.checked
+      _state: 0
+      _item: 0
+      _hands: 0
+    _highlightIds:
+    - P-101
+    _holdUntilFlag: 
+  - _id: S8.v102
+    _description: Abrir la descarga V-102
+    _conditions:
+    - _kind: 0
+      _target: V-102
+      _state: 3
+      _item: 0
+      _hands: 0
+    _highlightIds:
+    - V-102
+    _holdUntilFlag: '*'
+  - _id: S8.unlockSwitch
+    _description: "Con el EPP el\xE9ctrico, retirar etiqueta y candado de DS-101"
+    _conditions:
+    - _kind: 2
+      _target: DS-101
+      _state: 0
+      _item: 0
+      _hands: 0
+    _highlightIds:
+    - DS-101
+    _holdUntilFlag: '*'
+  - _id: S8.on
+    _description: Subir DS-101 a ON
+    _conditions:
+    - _kind: 0
+      _target: DS-101
+      _state: 1
+      _item: 0
+      _hands: 0
+    _highlightIds:
+    - DS-101
+    _holdUntilFlag: '*'
+  - _id: S8.start
+    _description: Arrancar la bomba con START
+    _conditions:
+    - _kind: 3
+      _target: 
+      _state: 0
+      _item: 0
+      _hands: 0
+    _highlightIds:
+    - CS-101
+    _holdUntilFlag: '*'
+  - _id: S8.run
+    _description: Comprobar unos 4 bar en PI-101 y el sello sin goteo
+    _conditions:
+    - _kind: 6
+      _target: run.gauge
+      _state: 0
+      _item: 0
+      _hands: 0
+    - _kind: 6
+      _target: run.seal
+      _state: 0
+      _item: 0
+      _hands: 0
+    _highlightIds:
+    - PI-101
+    - P-101
+    _holdUntilFlag: 
+  - _id: S8.kit
+    _description: Retirar la cadena y devolver el kit
+    _conditions:
+    - _kind: 6
+      _target: kit.returned
+      _state: 0
+      _item: 0
+      _hands: 0
+    - _kind: 6
+      _target: zone.removed
+      _state: 0
+      _item: 0
+      _hands: 0
+    _highlightIds:
+    - ZONE-CHAIN
+    - LOTO-STATION
+    _holdUntilFlag: 
+  - _id: S8.close
+    _description: Entregar la bomba al operador y cerrar el permiso
+    _conditions:
+    - _kind: 6
+      _target: permit.closed
+      _state: 0
+      _item: 0
+      _hands: 0
+    _highlightIds:
+    - OPERATOR
+    _holdUntilFlag: 

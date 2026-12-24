@@ -108,7 +108,9 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'PELIGRO
 
-    NO OPERAR'
+    PROHIBIDO
+
+    MANIOBRAR'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6da3af68e9670a9498844842af39c616, type: 2}
   m_sharedMaterial: {fileID: 5329158251549820286, guid: 6da3af68e9670a9498844842af39c616, type: 2}
@@ -135,8 +137,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.1
-  m_fontSizeBase: 0.1
+  m_fontSize: 0.085
+  m_fontSizeBase: 0.085
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -383,8 +385,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.09
-  m_fontSizeBase: 0.09
+  m_fontSize: 0.06
+  m_fontSizeBase: 0.06
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -443,7 +445,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb7f60236b7aa8043921e574457614e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.UI.TagLabel
-  _workOrder: OT-0427
 --- !u!1 &3499252557040955007
 GameObject:
   m_ObjectHideFlags: 0

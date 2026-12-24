@@ -28,6 +28,11 @@ namespace LotoSim.Devices
         }
     }
 
+    /// <summary>Una comprobación del aislamiento se registró o dejó de valer.</summary>
+    public readonly struct ChecksChanged
+    {
+    }
+
     public readonly struct PumpStateChanged
     {
         public readonly bool IsEnergized;

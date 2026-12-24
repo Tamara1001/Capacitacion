@@ -435,10 +435,10 @@ namespace LotoSim.Editor
             Box("Clipboard", order.transform, Vector3.zero, new Vector3(0.02f, 0.34f, 0.25f), Graphite);
             Box("Sheet", order.transform, new Vector3(0.012f, -0.01f, 0f), new Vector3(0.004f, 0.3f, 0.22f), White, false);
             Label("ORDEN DE TRABAJO\nOT-0427", order.transform, new Vector3(0.016f, 0.08f, 0f), new Vector3(0f, -90f, 0f), 0.22f, PlateText, 0.22f);
-            var source = order.AddComponent<DialogueSource>();
+            var source = order.AddComponent<FormSource>();
             Set(source,
-                ("_prompt", "Leer la orden de trabajo OT-0427"),
-                ("_fallback", ProcedureDataBuilder.LoadDialogue(ProcedureDataBuilder.DialogueWorkOrder)));
+                ("_prompt", "Completar el permiso de trabajo OT-0427"),
+                ("_form", ProcedureDataBuilder.LoadForm(ProcedureDataBuilder.FormPermit)));
         }
 
         // ---------------------------------------------------------------- Tablero eléctrico

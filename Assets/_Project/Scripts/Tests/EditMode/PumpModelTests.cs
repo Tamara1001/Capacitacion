@@ -21,6 +21,25 @@ namespace LotoSim.Tests
         }
 
         [Test]
+        public void Step_RunningWithDischargeClosed_RaisesPressure()
+        {
+            var model = new PumpModel(PumpModel.RunningPressure);
+            Run(model, 5f, true, true, true, false, false);
+            Assert.IsTrue(model.IsDeadheaded);
+            Assert.IsFalse(model.IsRunningDry);
+            Assert.AreEqual(PumpModel.DeadheadPressure, model.Pressure, 0.01f);
+        }
+
+        [Test]
+        public void Step_RunningWithoutSuction_RunsDryAndLosesPressure()
+        {
+            var model = new PumpModel(PumpModel.RunningPressure);
+            Run(model, 5f, true, true, false, true, false);
+            Assert.IsTrue(model.IsRunningDry);
+            Assert.AreEqual(PumpModel.DryPressure, model.Pressure, 0.01f);
+        }
+
+        [Test]
         public void Step_NotEnergized_DoesNotRunEvenWithRunCommand()
         {
             var model = new PumpModel(PumpModel.RunningPressure);

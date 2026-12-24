@@ -54,8 +54,14 @@ namespace LotoSim.Evaluation
         [SerializeField, Tooltip("Cada repetición vuelve a restar puntos. Si no, cuenta una sola vez por sesión")]
         private bool _countsRepeats;
 
+        [SerializeField, Tooltip("Lo que dice el operador en modo guiado (opcional)")]
+        private string _reactionGuided;
+
+        [SerializeField, Tooltip("Lo que dice el operador en evaluación: no da la solución")]
+        private string _reactionAssessment;
+
         public MistakeDefinition(string id, MistakeSeverity severity, string title, string explanation, string triggerSignal = null,
-            bool countsRepeats = false)
+            bool countsRepeats = false, string reactionGuided = null, string reactionAssessment = null)
         {
             _id = id;
             _severity = severity;
@@ -63,6 +69,8 @@ namespace LotoSim.Evaluation
             _explanation = explanation;
             _triggerSignal = triggerSignal;
             _countsRepeats = countsRepeats;
+            _reactionGuided = reactionGuided;
+            _reactionAssessment = reactionAssessment;
         }
 
         public string Id => _id;
@@ -71,5 +79,7 @@ namespace LotoSim.Evaluation
         public string Explanation => _explanation;
         public string TriggerSignal => _triggerSignal;
         public bool CountsRepeats => _countsRepeats;
+        /// <summary>Frase del operador según el modo; vacía si no reacciona a este error.</summary>
+        public string Reaction => SessionContext.IsGuided ? _reactionGuided : _reactionAssessment;
     }
 }
