@@ -52,7 +52,7 @@ namespace LotoSim.Editor
                 22, TextAlignmentOptions.TopLeft,
                 "<color=#C9CDD2>Aplicá el procedimiento de control de energías peligrosas sobre una bomba centrífuga " +
                 "antes de su mantenimiento: preparar, comunicar, aislar, bloquear y etiquetar, liberar la energía almacenada, " +
-                "verificar y restablecer.\n\nBasado en OSHA 29 CFR 1910.147.</color>");
+                "verificar y restablecer.\n\nSegún la Ley 19.587 y el Decreto 351/79, con OSHA 1910.147 como referencia.</color>");
             Text("Footer", Rect("FooterRect", side.transform, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(80f, 50f), new Vector2(620f, 30f)),
                 18, TextAlignmentOptions.Left, "<color=#8A9099>Demo v0.2 · WebGL · Mouse y teclado</color>");
 
@@ -90,7 +90,7 @@ namespace LotoSim.Editor
             var creditsBox = Panel("Box", creditsPanel.transform, Center, Center, Vector2.zero, new Vector2(820f, 560f), "#1C1F24", 1f);
             var creditsText = Text("Text", creditsBox.transform, 22, TextAlignmentOptions.TopLeft,
                 "<size=150%><b>Créditos</b></size>\n\n" +
-                "<b>Contenido técnico</b>\nOSHA 29 CFR 1910.147 · The control of hazardous energy (lockout/tagout) y su tutorial interactivo.\n\n" +
+                "<b>Contenido técnico</b>\nLey 19.587 y Decreto 351/79, Anexos I y VI (Argentina).\nOSHA 29 CFR 1910.147 · The control of hazardous energy (lockout/tagout) y su tutorial interactivo.\n\n" +
                 "<b>Desarrollo</b>\nDemo desarrollada en Unity 6 (URP). Modelos 3D propios generados en Blender.\n\n" +
                 "<b>Recursos de terceros</b>\nTipografía Barlow · The Barlow Project Authors (SIL Open Font License).\n" +
                 "Efectos de sonido · Kenney Impact Sounds e Interface Sounds (CC0, kenney.nl).");

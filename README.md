@@ -14,7 +14,7 @@ Es una demo propia, pensada como base para producir simuladores de capacitación
 - **Documentación completa** del proceso en [`.agents/`](.agents/README.md): brief, decisiones, procedimiento, arquitectura, diseño, assets y roadmap.
 
 ## Qué se practica
-Un recorrido de 5 a 10 minutos por la secuencia basada en OSHA 29 CFR 1910.147, simplificada pero correcta:
+Un recorrido de 5 a 10 minutos por la secuencia basada en la norma argentina (Ley 19.587 y Decreto 351/79) y en OSHA 29 CFR 1910.147, simplificada:
 
 preparar y elegir el EPP → comunicar y detener el equipo → aislar las fuentes de energía → bloquear y etiquetar → liberar la energía almacenada → verificar el aislamiento → trabajar → retirar los bloqueos y restablecer.
 

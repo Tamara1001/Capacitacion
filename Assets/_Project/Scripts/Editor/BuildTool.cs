@@ -13,7 +13,14 @@ namespace LotoSim.Editor
         private const string ResultsFile = "Logs/build-results.txt";
 
         [MenuItem("LotoSim/Build/WebGL")]
-        public static void BuildWebGL() => EditorApplication.delayCall += Build;
+        public static void BuildWebGL() => EditorApplication.delayCall += () => Build();
+
+        /// <summary>Para correr sin ventana (<c>-executeMethod</c>): termina con código 1 si la build falla.</summary>
+        public static void BuildWebGLBatch()
+        {
+            if (!Build())
+                EditorApplication.Exit(1);
+        }
 
         /// <summary>Zip listo para subir a itch.io ("This file will be played in the browser").</summary>
         private static string CreateItchZip()
@@ -24,7 +31,7 @@ namespace LotoSim.Editor
             return $"{ZipPath} ({new FileInfo(ZipPath).Length / (1024 * 1024)} MB)";
         }
 
-        private static void Build()
+        private static bool Build()
         {
             Directory.CreateDirectory("Logs");
             File.WriteAllText(ResultsFile, $"BUILD INICIO {System.DateTime.Now:HH:mm:ss}\n");
@@ -47,6 +54,8 @@ namespace LotoSim.Editor
             File.AppendAllText(ResultsFile,
                 $"BUILD FIN result={summary.result} errores={summary.totalErrors} avisos={summary.totalWarnings} " +
                 $"tamaño={summary.totalSize / (1024 * 1024)} MB tiempo={summary.totalTime.TotalSeconds:0}s{zipInfo} {System.DateTime.Now:HH:mm:ss}\n");
+            Debug.Log($"[Build] {summary.result}: {summary.totalErrors} errores, {summary.totalWarnings} avisos, {summary.totalSize / (1024 * 1024)} MB{zipInfo}");
+            return summary.result == BuildResult.Succeeded;
         }
     }
 }

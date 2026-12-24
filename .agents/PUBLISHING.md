@@ -27,14 +27,16 @@ butler push Builds/WebGL <usuario>/<juego>:html5
 ## Texto sugerido para la página
 **Título:** Simulador LOTO — Bloqueo y etiquetado de energías peligrosas
 
-**Descripción corta:** Practicá el procedimiento LOTO (OSHA 29 CFR 1910.147) sobre una bomba centrífuga antes de cambiar su sello mecánico.
+**Descripción corta:** Practicá el procedimiento LOTO (Ley 19.587, Decreto 351/79 y OSHA 1910.147) sobre una bomba centrífuga antes de cambiar su sello mecánico.
 
 **Descripción:**
-> Recorré los 7 pasos del control de energías peligrosas en una sala de bombas virtual: preparar la intervención, comunicar y detener el equipo, aislar las fuentes de energía, aplicar candados y etiquetas, liberar la energía almacenada, verificar el aislamiento y restablecer el equipo de forma segura.
+> Recorré el control de energías peligrosas de punta a punta en una sala de bombas virtual: firmar el permiso de trabajo y equiparte, comunicar y detener el equipo, aislar las fuentes de energía, aplicar candados y etiquetas, liberar la energía almacenada, verificar que no haya tensión, cambiar el sello mecánico y devolver el equipo en servicio.
+>
+> Es una demostración: no reemplaza una capacitación ni certifica a quien la usa.
 >
 > Dos modos: **guiado** (te indica cada paso y explica los errores) y **evaluación** (sin ayudas; el resultado y los errores se informan al final).
 >
-> Controles: WASD moverse · mouse mirar · click interactuar · 1/2/3 candado, etiqueta y bloqueo de válvula · R guardar · T mapa de estaciones · Tab tablet · Esc pausa.
+> Controles: WASD moverse · mouse mirar · click interactuar · 1/2/3 candado, etiqueta y bloqueo de válvula · R mano vacía · G cambiar guantes · T mapa de estaciones · Tab tablet · Esc pausa.
 
 **Requisitos:** computadora con teclado y mouse, Chrome / Edge / Firefox actualizados, WebGL 2.
 

@@ -2541,8 +2541,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "<color=#C9CDD2>Aplic\xE1 el procedimiento de control de energ\xEDas peligrosas
     sobre una bomba centr\xEDfuga antes de su mantenimiento: preparar, comunicar,
-    aislar, bloquear y etiquetar, liberar la energ\xEDa almacenada, verificar y restablecer.\n\nBasado
-    en OSHA 29 CFR 1910.147.</color>"
+    aislar, bloquear y etiquetar, liberar la energ\xEDa almacenada, verificar y restablecer.\n\nSeg\xFAn
+    la Ley 19.587 y el Decreto 351/79, con OSHA 1910.147 como referencia.</color>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6da3af68e9670a9498844842af39c616, type: 2}
   m_sharedMaterial: {fileID: 5329158251549820286, guid: 6da3af68e9670a9498844842af39c616, type: 2}
@@ -3919,8 +3919,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<size=150%><b>Cr\xE9ditos</b></size>\n\n<b>Contenido t\xE9cnico</b>\nOSHA
-    29 CFR 1910.147 \xB7 The control of hazardous energy (lockout/tagout) y su tutorial
+  m_text: "<size=150%><b>Cr\xE9ditos</b></size>\n\n<b>Contenido t\xE9cnico</b>\nLey
+    19.587 y Decreto 351/79, Anexos I y VI (Argentina).\nOSHA 29 CFR 1910.147 \xB7 The control of hazardous energy (lockout/tagout) y su tutorial
     interactivo.\n\n<b>Desarrollo</b>\nDemo desarrollada en Unity 6 (URP). Modelos
     3D propios generados en Blender.\n\n<b>Recursos de terceros</b>\nTipograf\xEDa
     Barlow \xB7 The Barlow Project Authors (SIL Open Font License).\nEfectos de sonido

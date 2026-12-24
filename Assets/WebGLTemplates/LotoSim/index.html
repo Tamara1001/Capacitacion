@@ -128,7 +128,10 @@
         companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
         productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
         productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
-        showBanner: function (msg, type) { showBanner(msg.replace(/<[^>]*>/g, ""), type); }
+        showBanner: function (msg, type) { showBanner(msg.replace(/<[^>]*>/g, ""), type); },
+        // Si el navegador rechaza la captura del mouse, el juego sigue con su control de respaldo:
+        // no hace falta la alerta de Unity. Devolver true la evita.
+        errorHandler: function (message) { return /pointer ?lock|exited the lock/i.test(String(message)); }
       };
 
       // El clic derecho (guardar dispositivo) y Tab (tablet) no deben abrir menús ni mover el foco del navegador.
