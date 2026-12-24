@@ -66,7 +66,7 @@ Nota WebGL: Esc siempre libera el pointer lock del navegador; tratar la pérdida
 - **Tablet:** pestañas *Pasos* (checklist con tildes), *Registro de bloqueo* (puntos de energía en vivo, comprobaciones y firma), *Orden de trabajo*.
 - **Menú:** título del simulador, botones *Iniciar (Guiado)*, *Iniciar (Evaluación)*, *Opciones*, *Créditos*. Fondo: vista de la sala.
 - **Briefing:** 3 tarjetas: ¿Qué es LOTO? · Tu tarea (OT-0427) · Controles. Botón "Comenzar".
-- **Reporte:** estado Aprobado/No aprobado, puntaje, tiempo, timeline de los 8 pasos con check/cruz, lista de errores con explicación y referencia al paso; botones *Reintentar* y *Menú*.
+- **Reporte:** estado Aprobado/No aprobado, puntaje, tiempo, timeline de los 9 pasos con check/cruz, lista de errores con explicación y referencia al paso; botones *Reintentar* y *Menú*.
 - **Pausa/Opciones:** sensibilidad del mouse, invertir Y, volumen (Master/SFX/Ambiente), calidad (Baja/Alta), reiniciar, salir al menú.
 
 ### Feedback de interacción (guiado)

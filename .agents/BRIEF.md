@@ -19,7 +19,7 @@ preparar → comunicar y detener → aislar → bloquear y etiquetar → liberar
 
 ## Alcance v1 (MVP, 1–2 semanas)
 - 1 escena de juego: **Sala de bombas** interior + escena **Menú**.
-- **7 pasos OSHA simplificados** + paso 0 de EPP. Partida de **5–10 minutos**.
+- **8 pasos** + paso 0 de permiso y EPP, con norma argentina (ver PROCEDURE.md). Partida de **5–10 minutos**.
 - Energías: **eléctrica** (seccionador), **hidráulica** (válvulas de succión y descarga), **presión residual** (purga + manómetro).
 - Dispositivos LOTO: candado personal con llave, etiqueta con datos, bloqueo de válvula.
 - NPC operador estático + radio para comunicar.

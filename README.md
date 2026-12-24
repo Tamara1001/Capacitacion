@@ -22,7 +22,7 @@ preparar y elegir el EPP → comunicar y detener el equipo → aislar las fuente
 - **Dispositivos LOTO:** candado personal con llave, etiqueta con datos y bloqueo de válvula.
 - **Modo guiado:** resalta cada paso y explica los errores.
 - **Modo evaluación:** sin ayudas. Los errores se informan al final, con tiempo, orden de pasos y puntaje.
-- Un catálogo de 19 errores con distintas severidades, un NPC operador y un reporte final.
+- Un catálogo de 30 errores con distintas severidades, un NPC operador y un reporte final.
 
 ## Controles
 | Acción | Teclado y mouse |
