@@ -1,0 +1,16 @@
+/* Las cintas ocupan la mitad de abajo: el texto de las placas va arriba. */
+.placa{justify-content:flex-start;padding-top:6.5%}
+
+/* Título sobre la planta: tarjeta como los demás carteles, sin borde de juego. */
+.tx.gigante{-webkit-text-stroke:0;text-shadow:none;font-weight:400;font-size:calc(var(--cuerpo)*2);background:var(--cartel);color:var(--cartelTexto);padding:.3em .55em .38em;border-radius:.2em;box-shadow:0 14px 44px #0003}
+.v .tx.gigante{font-size:calc(var(--cuerpo)*1.9)}
+/* La aclaración va debajo del botón: abajo de todo quedaba encima de las cintas. */
+.placa .chica{position:static;font-size:calc(var(--cuerpo)*.62);opacity:.85}
+
+/* Respuestas: la pregunta chica y el dato grande, como en «La obra responde». */
+.tx.respuesta{background:var(--cartel);color:var(--cartelTexto);padding:.5em .8em .6em;border-radius:.26em;box-shadow:0 14px 44px #0003;font-size:calc(var(--cuerpo)*.72);line-height:1.2;max-width:none}
+.tx.respuesta em{font-size:2em;line-height:1.15;color:var(--cartelTexto)}
+.v .tx.respuesta{text-align:center}
+/* La aclaración del cierre va pegada al botón, antes de que empiecen las cintas. */
+#marco:not(.v) .placa{gap:calc(var(--cuerpo)*.36);padding-top:4%}
+#marco:not(.v) .placa .chica{margin-top:calc(var(--cuerpo)*-.12)}

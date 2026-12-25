@@ -1,0 +1,66 @@
+*Simulador LOTO* (66 segundos)
+
+*0:00.0 a 0:05.0*
+Se ve: La bomba en marcha: baja la palanca y salta una chispa
+En pantalla: Cortó sin parar la bomba
+Voz: Cortó la corriente con la bomba en marcha.
+
+*0:05.0 a 0:09.8*
+Se ve: El operador avisa en su globo: «¡Eso hizo chispa! Primero parala con STOP»
+En pantalla: Acá el error se explica
+Voz: En una planta, ese error lastima. Acá, se explica.
+
+*0:09.8 a 0:14.8*
+Se ve: La chispa vuelve atrás y se ve la sala entera
+En pantalla: Simulador LOTO
+Voz: Simulador de bloqueo y etiquetado.
+
+*0:14.8 a 0:20.0*
+Se ve: Elige qué decirle al operador entre tres mensajes
+En pantalla: Primero, avisar
+Voz: Primero, avisar.
+
+*0:20.0 a 0:24.6*
+Se ve: Aprieta STOP en la botonera y la bomba se frena
+En pantalla: Detener la bomba
+Voz: Detener la bomba.
+
+*0:24.6 a 0:29.8*
+Se ve: Baja la palanca, sin chispa, y cierra el candado
+En pantalla: Cortar y bloquear
+Voz: Cortar y bloquear.
+
+*0:29.8 a 0:33.6*
+Se ve: La etiqueta de cerca: PELIGRO, PROHIBIDO MANIOBRAR
+En pantalla: La llave la tiene quien trabaja
+Voz: La llave la tiene quien trabaja.
+
+*0:33.6 a 0:38.8*
+Se ve: Prueba el detector, mide y lo vuelve a probar
+En pantalla: Comprobar que no hay tensión
+Voz: Comprobar que no hay tensión.
+
+*0:38.8 a 0:44.7*
+Se ve: Abre la purga, sale el agua y la aguja baja a cero
+En pantalla: Presión en cero
+Voz: Bajar la presión a cero.
+
+*0:44.7 a 0:50.7*
+Se ve: Saca el protector, abre la bomba y cambia el sello
+En pantalla: Recién ahora, trabajar
+Voz: Y recién ahora, trabajar.
+
+*0:50.7 a 0:56.1*
+Se ve: El reporte: no aprobado, con la chispa del principio anotada
+En pantalla: Cada error queda registrado
+Voz: Al final, cada error queda registrado.
+
+*0:56.1 a 1:01.8*
+Se ve: La bomba pasa de modelo gris a equipo terminado
+En pantalla: Tu equipo. Tu procedimiento.
+Voz: Se puede hacer con tu equipo y tu procedimiento.
+
+*1:01.8 a 1:06.0*
+Se ve: Cierre: pregunta y dónde probarlo
+En pantalla: ¿Qué tarea necesitás enseñar? / Capacitaciones 3D a medida / tamara1001.itch.io/capacitacion-loto
+Voz: ¿Qué tarea necesitás enseñar?

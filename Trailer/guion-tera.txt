@@ -1,0 +1,101 @@
+*Simulador LOTO, por Tera* (97 segundos)
+
+*0:00.0 a 0:03.6*
+Se ve: Placa con las cintas de Tera
+En pantalla: Simulador LOTO / Tera, Cooperativa de Tecnología, presenta
+Voz: Tera presenta el simulador de bloqueo.
+
+*0:03.6 a 0:16.4*
+Se ve: La bomba en maqueta gris se arma pieza por pieza y aparecen tres preguntas
+En pantalla: ¿Está cortada la corriente? / ¿Queda presión? / ¿Quién tiene la llave?
+Voz: Antes de abrir una bomba, hay tres preguntas. ¿Está cortada la corriente? ¿Queda presión? ¿Quién tiene la llave?
+
+*0:16.4 a 0:19.9*
+Se ve: La maqueta se desarma
+En pantalla: Se practica antes de hacerlo
+Voz: Se practica antes de hacerlo.
+
+*0:19.9 a 0:23.7*
+Se ve: La bomba en rojo: todavía tiene energía
+En pantalla: Rojo: con energía
+Voz: En rojo, un equipo con energía.
+
+*0:23.7 a 0:28.7*
+Se ve: Baja la palanca con la bomba en marcha y salta una chispa
+En pantalla: Alguien corta sin parar la bomba
+Voz: Alguien corta la corriente sin parar la bomba.
+
+*0:28.7 a 0:33.5*
+Se ve: El operador avisa en su globo
+En pantalla: El simulador se lo explica
+Voz: El simulador muestra el error y lo explica.
+
+*0:33.5 a 0:38.7*
+Se ve: Elige qué decirle al operador
+En pantalla: Avisa al operador
+Voz: Ahora, paso por paso. Avisa al operador.
+
+*0:38.7 a 0:42.9*
+Se ve: STOP en la botonera
+En pantalla: Detiene la bomba
+Voz: Detiene la bomba.
+
+*0:42.9 a 0:48.1*
+Se ve: Palanca, candado y etiqueta
+En pantalla: Corta y pone el candado
+Voz: Corta la corriente y pone su candado.
+
+*0:48.1 a 0:53.1*
+Se ve: Prueba el detector, mide y lo vuelve a probar
+En pantalla: Mide la tensión
+Voz: Mide, y comprueba que no hay tensión.
+
+*0:53.1 a 0:58.7*
+Se ve: La aguja baja a cero
+En pantalla: Libera la presión
+Voz: Libera la presión que quedaba.
+
+*0:58.7 a 1:04.5*
+Se ve: Saca el protector y cambia el sello
+En pantalla: Recién ahora, trabaja
+Voz: Y recién ahora, trabaja.
+
+*1:04.5 a 1:08.7*
+Se ve: La maqueta pasa de rojo a verde
+En pantalla: Verde: sin energía
+Voz: En verde, sin energía.
+
+*1:08.7 a 1:12.1*
+Se ve: Primera respuesta
+En pantalla: ¿Está cortada la corriente? Medida: 0 V
+Voz: ¿La corriente? Cortada y medida.
+
+*1:12.1 a 1:15.3*
+Se ve: Segunda respuesta
+En pantalla: ¿Queda presión? 0 bar
+Voz: ¿La presión? En cero.
+
+*1:15.3 a 1:18.9*
+Se ve: Tercera respuesta
+En pantalla: ¿Quién tiene la llave? Quien trabaja
+Voz: ¿La llave? La tiene quien trabaja.
+
+*1:18.9 a 1:24.1*
+Se ve: El reporte con la chispa del principio anotada
+En pantalla: Cada error queda registrado
+Voz: Y cada error queda registrado.
+
+*1:24.1 a 1:29.1*
+Se ve: De la maqueta al equipo terminado
+En pantalla: Tu equipo, tu procedimiento
+Voz: Se hace con tu equipo y tu procedimiento.
+
+*1:29.1 a 1:32.1*
+Se ve: Frase final sobre las cintas
+En pantalla: El error, en el simulador.
+Voz: Que el error pase en el simulador.
+
+*1:32.1 a 1:37.1*
+Se ve: Marca y una sola acción
+En pantalla: Simulador LOTO / Tera · Cooperativa de Tecnología / Agendá una reunión
+Voz: Agendá una reunión con Tera.

@@ -1,0 +1,1162 @@
+{
+ "titulo": "Simulador LOTO, por Tera",
+ "modo": "cine",
+ "fps": 30,
+ "estilo": {
+  "fuente": "marca-tera/bariol.woff2",
+  "css": "marca-tera/estilo.css",
+  "fondo": "#d6d0c8",
+  "texto": "#23272e",
+  "acento": "#5b51a3",
+  "cartel": "#f1ede8",
+  "cartelTexto": "#23272e",
+  "forma": "tarjeta"
+ },
+ "musica": {
+  "sintetica": "institucional",
+  "bpm": 100
+ },
+ "escenas": [
+  {
+   "id": "presenta",
+   "que": "Placa con las cintas de Tera",
+   "dur": 3.6,
+   "entra": "fundido",
+   "cursor": false,
+   "fuente": {
+    "tipo": "placa",
+    "titulo": "Simulador LOTO",
+    "bajada": "Tera, Cooperativa de Tecnología, presenta",
+    "fondo": {
+     "tipo": "clip",
+     "archivo": "tomas/cintas",
+     "desde": 0,
+     "desenfoque": 0,
+     "brillo": 1
+    }
+   },
+   "vertical": {
+    "fuente": {
+     "tipo": "placa",
+     "titulo": "Simulador LOTO",
+     "bajada": "Tera, Cooperativa de Tecnología, presenta",
+     "fondo": {
+      "tipo": "clip",
+      "archivo": "tomas/cintas",
+      "desde": 0,
+      "desenfoque": 0,
+      "brillo": 1
+     }
+    }
+   },
+   "locucion": "Tera presenta el simulador de bloqueo."
+  },
+  {
+   "id": "arma",
+   "que": "La bomba en maqueta gris se arma pieza por pieza y aparecen tres preguntas",
+   "dur": 12.8,
+   "entra": "fundido",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/arma.mp4",
+    "desde": 0
+   },
+   "cursor": false,
+   "locucion": "Antes de abrir una bomba, hay tres preguntas. ¿Está cortada la corriente? ¿Queda presión? ¿Quién tiene la llave?",
+   "textos": [
+    {
+     "pos": "abajo-izq",
+     "t": 4,
+     "dur": 8.6,
+     "texto": "¿Está cortada *la corriente*?",
+     "apilar": 2.001
+    },
+    {
+     "pos": "abajo-izq",
+     "t": 6.2,
+     "dur": 6.4,
+     "texto": "¿Queda *presión*?",
+     "apilar": 1.001
+    },
+    {
+     "pos": "abajo-izq",
+     "t": 8.4,
+     "dur": 4.2,
+     "texto": "¿Quién tiene *la llave*?",
+     "apilar": 0.001
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "video",
+     "archivo": "tomas/final/armaV.mp4",
+     "desde": 0
+    },
+    "textos": [
+     {
+      "pos": "abajo",
+      "t": 4,
+      "dur": 8.6,
+      "texto": "¿Está cortada *la corriente*?",
+      "apilar": 2.001
+     },
+     {
+      "pos": "abajo",
+      "t": 6.2,
+      "dur": 6.4,
+      "texto": "¿Queda *presión*?",
+      "apilar": 1.001
+     },
+     {
+      "pos": "abajo",
+      "t": 8.4,
+      "dur": 4.2,
+      "texto": "¿Quién tiene *la llave*?",
+      "apilar": 0.001
+     }
+    ]
+   },
+   "sonidos": [
+    {
+     "t": 0.5,
+     "fx": "golpe",
+     "vol": 0.35
+    },
+    {
+     "t": 1.3,
+     "fx": "golpe",
+     "vol": 0.4
+    },
+    {
+     "t": 2.1,
+     "fx": "golpe",
+     "vol": 0.45
+    },
+    {
+     "t": 3.2,
+     "fx": "impacto",
+     "vol": 0.5
+    },
+    {
+     "t": 4,
+     "fx": "aparece",
+     "vol": 0.5
+    },
+    {
+     "t": 6.2,
+     "fx": "aparece",
+     "vol": 0.5
+    },
+    {
+     "t": 8.4,
+     "fx": "aparece",
+     "vol": 0.5
+    }
+   ],
+   "corto": false
+  },
+  {
+   "id": "marca",
+   "que": "La maqueta se desarma",
+   "dur": 3.5,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/desarma.mp4",
+    "desde": 0
+   },
+   "cursor": false,
+   "locucion": "Se practica antes de hacerlo.",
+   "textos": [
+    {
+     "t": 0.8,
+     "texto": "Se practica *antes de hacerlo*",
+     "pos": "abajo-izq",
+     "dur": 2.4
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "video",
+     "archivo": "tomas/final/desarmaV.mp4",
+     "desde": 0
+    },
+    "textos": [
+     {
+      "t": 0.8,
+      "texto": "Se practica *antes de hacerlo*",
+      "pos": "abajo",
+      "dur": 2.4
+     }
+    ]
+   },
+   "sonidos": [
+    {
+     "t": 0.3,
+     "fx": "reversa",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "id": "rojo",
+   "que": "La bomba en rojo: todavía tiene energía",
+   "dur": 3.8,
+   "entra": "fundido",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/colores.mp4",
+    "desde": 0.8
+   },
+   "cursor": false,
+   "locucion": "En rojo, un equipo con energía.",
+   "textos": [
+    {
+     "t": 0.5,
+     "texto": "Rojo: *con energía*",
+     "pos": "abajo-izq",
+     "dur": 3.0
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "video",
+     "archivo": "tomas/final/coloresV.mp4",
+     "desde": 0.8
+    },
+    "textos": [
+     {
+      "t": 0.5,
+      "texto": "Rojo: *con energía*",
+      "pos": "abajo",
+      "dur": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "chispa",
+   "que": "Baja la palanca con la bomba en marcha y salta una chispa",
+   "dur": 5,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/chispa.mp4",
+    "desde": 0.2
+   },
+   "cursor": false,
+   "locucion": "Alguien corta la corriente sin parar la bomba.",
+   "textos": [
+    {
+     "t": 1.9,
+     "texto": "Alguien corta *sin parar la bomba*",
+     "pos": "abajo-izq",
+     "dur": 2.8
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "video",
+     "archivo": "tomas/final/chispaV.mp4",
+     "desde": 0.2
+    },
+    "textos": [
+     {
+      "t": 1.9,
+      "texto": "Alguien corta *sin parar la bomba*",
+      "pos": "abajo",
+      "dur": 2.8
+     }
+    ]
+   },
+   "sonidos": [
+    {
+     "t": 0,
+     "archivo": "tomas/sonidos/motor_a.wav",
+     "vol": 0.5
+    },
+    {
+     "t": 1.4,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_SwitchLever_0.ogg",
+     "vol": 0.9
+    },
+    {
+     "t": 1.42,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_Spark.wav",
+     "vol": 0.9
+    }
+   ],
+   "corto": {
+    "dur": 4.4
+   }
+  },
+  {
+   "id": "reaccion",
+   "que": "El operador avisa en su globo",
+   "dur": 4.8,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/reaccion.mp4",
+    "desde": 0.3
+   },
+   "cursor": false,
+   "locucion": "El simulador muestra el error y lo explica.",
+   "textos": [
+    {
+     "t": 1.4,
+     "texto": "El simulador *se lo explica*",
+     "pos": "abajo-izq",
+     "dur": 3.1
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "video",
+     "archivo": "tomas/final/reaccionV.mp4",
+     "desde": 0.3
+    },
+    "textos": [
+     {
+      "t": 1.4,
+      "texto": "El simulador *se lo explica*",
+      "pos": "abajo",
+      "dur": 3.1
+     }
+    ]
+   },
+   "corto": {
+    "dur": 3.8
+   }
+  },
+  {
+   "id": "avisa",
+   "que": "Elige qué decirle al operador",
+   "dur": 5.2,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/avisa.mp4",
+    "desde": 0.3
+   },
+   "cursor": false,
+   "locucion": "Ahora, paso por paso. Avisa al operador.",
+   "textos": [
+    {
+     "t": 0.9,
+     "texto": "Avisa *al operador*",
+     "pos": "abajo-izq",
+     "dur": 4.0,
+     "num": 1
+    }
+   ],
+   "camara": [
+    {
+     "t": 0,
+     "x": 0.5,
+     "y": 0.6,
+     "z": 1.45
+    },
+    {
+     "t": 5.2,
+     "x": 0.5,
+     "y": 0.6,
+     "z": 1.52
+    }
+   ],
+   "vertical": {
+    "encuadre": {
+     "x": 0.505,
+     "y": 0.6,
+     "z": 1,
+     "alto": 0.9
+    },
+    "camara": null,
+    "textos": [
+     {
+      "t": 0.9,
+      "texto": "Avisa *al operador*",
+      "pos": "abajo",
+      "dur": 4.0,
+      "num": 1
+     }
+    ]
+   },
+   "sonidos": [
+    {
+     "t": 3.9,
+     "fx": "toque",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "id": "detiene",
+   "que": "STOP en la botonera",
+   "dur": 4.2,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/detiene.mp4",
+    "desde": 0.4
+   },
+   "cursor": false,
+   "locucion": "Detiene la bomba.",
+   "textos": [
+    {
+     "t": 0.5,
+     "texto": "Detiene *la bomba*",
+     "pos": "abajo-izq",
+     "dur": 3.4,
+     "num": 2
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "video",
+     "archivo": "tomas/final/detieneV.mp4",
+     "desde": 0.4
+    },
+    "textos": [
+     {
+      "t": 0.5,
+      "texto": "Detiene *la bomba*",
+      "pos": "abajo",
+      "dur": 3.4,
+      "num": 2
+     }
+    ]
+   },
+   "sonidos": [
+    {
+     "t": 0,
+     "archivo": "tomas/sonidos/motor_b.wav",
+     "vol": 0.5
+    },
+    {
+     "t": 1.2,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_Button.ogg",
+     "vol": 1
+    }
+   ]
+  },
+  {
+   "id": "bloquea",
+   "que": "Palanca, candado y etiqueta",
+   "dur": 5.2,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/bloquea.mp4",
+    "desde": 0.5
+   },
+   "cursor": false,
+   "locucion": "Corta la corriente y pone su candado.",
+   "textos": [
+    {
+     "t": 0.5,
+     "texto": "Corta *y pone el candado*",
+     "pos": "abajo-izq",
+     "dur": 4.4,
+     "num": 3
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "video",
+     "archivo": "tomas/final/bloqueaV.mp4",
+     "desde": 0.5
+    },
+    "textos": [
+     {
+      "t": 0.5,
+      "texto": "Corta *y pone el candado*",
+      "pos": "abajo",
+      "dur": 4.4,
+      "num": 3
+     }
+    ]
+   },
+   "sonidos": [
+    {
+     "t": 0.7,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_SwitchLever_1.ogg",
+     "vol": 0.9
+    },
+    {
+     "t": 2.2,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_PadlockClose_0.ogg",
+     "vol": 1
+    },
+    {
+     "t": 3.5,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_TagAttach_0.ogg",
+     "vol": 0.9
+    }
+   ],
+   "corto": {
+    "dur": 4.8
+   }
+  },
+  {
+   "id": "mide",
+   "que": "Prueba el detector, mide y lo vuelve a probar",
+   "dur": 5,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/mide.mp4",
+    "desde": 0.4
+   },
+   "cursor": false,
+   "locucion": "Mide, y comprueba que no hay tensión.",
+   "textos": [
+    {
+     "t": 0.5,
+     "texto": "Mide *la tensión*",
+     "pos": "abajo-der",
+     "dur": 4.2,
+     "num": 4
+    }
+   ],
+   "camara": [
+    {
+     "t": 0,
+     "x": 0.67,
+     "y": 0.36,
+     "z": 1.4
+    },
+    {
+     "t": 5.2,
+     "x": 0.67,
+     "y": 0.34,
+     "z": 1.5
+    }
+   ],
+   "vertical": {
+    "encuadre": {
+     "x": 0.745,
+     "y": 0.45,
+     "z": 1.1,
+     "alto": 1
+    },
+    "camara": null,
+    "textos": [
+     {
+      "t": 0.5,
+      "texto": "Mide *la tensión*",
+      "pos": "abajo",
+      "dur": 4.2,
+      "num": 4
+     }
+    ]
+   },
+   "sonidos": [
+    {
+     "t": 0.4,
+     "fx": "toque",
+     "vol": 0.5
+    },
+    {
+     "t": 1.8,
+     "fx": "toque",
+     "vol": 0.5
+    },
+    {
+     "t": 3.4,
+     "fx": "exito",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "id": "purga",
+   "que": "La aguja baja a cero",
+   "dur": 5.6,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/purga.mp4",
+    "desde": 0.3
+   },
+   "cursor": false,
+   "locucion": "Libera la presión que quedaba.",
+   "textos": [
+    {
+     "t": 0.5,
+     "texto": "Libera *la presión*",
+     "pos": "abajo-izq",
+     "dur": 4.8,
+     "num": 5
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "video",
+     "archivo": "tomas/final/purgaV.mp4",
+     "desde": 0.3
+    },
+    "textos": [
+     {
+      "t": 0.5,
+      "texto": "Libera *la presión*",
+      "pos": "abajo",
+      "dur": 4.8,
+      "num": 5
+     }
+    ]
+   },
+   "sonidos": [
+    {
+     "t": 0.4,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_ValveTurn_0.ogg",
+     "vol": 0.9
+    },
+    {
+     "t": 0.6,
+     "archivo": "tomas/sonidos/agua.wav",
+     "vol": 0.6
+    }
+   ],
+   "corto": {
+    "dur": 5.6
+   }
+  },
+  {
+   "id": "trabaja",
+   "que": "Saca el protector y cambia el sello",
+   "dur": 5.8,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/trabaja.mp4",
+    "desde": 0.3
+   },
+   "cursor": false,
+   "locucion": "Y recién ahora, trabaja.",
+   "textos": [
+    {
+     "t": 0.8,
+     "texto": "Recién ahora, *trabaja*",
+     "pos": "abajo-izq",
+     "dur": 4.7,
+     "num": 6
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "video",
+     "archivo": "tomas/final/trabajaV.mp4",
+     "desde": 0.3
+    },
+    "textos": [
+     {
+      "t": 0.8,
+      "texto": "Recién ahora, *trabaja*",
+      "pos": "abajo",
+      "dur": 4.7,
+      "num": 6
+     }
+    ]
+   },
+   "sonidos": [
+    {
+     "t": 0.4,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_PickUp_1.ogg",
+     "vol": 0.9
+    },
+    {
+     "t": 1.9,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_ValveTurn_1.ogg",
+     "vol": 0.8
+    },
+    {
+     "t": 2.7,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_PickUp_0.ogg",
+     "vol": 0.9
+    },
+    {
+     "t": 3.6,
+     "fx": "golpe",
+     "vol": 0.3
+    },
+    {
+     "t": 4.3,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_ValveTurn_2.ogg",
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "id": "verde",
+   "que": "La maqueta pasa de rojo a verde",
+   "dur": 4.2,
+   "entra": "fundido",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/colores.mp4",
+    "desde": 4.4
+   },
+   "cursor": false,
+   "locucion": "En verde, sin energía.",
+   "textos": [
+    {
+     "t": 1.6,
+     "texto": "Verde: *sin energía*",
+     "pos": "abajo-izq",
+     "dur": 2.3
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "video",
+     "archivo": "tomas/final/coloresV.mp4",
+     "desde": 4.4
+    },
+    "textos": [
+     {
+      "t": 1.6,
+      "texto": "Verde: *sin energía*",
+      "pos": "abajo",
+      "dur": 2.3
+     }
+    ]
+   },
+   "sonidos": [
+    {
+     "t": 0.6,
+     "fx": "subida",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "id": "r1",
+   "que": "Primera respuesta",
+   "dur": 3.4,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/colores.mp4",
+    "desde": 8.6
+   },
+   "cursor": false,
+   "locucion": "¿La corriente? Cortada y medida.",
+   "textos": [
+    {
+     "t": 0.3,
+     "texto": "¿Está cortada la corriente?\n*Medida: 0 V*",
+     "pos": "abajo-izq",
+     "dur": 2.8,
+     "estilo": "respuesta"
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "video",
+     "archivo": "tomas/final/coloresV.mp4",
+     "desde": 8.6
+    },
+    "textos": [
+     {
+      "t": 0.3,
+      "texto": "¿Está cortada la corriente?\n*Medida: 0 V*",
+      "pos": "abajo",
+      "dur": 2.8,
+      "estilo": "respuesta"
+     }
+    ]
+   },
+   "sonidos": [
+    {
+     "t": 0.3,
+     "fx": "campana",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "que": "Segunda respuesta",
+   "dur": 3.2,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/colores.mp4",
+    "desde": 12
+   },
+   "cursor": false,
+   "locucion": "¿La presión? En cero.",
+   "textos": [
+    {
+     "t": 0.3,
+     "texto": "¿Queda presión?\n*0 bar*",
+     "pos": "abajo-izq",
+     "dur": 2.6,
+     "estilo": "respuesta"
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "video",
+     "archivo": "tomas/final/coloresV.mp4",
+     "desde": 12
+    },
+    "textos": [
+     {
+      "t": 0.3,
+      "texto": "¿Queda presión?\n*0 bar*",
+      "pos": "abajo",
+      "dur": 2.6,
+      "estilo": "respuesta"
+     }
+    ]
+   },
+   "sonidos": [
+    {
+     "t": 0.3,
+     "fx": "campana",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "que": "Tercera respuesta",
+   "dur": 3.6,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/colores.mp4",
+    "desde": 15.2
+   },
+   "cursor": false,
+   "locucion": "¿La llave? La tiene quien trabaja.",
+   "textos": [
+    {
+     "t": 0.3,
+     "texto": "¿Quién tiene la llave?\n*Quien trabaja*",
+     "pos": "abajo-izq",
+     "dur": 3.0,
+     "estilo": "respuesta"
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "video",
+     "archivo": "tomas/final/coloresV.mp4",
+     "desde": 15.2
+    },
+    "textos": [
+     {
+      "t": 0.3,
+      "texto": "¿Quién tiene la llave?\n*Quien trabaja*",
+      "pos": "abajo",
+      "dur": 3.0,
+      "estilo": "respuesta"
+     }
+    ]
+   },
+   "sonidos": [
+    {
+     "t": 0.3,
+     "fx": "campana",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "id": "reporte",
+   "que": "El reporte con la chispa del principio anotada",
+   "dur": 5.2,
+   "entra": "fundido",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/reporte.mp4",
+    "desde": 0.5
+   },
+   "cursor": false,
+   "locucion": "Y cada error queda registrado.",
+   "textos": [
+    {
+     "t": 2.1,
+     "texto": "Cada error *queda registrado*",
+     "pos": "abajo-der",
+     "dur": 2.8
+    }
+   ],
+   "camara": [
+    {
+     "t": 0,
+     "x": 0.5,
+     "y": 0.5,
+     "z": 1
+    },
+    {
+     "t": 0.9,
+     "x": 0.5,
+     "y": 0.5,
+     "z": 1
+    },
+    {
+     "t": 2,
+     "x": 0.5,
+     "y": 0.36,
+     "z": 1.24
+    },
+    {
+     "t": 5.2,
+     "x": 0.5,
+     "y": 0.36,
+     "z": 1.28
+    }
+   ],
+   "vertical": {
+    "encuadre": {
+     "x": 0.5,
+     "y": 0.5,
+     "z": 1,
+     "alto": 0.75
+    },
+    "camara": null,
+    "textos": [
+     {
+      "t": 2.1,
+      "texto": "Cada error *queda registrado*",
+      "pos": "abajo",
+      "dur": 2.8
+     }
+    ]
+   },
+   "corto": {
+    "dur": 4.4
+   }
+  },
+  {
+   "id": "medida",
+   "que": "De la maqueta al equipo terminado",
+   "dur": 5,
+   "entra": "fundido",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/medida.mp4",
+    "desde": 0.5
+   },
+   "cursor": false,
+   "locucion": "Se hace con tu equipo y tu procedimiento.",
+   "textos": [
+    {
+     "t": 1.2,
+     "texto": "Tu equipo, *tu procedimiento*",
+     "pos": "abajo-izq",
+     "dur": 3.5
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "video",
+     "archivo": "tomas/final/medidaV.mp4",
+     "desde": 0.5
+    },
+    "textos": [
+     {
+      "t": 1.2,
+      "texto": "Tu equipo, *tu procedimiento*",
+      "pos": "abajo",
+      "dur": 3.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "remate",
+   "que": "Frase final sobre las cintas",
+   "dur": 3,
+   "entra": "fundido",
+   "cursor": false,
+   "fuente": {
+    "tipo": "placa",
+    "titulo": "El error, en el simulador.",
+    "fondo": {
+     "tipo": "clip",
+     "archivo": "tomas/cintas",
+     "desde": 0,
+     "desenfoque": 0,
+     "brillo": 1
+    }
+   },
+   "vertical": {
+    "fuente": {
+     "tipo": "placa",
+     "titulo": "El error, en el simulador.",
+     "fondo": {
+      "tipo": "clip",
+      "archivo": "tomas/cintas",
+      "desde": 0,
+      "desenfoque": 0,
+      "brillo": 1
+     }
+    }
+   },
+   "locucion": "Que el error pase en el simulador."
+  },
+  {
+   "id": "cierre",
+   "que": "Marca y una sola acción",
+   "dur": 5,
+   "entra": "fundido",
+   "cursor": false,
+   "fuente": {
+    "tipo": "placa",
+    "titulo": "Simulador LOTO",
+    "bajada": "Tera · Cooperativa de Tecnología",
+    "boton": "Agendá una reunión",
+    "chica": "Demo con un procedimiento simplificado",
+    "fondo": {
+     "tipo": "clip",
+     "archivo": "tomas/cintas",
+     "desde": 3,
+     "desenfoque": 0,
+     "brillo": 1
+    }
+   },
+   "vertical": {
+    "fuente": {
+     "tipo": "placa",
+     "titulo": "Simulador LOTO",
+     "bajada": "Tera · Cooperativa de Tecnología",
+     "boton": "Agendá una reunión",
+     "chica": "Demo con un procedimiento simplificado",
+     "fondo": {
+      "tipo": "clip",
+      "archivo": "tomas/cintas",
+      "desde": 3,
+      "desenfoque": 0,
+      "brillo": 1
+     }
+    }
+   },
+   "locucion": "Agendá una reunión con Tera.",
+   "corto": {
+    "dur": 4
+   }
+  }
+ ],
+ "voz": [
+  {
+   "escena": "presenta",
+   "t": 0.45,
+   "archivo": "tomas/voz/00.wav"
+  },
+  {
+   "escena": "arma",
+   "t": 0.6,
+   "archivo": "tomas/voz/01.wav"
+  },
+  {
+   "escena": "arma",
+   "t": 4.05,
+   "archivo": "tomas/voz/02.wav"
+  },
+  {
+   "escena": "arma",
+   "t": 6.25,
+   "archivo": "tomas/voz/03.wav"
+  },
+  {
+   "escena": "arma",
+   "t": 8.45,
+   "archivo": "tomas/voz/04.wav"
+  },
+  {
+   "escena": "marca",
+   "t": 0.45,
+   "archivo": "tomas/voz/05.wav"
+  },
+  {
+   "escena": "rojo",
+   "t": 0.45,
+   "archivo": "tomas/voz/06.wav"
+  },
+  {
+   "escena": "chispa",
+   "t": 1.75,
+   "archivo": "tomas/voz/07.wav"
+  },
+  {
+   "escena": "reaccion",
+   "t": 0.9,
+   "archivo": "tomas/voz/08.wav"
+  },
+  {
+   "escena": "avisa",
+   "t": 0.45,
+   "archivo": "tomas/voz/09.wav"
+  },
+  {
+   "escena": "detiene",
+   "t": 0.45,
+   "archivo": "tomas/voz/10.wav"
+  },
+  {
+   "escena": "bloquea",
+   "t": 0.45,
+   "archivo": "tomas/voz/11.wav"
+  },
+  {
+   "escena": "mide",
+   "t": 0.45,
+   "archivo": "tomas/voz/12.wav"
+  },
+  {
+   "escena": "purga",
+   "t": 0.6,
+   "archivo": "tomas/voz/13.wav"
+  },
+  {
+   "escena": "trabaja",
+   "t": 0.45,
+   "archivo": "tomas/voz/14.wav"
+  },
+  {
+   "escena": "verde",
+   "t": 1.5,
+   "archivo": "tomas/voz/15.wav"
+  },
+  {
+   "escena": "r1",
+   "t": 0.45,
+   "archivo": "tomas/voz/16.wav"
+  },
+  {
+   "escena": "r2",
+   "t": 0.45,
+   "archivo": "tomas/voz/17.wav"
+  },
+  {
+   "escena": "r3",
+   "t": 0.45,
+   "archivo": "tomas/voz/18.wav"
+  },
+  {
+   "escena": "reporte",
+   "t": 1.2,
+   "archivo": "tomas/voz/19.wav"
+  },
+  {
+   "escena": "medida",
+   "t": 0.45,
+   "archivo": "tomas/voz/20.wav"
+  },
+  {
+   "escena": "remate",
+   "t": 0.4,
+   "archivo": "tomas/voz/21.wav"
+  },
+  {
+   "escena": "cierre",
+   "t": 0.45,
+   "archivo": "tomas/voz/22.wav"
+  }
+ ]
+}

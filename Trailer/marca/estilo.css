@@ -1,2 +1,3 @@
 .gigante{-webkit-text-stroke:0!important;paint-order:normal!important;text-shadow:0 2px 28px rgba(15,18,22,.75),0 1px 4px rgba(15,18,22,.6)!important;letter-spacing:-.01em}
 :root,body,.placa{--botonTexto:#1f2328}
+.v .placa .btn{font-size:calc(var(--cuerpo)*.64);white-space:nowrap}
