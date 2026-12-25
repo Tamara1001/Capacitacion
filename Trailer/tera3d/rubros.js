@@ -15,7 +15,7 @@ await pon(1, 'cinta_larga', .4, .3, 0, 0); await pon(1, 'inyectora', -3, -2.1, 0
 for (let k = 0; k < 7; k++) await pon(1, 'caja_stock_' + 'ab'[k % 2], 0, .3, 0, .35 + k * .05, 1.12, { anda: (t, o) => { o.g.scale.setScalar(.62); o.g.position.x = -6 + k * 1.75 + t * .38; } });
 await pon(1, 'persona', -1.6, 1.75, 180, .4, 0, { pose: 0 }); await pon(1, 'persona', 2.6, 1.75, 180, .5, 0, { pose: 0, fase: .8 });
 // Obra
-await pon(2, 'camion_grua', -2.6, -1.4, 62, .05); await pon(2, 'pila_canos', 3.6, -1.9, -14, .3); await pon(2, 'retroexcavadora', 1.6, .6, 52, .2, 0, { pinta: [1.1, 2], alto: 3, anda: (t, o) => { const d = paso(.9, 4, t) * .8; o.g.position.x = o.x - .5 + d * .79; o.g.position.z = o.z - .3 + d * .61; } });
+await pon(2, 'camion_grua', -2.3, -3.7, 86, .05); await pon(2, 'pila_canos', 4.7, -2.3, -14, .3); await pon(2, 'retroexcavadora', 1.2, .5, 58, .2, 0, { pinta: [1.1, 2], alto: 3, anda: (t, o) => { const d = paso(.9, 4, t) * .8; o.g.position.x = o.x - .5 + d * .85; o.g.position.z = o.z - .3 + d * .53; } });
 for (const [k, [x, z, a]] of [[-3.4, 2.5, 12], [-1.7, 2.85, 6], [0, 3, 0]].entries()) await pon(2, 'valla_obra', x, z, a, .4 + k * .07); await pon(2, 'cono_transito', -4.6, 1.5, 0, .55); await pon(2, 'cono_transito', 1.3, 3.2, 0, .6);
 await pon(2, 'persona', 5.1, .6, -110, .5, 0, { pose: 0, fase: .4 });
 document.head.insertAdjacentHTML('beforeend', '<style>@font-face{font-family:Bariol;src:url(../marca-tera/bariol.woff2)}</style>');

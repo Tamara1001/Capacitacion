@@ -483,6 +483,51 @@
    "sonidos": []
   },
   {
+   "id": "vr",
+   "que": "Una persona con visor y mandos: la máquina aparece a su alrededor en tamaño real",
+   "dur": 5.6,
+   "entra": "fundido",
+   "cursor": false,
+   "fuente": {
+    "tipo": "html",
+    "archivo": "tera3d/vr.html"
+   },
+   "textos": [
+    {
+     "t": 0.5,
+     "dur": 4.7,
+     "texto": "O adentro, con *realidad virtual*",
+     "pos": "abajo-izq"
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "html",
+     "archivo": "tera3d/vr.html"
+    },
+    "textos": [
+     {
+      "t": 0.5,
+      "dur": 4.7,
+      "texto": "O adentro, con *realidad virtual*",
+      "pos": "abajo"
+     }
+    ]
+   },
+   "sonidos": [
+    {
+     "t": 0.8,
+     "fx": "aparece",
+     "vol": 0.5
+    },
+    {
+     "t": 2.5,
+     "fx": "golpe",
+     "vol": 0.3
+    }
+   ]
+  },
+  {
    "id": "rubros",
    "que": "La misma maqueta cambia de rubro: depósito, línea de producción y obra",
    "dur": 12.6,

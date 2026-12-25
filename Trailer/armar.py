@@ -137,6 +137,7 @@ def medida():
      esc('arma', 'arma', 5, 0, 'Lo armamos *en 3D*', .5, num=2, entra='fundido', que='La máquina en maqueta gris se arma pieza por pieza', son=[(.5, 'fx:golpe', .35), (1.3, 'fx:golpe', .4), (2.1, 'fx:golpe', .45), (3.2, 'fx:impacto', .5)]),
      esc('color', 'medida', 4.2, .6, 'Con *tus equipos*', 1.1, entra='fundido', que='La maqueta toma color y queda como el equipo real', son=[(1, 'fx:aparece', .5)]),
      tres('navegador', 6.2, 'navegador', [(.5, 5.3, 'Tu equipo practica *desde el navegador*')], 'De una pantalla a tres puestos de práctica', 3),
+     tres('vr', 5.6, 'vr', [(.5, 4.7, 'O adentro, con *realidad virtual*')], 'Una persona con visor y mandos: la máquina aparece a su alrededor en tamaño real', None, [(.8, 'aparece', .5), (2.5, 'golpe', .3)]),
      tres('rubros', 12.6, 'rubros', [(.7, 3.2, 'Tu *depósito*'), (4.9, 3.2, 'Tu *línea de producción*'), (9.1, 3.2, 'Tu *obra*')], 'La misma maqueta cambia de rubro: depósito, línea de producción y obra', None,
           [x for i in range(3) for x in ((i * 4.2 + .45, 'golpe', .4), (i * 4.2 + .8, 'golpe', .35), (i * 4.2 + 1.3, 'aparece', .45))]),
      tres('datos', 5.8, 'datos', [(.4, 2.4, 'Y cada práctica *deja sus datos*'), (3.1, 2.5, 'Puntaje, tiempo *y errores*')], 'Quien está a cargo mira el informe de una práctica', None, [(.3, 'campana', .3)]),
