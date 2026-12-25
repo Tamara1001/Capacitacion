@@ -98,7 +98,9 @@ Fases y motivos en [AUDIT_V2.md](AUDIT_V2.md); decisiones en [DECISIONS.md](DECI
 - [x] Render horizontal del video a medida (1:13). Después de aprobado: vertical y corto
 - [x] Video general de itch.io rehecho en horizontal con el candado, el agua y la etiqueta nuevos (`Trailer/salida/Simulador-LOTO-horizontal.mp4`)
 - [ ] Vertical y corto del video general y de las versiones de Tera: siguen con las tomas viejas
-- [ ] Subir a itch.io la web nueva y el video (lo hace Tamara)
+- [x] Web nueva (0.2.0) subida a itch.io con butler, y set de la página listo: portada GIF, logo, banner, fondos, favicon, capturas y textos ([TEXTOS.md](../Trailer/itchio/TEXTOS.md))
+- [ ] En itch.io: marcar la build nueva como jugable, cargar imágenes y textos, y enlazar el video desde YouTube (lo hace Tamara)
+- [ ] Pasar la versión del proyecto a 0.2.0 en Player Settings antes de la próxima build
 - [ ] Que Tera confirme los tres pasos, la opción de realidad virtual y la licencia de su tipografía
 
 ## Backlog v2+

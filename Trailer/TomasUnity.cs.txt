@@ -282,6 +282,119 @@ namespace LotoSim.Tests
             Debug.Log("[MIG] errores: " + string.Join(", ", Tracker.Records.Select(r => r.Mistake.Id)) + " puntaje " + Tracker.LastReport?.Score);
         }
 
+        // ---------------------------------------------------------------- E: material para la página de itch.io (sólo imágenes)
+
+        private const string Itch = "D:/Archivos/Unity/Capacitacion/Trailer/tomas/itch/";
+
+        private static void Still(string name, Vector3 from, Vector3 to, float fov, int w, int h)
+        {
+            var camera = Camera.main;
+            camera.transform.position = from;
+            camera.transform.LookAt(to);
+            camera.fieldOfView = fov;
+            camera.nearClipPlane = 0.05f;
+            var rt = new RenderTexture(w, h, 24) { antiAliasing = 4 };
+            var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
+            camera.targetTexture = rt;
+            Canvas.ForceUpdateCanvases();
+            camera.Render();
+            RenderTexture.active = rt;
+            tex.ReadPixels(new Rect(0, 0, w, h), 0, 0);
+            RenderTexture.active = null;
+            camera.targetTexture = null;
+            File.WriteAllBytes(Itch + name + ".jpg", tex.EncodeToJPG(96));
+            rt.Release();
+            Object.DestroyImmediate(rt);
+            Object.DestroyImmediate(tex);
+        }
+
+        // Captura con la interfaz completa, como se ve jugando.
+        private IEnumerator Shot(string name, Vector3 from, Vector3 to, float fov = 60f)
+        {
+            foreach (var c in _canvases) c.enabled = true;
+            foreach (var g in Object.FindFirstObjectByType<HudView>().GetComponentsInChildren<CanvasGroup>(true)) if (g.alpha == 0f) g.alpha = 1f;
+            Camera.main.transform.position = from;
+            Camera.main.transform.LookAt(to);
+            yield return Wait(0.4f);
+            Still(name, from, to, fov, 1920, 1080);
+            yield return null;
+            foreach (var c in _canvases) c.enabled = false;
+        }
+
+        private static void Tablet(bool open, int tab)
+        {
+            var tablet = Object.FindFirstObjectByType<TabletView>();
+            typeof(TabletView).GetField("_tab", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(tablet, tab);
+            typeof(TabletView).GetMethod("SetOpen", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(tablet, new object[] { open });
+        }
+
+        [UnityTest, Timeout(600000)]
+        public IEnumerator E_Itch()
+        {
+            Ready();
+            Directory.CreateDirectory(Itch);
+            Vector3 table = At("PPE-HELMET"), op = new Vector3(4.65f, 1.4f, -2.7f), w = At("P-101"), ds = At("DS-101");
+            yield return Shot("ui_epp", table + new Vector3(0.5f, 0.75f, -1.1f), table + new Vector3(0.35f, 0f, 0.3f));
+            WearPpe();
+            Use("WORK-ORDER");
+            FormSession.Choose(0);
+            yield return Shot("ui_permiso", table + new Vector3(0.5f, 0.75f, -1.1f), table + new Vector3(0.35f, 0f, 0.3f));
+            FormSession.Choose(0); FormSession.Choose(2); FormSession.Choose(3); FormSession.Confirm();
+            Prepare();
+            yield return Wait(8f);
+            yield return Shot("ui_sala", new Vector3(3.4f, 1.7f, -4.4f), new Vector3(-0.6f, 0.9f, 1.4f));
+            Still("sala_ancha", new Vector3(5.2f, 2.3f, -4.4f), new Vector3(-1f, 1f, 1.8f), 46f, 2560, 1440);
+            Still("bomba_baja", w + new Vector3(-1.5f, 0.55f, -2.5f), w + new Vector3(0.1f, 0.15f, 0f), 42f, 2560, 1440);
+            Still("bomba_cerca", w + new Vector3(1.5f, 0.75f, -1.9f), w + new Vector3(0.05f, 0.1f, 0f), 42f, 2560, 1440);
+            Still("banda", w + new Vector3(-0.9f, 0.55f, -3.4f), w + new Vector3(-0.9f, 0.15f, 0f), 26f, 2560, 854);
+            Still("banda_der", w + new Vector3(1.6f, 0.6f, -3f), w + new Vector3(-0.8f, 0.2f, 0f), 26f, 2560, 854);
+            Use("OPERATOR");
+            yield return Shot("ui_dialogo", new Vector3(2.8f, 1.65f, -2.62f), op);
+            DialogueSession.Choose(1);
+            yield return Stop();
+            WearHands(HandPpe.Electrical);
+            yield return Wait(8f);
+
+            // Portada: cámara quieta, un cuadro cada dos
+            Vector3 from = ds + new Vector3(0.3f, 0.02f, -0.8f), look = ds + new Vector3(0.03f, -0.13f, 0f);
+            Transform lockT = null, tagT = null;
+            for (int i = 0; i < 150; i++)
+            {
+                if (i == 14) Use("DS-101");
+                if (i == 44) { Place("DS-101", LotoItemType.Padlock); lockT = GameObject.Find("DS-101").GetComponentsInChildren<Transform>().First(t => t.name == "LOTO_Padlock"); }
+                if (i == 66) { Place("DS-101", LotoItemType.Tag); tagT = GameObject.Find("DS-101").GetComponentsInChildren<Transform>().First(t => t.name == "LOTO_Tag"); }
+                if (lockT != null) lockT.localScale = Vector3.one * Mathf.Lerp(1.5f, 1f, S(i, 44, 52));
+                if (tagT != null) tagT.localRotation = Quaternion.Euler(0f, 0f, 22f * Mathf.Exp(-(i - 66) * .09f) * Mathf.Cos((i - 66) * .55f));
+                yield return null;
+                if (i % 2 == 0 && i <= 110) Still($"gif_{i / 2:000}", from, look, 46f, 1260, 1000);
+            }
+            tagT.localRotation = Quaternion.identity;
+            Kit.ClearSelection();
+            Still("candado", ds + new Vector3(0.34f, 0.04f, -0.62f), ds + new Vector3(-0.1f, -0.12f, 0f), 46f, 2560, 1440);
+            yield return Shot("ui_candado", ds + new Vector3(0.45f, 0.12f, -1.05f), ds + new Vector3(0f, -0.05f, 0f));
+            Use("DS-101");
+            yield return TryStart();
+            Use("TEST-SOURCE"); Use("TERMINALS-DS-101");
+            yield return Shot("ui_mide", ds + new Vector3(0.35f, 0.05f, -1f), ds + new Vector3(-0.05f, -0.2f, 0f));
+            Use("TEST-SOURCE");
+            yield return CloseValves();
+            LockValves();
+            yield return Wait(6f);
+            Vector3 v = At("V-102");
+            Still("valvula", v + new Vector3(0.6f, 0.15f, -1f), v, 46f, 2560, 1440);
+            Vector3 b = At("BLEED-OUTLET");
+            Use("V-103");
+            yield return Wait(0.8f);
+            yield return Shot("ui_purga", b + new Vector3(-0.45f, 0.75f, -1.15f), b + new Vector3(0f, 0.35f, 0f));
+            yield return Drain();
+            Time.captureFramerate = 30;
+            Use("PI-101"); Use("BLEED-OUTLET"); Use("ZONE-CHAIN");
+            yield return Wait(6f);
+            Tablet(true, 1);
+            yield return Shot("ui_tablet", w + new Vector3(0.9f, 0.9f, -2f), w);
+            Tablet(false, 1);
+        }
+
         // ---------------------------------------------------------------- D: maqueta
 
         private static Material Flat(string hex, float smooth = 0.15f)
