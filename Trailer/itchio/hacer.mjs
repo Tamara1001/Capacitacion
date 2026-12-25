@@ -6,7 +6,7 @@ const R = path.resolve(import.meta.dirname, '../..'), SAL = path.join(R, 'Traile
 const TIPO = { html: 'text/html', jpg: 'image/jpeg', ttf: 'font/ttf' };
 const s = http.createServer((q, r) => fs.readFile(path.join(R, decodeURIComponent(q.url.split('?')[0])), (e, b) => e ? r.writeHead(404).end() : r.writeHead(200, { 'content-type': TIPO[q.url.split('.').pop()] ?? 'application/octet-stream' }).end(b)));
 await new Promise((k) => s.listen(0, '127.0.0.1', k));
-const PIEZAS = { isotipo: 'icono-512.png', logo: 'logo-claro.png', 'logo-oscuro': 'logo-oscuro.png', banner: 'banner.jpg', fondo: 'fondo-pagina.jpg', embed: 'fondo-embed.jpg', social: 'compartir.jpg', marco: '_marco.png' };
+const PIEZAS = { isotipo: 'icono-512.png', logo: 'logo-claro.png', 'logo-oscuro': 'logo-oscuro.png', banner: 'banner.jpg', fondo: 'fondo-pagina.png', embed: 'fondo-embed.jpg', social: 'compartir.jpg', marco: '_marco.png' };
 const pide = process.argv[2]?.split(',') ?? Object.keys(PIEZAS);
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--force-color-profile=srgb'] }), p = await b.newPage({ viewport: { width: 2600, height: 1500 } });
 p.on('requestfailed', (q) => console.log('falta', q.url())); p.on('response', (q) => q.status() >= 400 && !q.url().endsWith('ico') && console.log(q.status(), q.url())); p.on('pageerror', (e) => console.log('ERROR', e.message));

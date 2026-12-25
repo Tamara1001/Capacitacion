@@ -15,7 +15,8 @@
 #isotipo{width:512px;height:512px}#isotipo svg{position:absolute;inset:0;width:512px;height:512px}
 #logo,#logo-oscuro{padding:0 0 4px 0}
 #banner{width:1920px;height:560px}
-#fondo{width:2560px;height:1440px}
+#fondo{width:512px;height:512px;background:#1b1f24}
+#fondo svg{display:block}
 #embed{width:1280px;height:720px}
 #social{width:1200px;height:630px}
 #marco{width:1260px;height:1000px}
@@ -30,12 +31,24 @@ const letra=(d,w)=>`<svg viewBox="0 0 ${w} 100" fill="currentColor">${d}</svg>`;
 const logo=(a,oscuro)=>`<div class="logo" style="--a:${a}px;${oscuro?'--tinta:#1f2328':''}"><div class="s">Simulador</div><div class="l">${letra(L,59)}<svg viewBox="0 0 79 100">${candado(oscuro?'#7b838b':'#c6ccd2')}</svg>${letra(T,70)}${letra(O,73)}</div></div>`;
 const foto=(n,pos='center',size='cover',extra='')=>`<div class="foto" style="background-image:url(/Trailer/tomas/itch/${n}.jpg);background-position:${pos};background-size:${size};${extra}"></div>`;
 const capa=(b)=>`<div class="capa" style="background:${b}"></div>`;
+// Fondo de página en mosaico: 512x512, se repite sin que se note la unión. Cada símbolo se dibuja en una caja de 48x48 centrada en 0,0.
+const SIMBOLOS=[
+ '<rect x="-15" y="-3" width="30" height="23" rx="4"/><path d="M-9.500-3v-7a9.500 9.500 0 0 1 19 0v7M0 6v5"/>', // candado
+ '<path d="M5-22-12 3H-1L-5 22 12-4H1z"/>', // rayo
+ '<path d="M-12-11-5-20H5l7 9v31h-24z"/><circle cx="0" cy="-12" r="2.500"/><path d="M-6 0H6M-6 6H6M-6 12H2"/>', // etiqueta
+ '<circle r="19"/><path d="M0 0 9-9M-12 8a14.500 14.500 0 0 1-1.500-12M12 8a14.500 14.500 0 0 0 1.500-12M0-14.500v3"/><circle r="2"/>', // manómetro
+ '<path d="M-21-9 0 3-21 15zM21-9 0 3 21 15zM0 3v-17M-10-14H10"/>', // válvula
+ '<path d="M-20 10a20 20 0 0 1 40 0M-23 10H23v5H-23zM-5-9V1M5-9V1"/>', // casco
+ '<path d="M0-21c8 11 13 17 13 25a13 13 0 0 1-26 0c0-8 5-14 13-25zM-6 5a6 6 0 0 0 5 6"/>', // gota
+ '<path d="M0-19 22 18H-22zM0-6V6M0 11.500v.5"/>']; // atención
+const patron=()=>{let g='';for(let f=0;f<4;f++)for(let c=0;c<=4;c++){const x=c*128+(f%2?0:64);if(x>512)continue;const n=[0,1,2,3,5,6,7,4,2,3,0,1,7,4,5,6][f*4+c%4],giro=[-10,8,-6,12][(c%4+f)%4];g+=`<g transform="translate(${x} ${64+f*128}) rotate(${giro}) scale(1.22)">${SIMBOLOS[n]}</g>`}
+ return `<svg width="512" height="512" viewBox="0 0 512 512" fill="none" stroke="#444d57" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">${g}</svg>`};
 const P={
  isotipo:`<svg viewBox="-22.500 -24 124 124">${candado('#aeb6bd')}</svg>`,
  logo:logo(300), 'logo-oscuro':logo(300,true),
  banner:foto('banda','72% 40%','116%')+capa('linear-gradient(90deg,rgba(24,28,33,.96) 0,rgba(24,28,33,.9) 26%,rgba(24,28,33,0) 58%)')+`<div style="position:absolute;left:96px;top:92px">${logo(170)}<div class="lema" style="font-size:38px;margin-top:44px">Aprendé a bloquear una máquina<br>antes de meter las manos.</div></div>`,
- fondo:foto('sala_ancha','center','cover','filter:blur(14px) saturate(.55) brightness(.5);inset:-40px')+capa('linear-gradient(180deg,rgba(27,31,36,.55),rgba(27,31,36,.86))'),
- embed:foto('sala_ancha','center')+capa('linear-gradient(180deg,rgba(24,28,33,.78),rgba(24,28,33,.5) 60%,rgba(24,28,33,.72))')+`<div style="position:absolute;left:0;right:0;top:84px;text-align:center"><div style="text-align:left;display:inline-block">${logo(108)}</div></div>`,
+ fondo:patron(),
+ embed:foto('sala_embed','center')+capa('radial-gradient(ellipse at 50% 50%,rgba(24,28,33,.62),rgba(24,28,33,.34) 70%)'),
  social:foto('candado','62% 50%')+capa('linear-gradient(90deg,rgba(24,28,33,.95) 0,rgba(24,28,33,.86) 36%,rgba(24,28,33,0) 74%)')+`<div style="position:absolute;left:70px;top:132px">${logo(150)}<div class="lema" style="font-size:34px;margin-top:42px">Capacitación 3D de bloqueo<br>y etiquetado, en el navegador</div></div>`,
  marco:capa('linear-gradient(90deg,rgba(31,36,42,0) 34%,rgba(31,36,42,.93) 50%,#1f242a 62%)')+`<div style="position:absolute;right:52px;top:0;bottom:0;display:flex;align-items:center">${logo(182)}</div>`};
 for(const [id,h] of Object.entries(P)) document.body.insertAdjacentHTML('beforeend',`<section class="p" id="${id}">${h}</section>`);

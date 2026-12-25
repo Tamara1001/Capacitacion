@@ -76,7 +76,7 @@ Aprendé a bloquear una máquina antes de repararla. Capacitación 3D de segurid
 | Edit game → Cover image | `portada.gif` (630×500). `portada-quieta.png` si hace falta sin movimiento |
 | Edit game → Screenshots | `captura-1…` a `captura-5…`, en ese orden (itch.io recomienda entre 3 y 5) |
 | Edit theme → Banner | `banner.jpg` (reemplaza al título) |
-| Edit theme → Background | `fondo-pagina.jpg`, centrado y sin repetir |
+| Edit theme → Background | `fondo-pagina.png` (mosaico de 512×512): repetir en las dos direcciones (*Repeat / Tile*) |
 | Edit theme → Embed BG | `fondo-embed.jpg` (1280×720, lo que se ve antes de apretar *Run game*) |
 | Favicon (si tu cuenta lo ofrece) | `favicon-32.png`; en grande, `favicon-180.png` o `icono-512.png` |
 | Para otros usos | `logo-claro.png` (fondos oscuros), `logo-oscuro.png` (fondos claros), `compartir.jpg` (1200×630, redes) |

@@ -100,6 +100,7 @@ Fases y motivos en [AUDIT_V2.md](AUDIT_V2.md); decisiones en [DECISIONS.md](DECI
 - [ ] Vertical y corto del video general y de las versiones de Tera: siguen con las tomas viejas
 - [x] Web nueva (0.2.0) subida a itch.io con butler, y set de la página listo: portada GIF, logo, banner, fondos, favicon, capturas y textos ([TEXTOS.md](../Trailer/itchio/TEXTOS.md))
 - [ ] En itch.io: marcar la build nueva como jugable, cargar imágenes y textos, y enlazar el video desde YouTube (lo hace Tamara)
+- [ ] El cartel flotante "Operador" se lee al revés desde atrás del operador: hacer que mire a la cámara o que se vea de un solo lado
 - [ ] Pasar la versión del proyecto a 0.2.0 en Player Settings antes de la próxima build
 - [ ] Que Tera confirme los tres pasos, la opción de realidad virtual y la licencia de su tipografía
 
