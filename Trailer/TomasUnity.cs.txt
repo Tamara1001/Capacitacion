@@ -124,7 +124,7 @@ namespace LotoSim.Tests
             int total = Mathf.RoundToInt(secs * 30f), next = 0;
             var h = probe ? null : Encoder(Folder + name + ".mp4", 2560, 1440, "1920:1080");
             var v = probe || ui ? null : Encoder(Folder + name + "V.mp4", 1440, 2560, "1080:1920");
-            var stills = new[] { Mathf.RoundToInt(total * .12f), Mathf.RoundToInt(total * .55f), total - 6 };
+            var stills = new[] { Mathf.RoundToInt(total * .12f), Mathf.RoundToInt(total * .22f), Mathf.RoundToInt(total * .47f), Mathf.RoundToInt(total * .55f), total - 6 };
             for (int i = 0; i < total; i++)
             {
                 float t = i / 30f;
