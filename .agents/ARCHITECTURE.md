@@ -77,7 +77,7 @@ Objetivo: lógica de capacitación **desacoplada** del input y de la presentaci�
 ### Guidance
 - `HighlightTarget`: objeto resaltable; sin ids configurados su id es el nombre del GameObject (`DS-101`, `PPE-HELMET`…). Resalta con un pulso de `_EmissionColor` vía `MaterialPropertyBlock` (los materiales greybox tienen emisión habilitada en negro).
 - `GuidanceController` (sólo modo guiado): resalta los `HighlightIds` de las tareas pendientes (en pasos ordenados, sólo la siguiente) con pulso + marcador flotante; muestra fantasmas (`LotoSocket.ShowGhost`) donde se puede colocar el ítem en mano; convierte `MistakeMade` en avisos con explicación. En modo evaluación no muestra nada de esto.
-- `OperatorReactions` (globo de texto y caminata del operador: gira sólo el personaje, con el parámetro `Walking` del Animator) y `HazardEffects` (chispa única, agua por la purga) funcionan en los dos modos.
+- `OperatorReactions` (globo de texto y caminata del operador: gira sólo el personaje, con el parámetro `Walking` del Animator) y `HazardEffects` (chispa única, agua por la purga) funcionan en los dos modos. El agua la dibuja `WaterStream`: el origen del objeto es la boca del caño y el hilo cae desde ahí. Si se mueve el pico de `SM_BleedValve`, hay que mover también `WaterDrip` y `WaterJet` en `PF_PumpP101`.
 
 ### Player
 - `FirstPersonMotor` (CharacterController, WASD o flechas, Shift para caminar rápido, sin salto). Lee `Player/Move`; si llega en cero consulta `Keyboard.current` directamente (`UsedKeyboardFallback`) y, si tampoco hay teclas físicas, usa los caracteres tipeados (`UsedTextFallback`).

@@ -31,7 +31,7 @@ Regla: **amarillo = guía**, **rojo = LOTO/peligro**, **verde = OK**. No usar am
 
 ## Ambiente: Sala de bombas
 Interior ~12 × 9 m, techo 4 m. Contenido:
-- **Bomba P-101** sobre base/skid con motor, acople con guarda, carcasa, cañería de succión (izq.) y descarga (der., hacia arriba) con V-101/V-102, purga V-103 bajo carcasa con balde, manómetro PI-101.
+- **Bomba P-101** sobre base/skid con motor, acople con guarda, carcasa, cañería de succión (izq.) y descarga (der., hacia arriba) con V-101/V-102, purga V-103 bajo carcasa, con un pico que llega al centro del balde, manómetro PI-101.
 - **Tablero eléctrico** en pared con seccionador DS-101 (palanca roja, con orejas para candado) y otros 2 seccionadores de otros equipos (no interactivos, para que el usuario *identifique* el correcto por rótulo).
 - **Botonera local CS-101** en pedestal junto a la bomba (START verde, STOP rojo, luz piloto).
 - **Estación LOTO** (tablero naranja en pared) con candados, etiquetas, bloqueos de válvula y cartel con la tarjeta de LOTO.

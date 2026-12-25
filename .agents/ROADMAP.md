@@ -93,10 +93,9 @@ Fases y motivos en [AUDIT_V2.md](AUDIT_V2.md); decisiones en [DECISIONS.md](DECI
 ### Pendiente al 2026-12-25 (candado, sello, agua y video de Tera a medida)
 - [x] Escenas del video: personas bien sentadas, camiones separados y realidad virtual (guion en `Trailer/guion-tera-a-medida.txt`)
 - [x] Mirar en Unity (imágenes del 2026-12-25) los arreglos del candado (`SM_DisconnectSwitch`, `SM_SwitchLever`), del sello (`SealPart`) y del agua de la purga (`WaterStream`, `SM_BleedValve`): se ven bien
-- [ ] Antes del commit de esos arreglos (quedan en la PC): en la toma `etiqueta` no aparece el texto «PELIGRO PROHIBIDO MANIOBRAR» (`Label_PELIGRO` de `PF_DisconnectSwitch`). Al final de la toma `bloquea` sí aparece. Causa sin encontrar
-- [ ] La corrida de imágenes se cortó en `D_Maqueta`, sin causa registrada. `cadena.sh` ahora muestra lo que dice el vigilante de memoria
-- [ ] Volver a grabar las tomas, correr los 82 tests y generar la build web. Son corridas de Unity: necesitan unos 7 GB de memoria libre y ningún otro Unity abierto
-- [ ] Render horizontal del video a medida (1:13) y mostrarlo. Después de aprobado: vertical y corto
+- [x] Texto «PELIGRO PROHIBIDO MANIOBRAR» que desaparecía según el encuadre: usaba `FontStyles.Bold`, que TextMeshPro dibuja en un hijo aparte y Unity descartaba. En textos 3D, asignar la fuente `Barlow-Bold SDF` directamente
+- [x] Tomas nuevas, 82 tests en verde y build web (2026-12-25)
+- [x] Render horizontal del video a medida (1:13). Después de aprobado: vertical y corto
 - [ ] Decidir si se renderiza de nuevo el video general de itch.io, que muestra el candado y el agua viejos, y subir la web nueva
 - [ ] Que Tera confirme los tres pasos, la opción de realidad virtual y la licencia de su tipografía
 

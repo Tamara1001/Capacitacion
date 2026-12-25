@@ -17,10 +17,13 @@ namespace LotoSim.Devices
         [SerializeField]
         private bool _isCorrect;
 
-        [SerializeField, Tooltip("Dónde entra en la bomba (posición local a la caja)")]
-        private Vector3 _fittedPosition = new(2.5f, 0.6f, 0.5f);
+        [SerializeField, Tooltip("Dónde queda en la bomba, sobre el eje (posición local a la caja)")]
+        private Vector3 _fittedPosition = new(2.355f, 0.6f, 0.58f);
 
-        private const float FitSeconds = 1f;
+        [SerializeField, Tooltip("Desde dónde se lo acerca al eje, relativo a su lugar en la bomba")]
+        private Vector3 _approach = new(0f, 0.03f, -0.34f);
+
+        private const float FitSeconds = 1.1f;
 
         private static bool IsNeeded => Signals.HasFlag(PumpCasing.OpenFlag) && !Signals.HasFlag(PumpCasing.ReplacedFlag);
 
@@ -52,12 +55,20 @@ namespace LotoSim.Devices
             StartCoroutine(Fit());
         }
 
-        // El sello viaja de la caja a la bomba y queda adentro.
+        // Sale de la caja en la mano, como cualquier pieza que se recoge, y aparece frente a la bomba para entrar en el eje.
+        // Así no cruza la sala volando ni atraviesa el cuerpo de la bomba.
         private IEnumerator Fit()
         {
             foreach (var part in GetComponentsInChildren<Collider>())
                 part.enabled = false;
-            yield return Tween.MoveLocal(this, transform, _fittedPosition, transform.localRotation, FitSeconds, 0.25f);
+            foreach (Transform child in transform)
+            {
+                if (child.name.StartsWith("Label_"))
+                    child.gameObject.SetActive(false);
+            }
+            var alongShaft = Quaternion.Euler(0f, 0f, 90f);
+            transform.SetLocalPositionAndRotation(_fittedPosition + _approach, alongShaft);
+            yield return Tween.MoveLocal(this, transform, _fittedPosition, alongShaft, FitSeconds);
             gameObject.SetActive(false);
         }
     }

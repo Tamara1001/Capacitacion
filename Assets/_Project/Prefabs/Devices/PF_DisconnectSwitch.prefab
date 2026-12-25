@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 28146320575818414}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.107, y: -0.16, z: -0.085}
+  m_LocalPosition: {x: 0.034, y: -0.1535, z: -0.112}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -126,7 +126,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 5329158251549820286, guid: 6da3af68e9670a9498844842af39c616, type: 2}
+  - {fileID: -5369270348865233421, guid: 896415ea2edd87747914e7f9ef0547f4, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -176,8 +176,8 @@ MonoBehaviour:
 
     MANIOBRAR'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 6da3af68e9670a9498844842af39c616, type: 2}
-  m_sharedMaterial: {fileID: 5329158251549820286, guid: 6da3af68e9670a9498844842af39c616, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 896415ea2edd87747914e7f9ef0547f4, type: 2}
+  m_sharedMaterial: {fileID: -5369270348865233421, guid: 896415ea2edd87747914e7f9ef0547f4, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -207,7 +207,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -274,7 +274,7 @@ Transform:
   m_GameObject: {fileID: 6851682064740496923}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.107, y: -0.2, z: -0.095}
+  m_LocalPosition: {x: 0.034, y: -0.182, z: -0.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

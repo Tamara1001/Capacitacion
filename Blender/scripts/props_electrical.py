@@ -109,12 +109,11 @@ def DisconnectSwitch():
         L.text("Off", "O  OFF", 0.018, (0.082, -0.0604, -0.047), "Dark"),
         L.text("Rating", "3 x 63 A   690 V", 0.0095, (-0.07, -0.0604, -0.178), "Dark"),
     ]
-    # Orejas perforadas para el candado.
-    for k, x in enumerate((0.09, 0.125)):
-        ear = [(-0.055, -0.026), (-0.078, -0.02), (-0.088, -0.008), (-0.088, 0.008), (-0.078, 0.02), (-0.055, 0.026)]
-        parts.append(L.prism(f"Hasp{k}", ear, 0.006, (x, 0, -0.13), "Steel", "X", 0.001))
-        for s, ax in ((-1, "-X"), (1, "X")):
-            parts.append(L.lathe(f"HaspHole{k}{s}", [(0.006, 0.003), (0.006, 0.0034)], (x, -0.076, -0.13), "Dark", ax, 14))
+    # Oreja fija del candado: con la palanca en OFF, el ojo de la palanca queda al lado y el arco pasa por los dos.
+    ear = [(-0.055, -0.1045), (-0.116, -0.1045), (-0.124, -0.098), (-0.124, -0.085), (-0.116, -0.0785), (-0.055, -0.0785)]
+    parts.append(L.prism("Hasp", ear, 0.003, (0.028, 0, 0), "Steel", "X", 0.0008))
+    for s, ax in ((-1, "-X"), (1, "X")):
+        parts.append(L.lathe(f"HaspHole{s}", [(0.0055, 0.0015), (0.0055, 0.0018)], (0.028, -0.112, -0.0915), "Dark", ax, 14))
     # Prensacables de entrada y salida.
     for x in (-0.07, 0.07):
         parts.append(L.lathe(f"Gland{x}", [(0.02, 0.2), (0.02, 0.214), (0.0155, 0.216), (0.0155, 0.226), (0.0185, 0.228), (0.0185, 0.24), (0.012, 0.246)], (x, 0.012, 0), "Dark", "Z", 12))
@@ -132,6 +131,8 @@ def SwitchLever():
         L.lathe("Hub", [(0.034, 0.0), (0.034, 0.012), (0.03, 0.016), (0.02, 0.017)], (0, 0.004, 0), "Dark", "-Y", 32, 0.001),
         L.prism("Arm", arm, 0.013, (0, -0.0195, 0), "Red", "Y", 0.0025, 3),
         L.lathe("Grip", grip, (0, -0.0195, 0.112), "Red", "Z", 24),
+        # Ojo para el candado: queda vertical y mirando de costado cuando la palanca baja a OFF (150 grados).
+        L.box("LockEye", (0.003, 0.036, 0.026), (0.0111, -0.036, 0.0992), "Steel", 0.0008, rot=(0, 30, 0)),
         L.lathe("HubCap", [(0.013, 0.026), (0.013, 0.031), (0.01, 0.033)], (0, 0, 0), "Steel", "-Y", 6),
     ]
     L.join("Lever", parts, root)

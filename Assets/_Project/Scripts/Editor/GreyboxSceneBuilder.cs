@@ -461,8 +461,8 @@ namespace LotoSim.Editor
             var pivot = Empty("LeverPivot", t, new Vector3(0f, 0f, -0.07f));
             Model("SwitchLever", pivot.transform, Vector3.zero);
 
-            var padlock = Model("Padlock", t, new Vector3(0.107f, -0.16f, -0.085f), Vector3.zero, "LOTO_Padlock");
-            var tag = Model("LotoTag", t, new Vector3(0.107f, -0.2f, -0.095f), Vector3.zero, "LOTO_Tag");
+            var padlock = Model("Padlock", t, new Vector3(0.034f, -0.1535f, -0.112f), Vector3.zero, "LOTO_Padlock");
+            var tag = Model("LotoTag", t, new Vector3(0.034f, -0.182f, -0.1f), Vector3.zero, "LOTO_Tag");
             AddTagText(tag);
             FitCollider(root);
 
@@ -512,7 +512,8 @@ namespace LotoSim.Editor
         private static void AddTagText(GameObject tag)
         {
             var text = Label("PELIGRO\nNO OPERAR", tag.transform, new Vector3(0f, -0.028f, -0.003f), Vector3.zero, 0.1f, "#FFFFFF", 0.07f);
-            text.fontStyle = FontStyles.Bold;
+            // La fuente negrita va directa: con FontStyles.Bold, TextMeshPro la dibuja en un hijo con límites mal ubicados y el texto desaparece según el encuadre.
+            text.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/_Project/UI/Fonts/Barlow-Bold SDF.asset");
             var body = Label("Técnico\nOT-0427", tag.transform, new Vector3(0f, -0.085f, -0.003f), Vector3.zero, 0.09f, "#1C1F24", 0.07f);
             body.gameObject.AddComponent<TagLabel>();
         }
@@ -573,7 +574,7 @@ namespace LotoSim.Editor
 
             // Purga V-103 + balde.
             var bleed = Model("BleedValve", group, new Vector3(0.6f, 0.33f, 0.74f), Vector3.zero, "V-103");
-            var bleedHandle = Empty("HandlePivot", bleed.transform, new Vector3(0f, 0f, -0.04f), new Vector3(90f, 0f, 0f));
+            var bleedHandle = Empty("HandlePivot", bleed.transform, new Vector3(0f, 0f, -0.04f), new Vector3(-90f, 0f, 0f));
             Model("ValveHandle", bleedHandle.transform, Vector3.zero, Vector3.zero, null, 0.45f);
             FitCollider(bleed, 0.04f);
             var bleedValve = bleed.AddComponent<Valve>();
@@ -581,8 +582,8 @@ namespace LotoSim.Editor
                 ("_deviceId", "V-103"),
                 ("_displayName", "la purga V-103"),
                 ("_handle", bleedHandle.transform),
-                ("_activeEuler", new Vector3(90f, 0f, 90f)),
-                ("_inactiveEuler", new Vector3(90f, 0f, 0f)),
+                ("_activeEuler", new Vector3(0f, -90f, 90f)),
+                ("_inactiveEuler", new Vector3(-90f, 0f, 0f)),
                 ("_startsActive", false));
             FitCollider(Model("Bucket", group, new Vector3(0.6f, 0f, 0.55f)));
             IdPlate(group, "PLATE-V-103", new Vector3(1.05f, 0.6f, 0.5f), Vector3.zero, "V-103\nPurga",

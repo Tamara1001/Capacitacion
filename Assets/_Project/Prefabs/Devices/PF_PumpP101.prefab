@@ -731,6 +731,7 @@ GameObject:
   - component: {fileID: 2632372166784414867}
   - component: {fileID: 8567119711103988985}
   - component: {fileID: 8967215771735063498}
+  - component: {fileID: 5120000000000000101}
   m_Layer: 0
   m_Name: WaterDrip
   m_TagString: Untagged
@@ -747,8 +748,8 @@ Transform:
   m_GameObject: {fileID: 2256457391358088421}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.6, y: 0.2, z: 0.6}
-  m_LocalScale: {x: 0.018, y: 0.13, z: 0.018}
+  m_LocalPosition: {x: 0.6, y: 0.259, z: 0.55}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5950479849639426790}
@@ -760,7 +761,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2256457391358088421}
-  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 0}
 --- !u!23 &8967215771735063498
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -769,7 +770,7 @@ MeshRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2256457391358088421}
   m_Enabled: 1
-  m_CastShadows: 1
+  m_CastShadows: 0
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
@@ -810,6 +811,24 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &5120000000000000101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2256457391358088421}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2532635685934b739b4e3f8ae2badba6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Guidance.WaterStream
+  _radius: 0.007
+  _speed: 0.6
+  _drop: 0.23
+  _ripple: 0.16
+  _splashRate: 45
+  _splashSpeed: 0.7
 --- !u!1 &2759719594572043999
 GameObject:
   m_ObjectHideFlags: 0
@@ -1200,6 +1219,7 @@ GameObject:
   - component: {fileID: 2226259507581692167}
   - component: {fileID: 107283997087138213}
   - component: {fileID: 3188246180323565459}
+  - component: {fileID: 5120000000000000102}
   m_Layer: 0
   m_Name: WaterJet
   m_TagString: Untagged
@@ -1215,9 +1235,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4077384950414740885}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.64278764, y: 0, z: 0, w: 0.7660445}
-  m_LocalPosition: {x: 0.6, y: 0.36, z: 0.34}
-  m_LocalScale: {x: 0.06, y: 0.26, z: 0.06}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.6, y: 0.259, z: 0.55}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5950479849639426790}
@@ -1229,7 +1249,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4077384950414740885}
-  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 0}
 --- !u!23 &3188246180323565459
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1238,7 +1258,7 @@ MeshRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4077384950414740885}
   m_Enabled: 1
-  m_CastShadows: 1
+  m_CastShadows: 0
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
@@ -1279,6 +1299,24 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &5120000000000000102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4077384950414740885}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2532635685934b739b4e3f8ae2badba6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LotoSim.Runtime::LotoSim.Guidance.WaterStream
+  _radius: 0.0095
+  _speed: 4
+  _drop: 0.23
+  _ripple: 0.3
+  _splashRate: 190
+  _splashSpeed: 2.8
 --- !u!1 &4499696713687002406
 GameObject:
   m_ObjectHideFlags: 0
@@ -1501,7 +1539,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.6, y: 0, z: 0.55}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.75, y: 0.75, z: 0.75}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7755134791667084564}
