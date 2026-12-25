@@ -90,6 +90,14 @@ Fases y motivos en [AUDIT_V2.md](AUDIT_V2.md); decisiones en [DECISIONS.md](DECI
   - [x] Volver a generar la build web (2026-12-24)
 - [ ] F2 en adelante: ver AUDIT_V2.md §3
 
+### Pendiente al 2026-12-25 (candado, sello, agua y video de Tera a medida)
+- [x] Escenas del video: personas bien sentadas, camiones separados y realidad virtual (guion en `Trailer/guion-tera-a-medida.txt`)
+- [ ] Mirar en Unity los arreglos del candado (`SM_DisconnectSwitch`, `SM_SwitchLever`), del sello (`SealPart`) y del agua de la purga (`WaterStream`, `SM_BleedValve`). Hasta verlos quedan en la PC, sin commit
+- [ ] Volver a grabar las tomas, correr los 82 tests y generar la build web. Son corridas de Unity: necesitan unos 7 GB de memoria libre y ningún otro Unity abierto
+- [ ] Render horizontal del video a medida (1:13) y mostrarlo. Después de aprobado: vertical y corto
+- [ ] Decidir si se renderiza de nuevo el video general de itch.io, que muestra el candado y el agua viejos, y subir la web nueva
+- [ ] Que Tera confirme los tres pasos, la opción de realidad virtual y la licencia de su tipografía
+
 ## Backlog v2+
 - Arte: iluminación horneada, `SM_Key`, mixer de audio, íconos de UI.
 - Port VR: XR Interaction Toolkit + OpenXR, `XRInteractorAdapter`, tablet en muñeca, teleport.
