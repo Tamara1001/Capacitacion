@@ -11,6 +11,8 @@ namespace LotoSim.Devices
     {
         public const string Id = "GUARD-101";
         public const string RemovedFlag = "seal.guard.off";
+        private const float MoveSeconds = 0.8f;
+        private const float LiftMeters = 0.35f;
 
         [SerializeField, Tooltip("Dónde queda apoyado al retirarlo (posición local)")]
         private Vector3 _removedPosition;
@@ -21,6 +23,7 @@ namespace LotoSim.Devices
         private Vector3 _placedPosition;
         private Quaternion _placedRotation;
         private bool _isRemoved;
+        private Coroutine _move;
 
         public override DeviceState State => _isRemoved ? DeviceState.Open : DeviceState.Closed;
 
@@ -50,8 +53,11 @@ namespace LotoSim.Devices
             if (!_isRemoved && !WorkGate.TryAuthorize("S6.guard"))
                 return;
             _isRemoved = !_isRemoved;
-            transform.localPosition = _isRemoved ? _removedPosition : _placedPosition;
-            transform.localRotation = _isRemoved ? Quaternion.Euler(_removedEuler) : _placedRotation;
+            if (_move != null)
+                StopCoroutine(_move);
+            _move = Tween.MoveLocal(this, transform,
+                _isRemoved ? _removedPosition : _placedPosition,
+                _isRemoved ? Quaternion.Euler(_removedEuler) : _placedRotation, MoveSeconds, LiftMeters);
             if (_isRemoved)
                 Signals.RaiseFlag(RemovedFlag);
             PublishState();

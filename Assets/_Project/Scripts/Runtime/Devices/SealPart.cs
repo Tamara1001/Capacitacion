@@ -1,3 +1,4 @@
+using System.Collections;
 using LotoSim.Core;
 using LotoSim.Interaction;
 using UnityEngine;
@@ -15,6 +16,11 @@ namespace LotoSim.Devices
 
         [SerializeField]
         private bool _isCorrect;
+
+        [SerializeField, Tooltip("Dónde entra en la bomba (posición local a la caja)")]
+        private Vector3 _fittedPosition = new(2.5f, 0.6f, 0.5f);
+
+        private const float FitSeconds = 1f;
 
         private static bool IsNeeded => Signals.HasFlag(PumpCasing.OpenFlag) && !Signals.HasFlag(PumpCasing.ReplacedFlag);
 
@@ -43,6 +49,15 @@ namespace LotoSim.Devices
             }
             Signals.RaiseFlag(PumpCasing.ReplacedFlag);
             Toasts.Show("Sello nuevo colocado.", ToastKind.Success);
+            StartCoroutine(Fit());
+        }
+
+        // El sello viaja de la caja a la bomba y queda adentro.
+        private IEnumerator Fit()
+        {
+            foreach (var part in GetComponentsInChildren<Collider>())
+                part.enabled = false;
+            yield return Tween.MoveLocal(this, transform, _fittedPosition, transform.localRotation, FitSeconds, 0.25f);
             gameObject.SetActive(false);
         }
     }

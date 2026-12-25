@@ -28,7 +28,14 @@ namespace LotoSim.Guidance
         [SerializeField]
         private float _sparkSeconds = 0.12f;
 
-        private void Awake() => _spark.SetActive(false);
+        private const int SparkCount = 60;
+        private ParticleSystem _sparks;
+
+        private void Awake()
+        {
+            _sparks = BuildSparks();
+            _spark.SetActive(false);
+        }
 
         private void OnEnable() => SimEvents.Subscribe<MistakeMade>(OnMistakeMade);
 
@@ -52,8 +59,53 @@ namespace LotoSim.Guidance
         private IEnumerator SparkRoutine()
         {
             _spark.SetActive(true);
+            _sparks.Emit(SparkCount);
             yield return new WaitForSeconds(_sparkSeconds);
             _spark.SetActive(false);
+        }
+
+        /// <summary>Chispas que saltan hacia la sala y caen. Van aparte del destello, que dura mucho menos.</summary>
+        private ParticleSystem BuildSparks()
+        {
+            var holder = new GameObject("Sparks");
+            holder.transform.SetParent(_spark.transform.parent, false);
+            holder.transform.SetPositionAndRotation(_spark.transform.position, Quaternion.LookRotation(Vector3.back + Vector3.up * 0.4f));
+            var sparks = holder.AddComponent<ParticleSystem>();
+            sparks.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var main = sparks.main;
+            main.loop = false;
+            main.playOnAwake = false;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(0.25f, 0.8f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0.4f, 2.2f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.004f, 0.009f);
+            main.gravityModifier = 0.7f;
+            main.maxParticles = SparkCount;
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            var emission = sparks.emission;
+            emission.enabled = false;
+            var shape = sparks.shape;
+            shape.shapeType = ParticleSystemShapeType.Cone;
+            shape.angle = 65f;
+            shape.radius = 0.02f;
+            var size = sparks.sizeOverLifetime;
+            size.enabled = true;
+            size.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 1f, 1f, 0.2f));
+            var view = holder.GetComponent<ParticleSystemRenderer>();
+            view.renderMode = ParticleSystemRenderMode.Stretch;
+            view.velocityScale = 0.03f;
+            view.lengthScale = 2f;
+            view.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            var material = new Material(_spark.GetComponentInChildren<MeshRenderer>(true).sharedMaterial);
+            material.SetColor("_BaseColor", new Color(1f, 0.4f, 0.05f));
+            material.SetColor("_EmissionColor", new Color(1.5f, 0.45f, 0.03f));
+            view.sharedMaterial = material;
+            return sparks;
+        }
+
+        private void OnDestroy()
+        {
+            if (_sparks != null)
+                Destroy(_sparks.GetComponent<ParticleSystemRenderer>().sharedMaterial);
         }
     }
 }
