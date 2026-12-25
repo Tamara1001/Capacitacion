@@ -96,7 +96,9 @@ Fases y motivos en [AUDIT_V2.md](AUDIT_V2.md); decisiones en [DECISIONS.md](DECI
 - [x] Texto «PELIGRO PROHIBIDO MANIOBRAR» que desaparecía según el encuadre: usaba `FontStyles.Bold`, que TextMeshPro dibuja en un hijo aparte y Unity descartaba. En textos 3D, asignar la fuente `Barlow-Bold SDF` directamente
 - [x] Tomas nuevas, 82 tests en verde y build web (2026-12-25)
 - [x] Render horizontal del video a medida (1:13). Después de aprobado: vertical y corto
-- [ ] Decidir si se renderiza de nuevo el video general de itch.io, que muestra el candado y el agua viejos, y subir la web nueva
+- [x] Video general de itch.io rehecho en horizontal con el candado, el agua y la etiqueta nuevos (`Trailer/salida/Simulador-LOTO-horizontal.mp4`)
+- [ ] Vertical y corto del video general y de las versiones de Tera: siguen con las tomas viejas
+- [ ] Subir a itch.io la web nueva y el video (lo hace Tamara)
 - [ ] Que Tera confirme los tres pasos, la opción de realidad virtual y la licencia de su tipografía
 
 ## Backlog v2+
