@@ -13,6 +13,10 @@ Es una demo propia, pensada como base para producir simuladores de capacitación
 - **Pensado para clientes:** dos modos (guiado y evaluación), reporte final y adaptación automática de calidad gráfica en la web.
 - **Documentación completa** del proceso en [`.agents/`](.agents/README.md): brief, decisiones, procedimiento, arquitectura, diseño, assets y roadmap.
 
+<p align="center">
+  <img src="docs/capturas/bomba.webp" alt="La bomba centrífuga, paso 5 de 7" width="100%" />
+</p>
+
 ## Qué se practica
 Un recorrido de 5 a 10 minutos por la secuencia basada en la norma argentina (Ley 19.587 y Decreto 351/79) y en OSHA 29 CFR 1910.147, simplificada:
 
@@ -58,5 +62,5 @@ Creado por Tamara D'Angelo ([@Tamara1001](https://github.com/Tamara1001)).
 
 - Todo el contenido (código, modelos 3D, diseño del procedimiento y documentación) es © Tamara D'Angelo, **todos los derechos reservados**. El repositorio es público para que se lea y se evalúe: se puede mirar, clonar y probar localmente con ese fin, pero **no se puede copiar, modificar, redistribuir ni reutilizar** sin permiso por escrito. Ver [`LICENSE`](LICENSE).
 - Los assets de terceros (sonidos de Kenney, fuente Barlow) mantienen su propia licencia, registrada en [`.agents/ASSETS.md`](.agents/ASSETS.md).
-- Para consultas de uso, colaboración o encargos similares: tamaradangelo03@gmail.com.
+- Para consultas de uso, colaboración o encargos similares: contactotamara1001@gmail.com.
 - Es material de capacitación de demostración: no reemplaza una formación certificada en seguridad.
