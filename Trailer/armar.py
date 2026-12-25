@@ -117,6 +117,34 @@ def tera():
     return {'titulo': 'Simulador LOTO, por Tera', 'modo': 'cine', 'fps': 30, 'estilo': {'fuente': 'marca-tera/bariol.woff2', 'css': 'marca-tera/estilo.css', 'fondo': '#d6d0c8', 'texto': '#23272e', 'acento': '#5b51a3', 'cartel': '#f1ede8', 'cartelTexto': '#23272e', 'forma': 'tarjeta'},
             'musica': {'sintetica': 'institucional', 'bpm': 100}, 'escenas': E}
 
+def tres(id, dur, pagina, textos, que, num=None, son=()):
+    """Escena 3D propia (tera3d/), la misma página para apaisado y vertical."""
+    E = [{'t': t, 'dur': d, 'texto': x, 'pos': 'abajo-izq', **({'num': num} if num else {})} for t, d, x in textos]
+    return {'id': id, 'que': que, 'dur': dur, 'entra': 'fundido', 'cursor': False, 'fuente': {'tipo': 'html', 'archivo': f'tera3d/{pagina}.html'}, 'textos': E,
+            'vertical': {'fuente': {'tipo': 'html', 'archivo': f'tera3d/{pagina}.html'}, 'textos': [{**x, 'pos': 'abajo'} for x in E]}, 'sonidos': [{'t': round(t, 2), 'fx': f, 'vol': v} for t, f, v in son]}
+
+def medida():
+    """Tera vende simuladores a medida: el jefe ve qué gana, cómo se hace y que sirve para su rubro. La bomba es sólo el ejemplo."""
+    E = [
+     esc('chispa', 'chispa', 4.8, .2, 'Hay errores que no conviene\naprender *en el trabajo*', .3, que='Alguien baja una palanca y saltan chispas',
+         son=[(0, zumbido('motor_a', 1.4), .5), (1.4, LEVA, .9), (1.42, sfx('SFX_Spark.wav'), .9)]),
+     esc('reaccion', 'reaccion', 4.6, .3, 'En un simulador, *se corrigen*', 1.2, que='El compañero le explica qué hizo mal'),
+     esc('detiene', 'detiene', 3.4, .4, 'Tu gente practica *sin riesgo*', .3, que='Ahora lo hace bien: para la máquina', son=[(0, zumbido('motor_b', 1.2), .5), (1.2, sfx('SFX_Button.ogg'), 1)]),
+     esc('bloquea', 'bloquea', 3.4, 1.4, 'Repite *hasta que le sale*', .3, que='Corta la corriente y pone el candado', son=[(1.3, CANDADO, 1), (2.6, ETIQ, .9)]),
+     esc('trabaja', 'trabaja', 3.8, 1.5, 'Y llega *preparada*', .3, que='Hace el trabajo', son=[(.7, sfx('SFX_ValveTurn_1.ogg'), .8), (1.5, sfx('SFX_PickUp_0.ogg'), .9), (2.4, 'fx:golpe', .3)]),
+     placa('giro', 3.8, 0, 'Placa con las cintas de Tera', titulo='Hacemos el simulador\nde tu proceso', bajada='Tera · Cooperativa de Tecnología'),
+     tres('papel', 4.6, 'papel', [(.4, 3.9, 'Nos mostrás *cómo se trabaja*')], 'Un instructivo sobre la mesa: se van tildando los pasos', 1, [(.9 + i * .55, 'toque', .45) for i in range(5)]),
+     esc('arma', 'arma', 5, 0, 'Lo armamos *en 3D*', .5, num=2, entra='fundido', que='La máquina en maqueta gris se arma pieza por pieza', son=[(.5, 'fx:golpe', .35), (1.3, 'fx:golpe', .4), (2.1, 'fx:golpe', .45), (3.2, 'fx:impacto', .5)]),
+     esc('color', 'medida', 4.2, .6, 'Con *tus equipos*', 1.1, entra='fundido', que='La maqueta toma color y queda como el equipo real', son=[(1, 'fx:aparece', .5)]),
+     tres('navegador', 6.2, 'navegador', [(.5, 5.3, 'Tu equipo practica *desde el navegador*')], 'De una pantalla a tres puestos de práctica', 3),
+     tres('rubros', 12.6, 'rubros', [(.7, 3.2, 'Tu *depósito*'), (4.9, 3.2, 'Tu *línea de producción*'), (9.1, 3.2, 'Tu *obra*')], 'La misma maqueta cambia de rubro: depósito, línea de producción y obra', None,
+          [x for i in range(3) for x in ((i * 4.2 + .45, 'golpe', .4), (i * 4.2 + .8, 'golpe', .35), (i * 4.2 + 1.3, 'aparece', .45))]),
+     tres('datos', 5.8, 'datos', [(.4, 2.4, 'Y cada práctica *deja sus datos*'), (3.1, 2.5, 'Puntaje, tiempo *y errores*')], 'Quien está a cargo mira el informe de una práctica', None, [(.3, 'campana', .3)]),
+     placa('cierre', 5, 3, 'Marca y una sola acción', titulo='Capacitaciones a medida', bajada='Tera · Cooperativa de Tecnología', boton='Contanos tu proceso')]
+    for e in E:
+        if e['id'] == 'rubros': e['entra'] = 'corte' # dos maquetas encimadas se confunden
+    return {**{k: v for k, v in tera().items() if k != 'escenas'}, 'titulo': 'Capacitaciones a medida, por Tera', 'escenas': E}
+
 # La voz entra apenas se ve la escena; si una frase no entra, avisa para alargar la escena.
 ENTRA = {'arma': [.6, 4.05, 6.25, 8.45], 'chispa': [1.75], 'reaccion': [.9], 'purga': [.6], 'remate': [.4], 'verde': [1.5], 'reporte': [1.2]}
 def locutar(p):
@@ -128,7 +156,7 @@ def locutar(p):
         voz.append({'escena': e['id'], 't': t, 'archivo': f['archivo']})
     p['voz'] = voz
 
-for n, p in (('plan.json', general()), ('plan-tera.json', tera())):
+for n, p in (('plan.json', general()), ('plan-tera.json', tera()), ('plan-tera-medida.json', medida())):
     for e in p['escenas']:
         if e.get('corto'): e['corto'] = {'dur': CORTO[e['id']]}
     if n == 'plan-tera.json' and os.path.exists('tomas/voz/frases.json'): locutar(p)

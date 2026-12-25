@@ -1,0 +1,677 @@
+{
+ "titulo": "Capacitaciones a medida, por Tera",
+ "modo": "cine",
+ "fps": 30,
+ "estilo": {
+  "fuente": "marca-tera/bariol.woff2",
+  "css": "marca-tera/estilo.css",
+  "fondo": "#d6d0c8",
+  "texto": "#23272e",
+  "acento": "#5b51a3",
+  "cartel": "#f1ede8",
+  "cartelTexto": "#23272e",
+  "forma": "tarjeta"
+ },
+ "musica": {
+  "sintetica": "institucional",
+  "bpm": 100
+ },
+ "escenas": [
+  {
+   "id": "chispa",
+   "que": "Alguien baja una palanca y saltan chispas",
+   "dur": 4.8,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/chispa.mp4",
+    "desde": 0.2
+   },
+   "cursor": false,
+   "textos": [
+    {
+     "t": 0.3,
+     "texto": "Hay errores que no conviene\naprender *en el trabajo*",
+     "pos": "abajo-izq",
+     "dur": 4.2
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "video",
+     "archivo": "tomas/final/chispaV.mp4",
+     "desde": 0.2
+    },
+    "textos": [
+     {
+      "t": 0.3,
+      "texto": "Hay errores que no conviene\naprender *en el trabajo*",
+      "pos": "abajo",
+      "dur": 4.2
+     }
+    ]
+   },
+   "sonidos": [
+    {
+     "t": 0,
+     "archivo": "tomas/sonidos/motor_a.wav",
+     "vol": 0.5
+    },
+    {
+     "t": 1.4,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_SwitchLever_0.ogg",
+     "vol": 0.9
+    },
+    {
+     "t": 1.42,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_Spark.wav",
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "id": "reaccion",
+   "que": "El compañero le explica qué hizo mal",
+   "dur": 4.6,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/reaccion.mp4",
+    "desde": 0.3
+   },
+   "cursor": false,
+   "textos": [
+    {
+     "t": 1.2,
+     "texto": "En un simulador, *se corrigen*",
+     "pos": "abajo-izq",
+     "dur": 3.1
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "video",
+     "archivo": "tomas/final/reaccionV.mp4",
+     "desde": 0.3
+    },
+    "textos": [
+     {
+      "t": 1.2,
+      "texto": "En un simulador, *se corrigen*",
+      "pos": "abajo",
+      "dur": 3.1
+     }
+    ]
+   }
+  },
+  {
+   "id": "detiene",
+   "que": "Ahora lo hace bien: para la máquina",
+   "dur": 3.4,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/detiene.mp4",
+    "desde": 0.4
+   },
+   "cursor": false,
+   "textos": [
+    {
+     "t": 0.3,
+     "texto": "Tu gente practica *sin riesgo*",
+     "pos": "abajo-izq",
+     "dur": 2.8
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "video",
+     "archivo": "tomas/final/detieneV.mp4",
+     "desde": 0.4
+    },
+    "textos": [
+     {
+      "t": 0.3,
+      "texto": "Tu gente practica *sin riesgo*",
+      "pos": "abajo",
+      "dur": 2.8
+     }
+    ]
+   },
+   "sonidos": [
+    {
+     "t": 0,
+     "archivo": "tomas/sonidos/motor_b.wav",
+     "vol": 0.5
+    },
+    {
+     "t": 1.2,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_Button.ogg",
+     "vol": 1
+    }
+   ]
+  },
+  {
+   "id": "bloquea",
+   "que": "Corta la corriente y pone el candado",
+   "dur": 3.4,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/bloquea.mp4",
+    "desde": 1.4
+   },
+   "cursor": false,
+   "textos": [
+    {
+     "t": 0.3,
+     "texto": "Repite *hasta que le sale*",
+     "pos": "abajo-izq",
+     "dur": 2.8
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "video",
+     "archivo": "tomas/final/bloqueaV.mp4",
+     "desde": 1.4
+    },
+    "textos": [
+     {
+      "t": 0.3,
+      "texto": "Repite *hasta que le sale*",
+      "pos": "abajo",
+      "dur": 2.8
+     }
+    ]
+   },
+   "sonidos": [
+    {
+     "t": 1.3,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_PadlockClose_0.ogg",
+     "vol": 1
+    },
+    {
+     "t": 2.6,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_TagAttach_0.ogg",
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "id": "trabaja",
+   "que": "Hace el trabajo",
+   "dur": 3.8,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/trabaja.mp4",
+    "desde": 1.5
+   },
+   "cursor": false,
+   "textos": [
+    {
+     "t": 0.3,
+     "texto": "Y llega *preparada*",
+     "pos": "abajo-izq",
+     "dur": 3.2
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "video",
+     "archivo": "tomas/final/trabajaV.mp4",
+     "desde": 1.5
+    },
+    "textos": [
+     {
+      "t": 0.3,
+      "texto": "Y llega *preparada*",
+      "pos": "abajo",
+      "dur": 3.2
+     }
+    ]
+   },
+   "sonidos": [
+    {
+     "t": 0.7,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_ValveTurn_1.ogg",
+     "vol": 0.8
+    },
+    {
+     "t": 1.5,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_PickUp_0.ogg",
+     "vol": 0.9
+    },
+    {
+     "t": 2.4,
+     "fx": "golpe",
+     "vol": 0.3
+    }
+   ]
+  },
+  {
+   "id": "giro",
+   "que": "Placa con las cintas de Tera",
+   "dur": 3.8,
+   "entra": "fundido",
+   "cursor": false,
+   "fuente": {
+    "tipo": "placa",
+    "titulo": "Hacemos el simulador\nde tu proceso",
+    "bajada": "Tera · Cooperativa de Tecnología",
+    "fondo": {
+     "tipo": "clip",
+     "archivo": "tomas/cintas",
+     "desde": 0,
+     "desenfoque": 0,
+     "brillo": 1
+    }
+   },
+   "vertical": {
+    "fuente": {
+     "tipo": "placa",
+     "titulo": "Hacemos el simulador\nde tu proceso",
+     "bajada": "Tera · Cooperativa de Tecnología",
+     "fondo": {
+      "tipo": "clip",
+      "archivo": "tomas/cintas",
+      "desde": 0,
+      "desenfoque": 0,
+      "brillo": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "papel",
+   "que": "Un instructivo sobre la mesa: se van tildando los pasos",
+   "dur": 4.6,
+   "entra": "fundido",
+   "cursor": false,
+   "fuente": {
+    "tipo": "html",
+    "archivo": "tera3d/papel.html"
+   },
+   "textos": [
+    {
+     "t": 0.4,
+     "dur": 3.9,
+     "texto": "Nos mostrás *cómo se trabaja*",
+     "pos": "abajo-izq",
+     "num": 1
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "html",
+     "archivo": "tera3d/papel.html"
+    },
+    "textos": [
+     {
+      "t": 0.4,
+      "dur": 3.9,
+      "texto": "Nos mostrás *cómo se trabaja*",
+      "pos": "abajo",
+      "num": 1
+     }
+    ]
+   },
+   "sonidos": [
+    {
+     "t": 0.9,
+     "fx": "toque",
+     "vol": 0.45
+    },
+    {
+     "t": 1.45,
+     "fx": "toque",
+     "vol": 0.45
+    },
+    {
+     "t": 2.0,
+     "fx": "toque",
+     "vol": 0.45
+    },
+    {
+     "t": 2.55,
+     "fx": "toque",
+     "vol": 0.45
+    },
+    {
+     "t": 3.1,
+     "fx": "toque",
+     "vol": 0.45
+    }
+   ]
+  },
+  {
+   "id": "arma",
+   "que": "La máquina en maqueta gris se arma pieza por pieza",
+   "dur": 5,
+   "entra": "fundido",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/arma.mp4",
+    "desde": 0
+   },
+   "cursor": false,
+   "textos": [
+    {
+     "t": 0.5,
+     "texto": "Lo armamos *en 3D*",
+     "pos": "abajo-izq",
+     "dur": 4.2,
+     "num": 2
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "video",
+     "archivo": "tomas/final/armaV.mp4",
+     "desde": 0
+    },
+    "textos": [
+     {
+      "t": 0.5,
+      "texto": "Lo armamos *en 3D*",
+      "pos": "abajo",
+      "dur": 4.2,
+      "num": 2
+     }
+    ]
+   },
+   "sonidos": [
+    {
+     "t": 0.5,
+     "fx": "golpe",
+     "vol": 0.35
+    },
+    {
+     "t": 1.3,
+     "fx": "golpe",
+     "vol": 0.4
+    },
+    {
+     "t": 2.1,
+     "fx": "golpe",
+     "vol": 0.45
+    },
+    {
+     "t": 3.2,
+     "fx": "impacto",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "id": "color",
+   "que": "La maqueta toma color y queda como el equipo real",
+   "dur": 4.2,
+   "entra": "fundido",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/final/medida.mp4",
+    "desde": 0.6
+   },
+   "cursor": false,
+   "textos": [
+    {
+     "t": 1.1,
+     "texto": "Con *tus equipos*",
+     "pos": "abajo-izq",
+     "dur": 2.8
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "video",
+     "archivo": "tomas/final/medidaV.mp4",
+     "desde": 0.6
+    },
+    "textos": [
+     {
+      "t": 1.1,
+      "texto": "Con *tus equipos*",
+      "pos": "abajo",
+      "dur": 2.8
+     }
+    ]
+   },
+   "sonidos": [
+    {
+     "t": 1,
+     "fx": "aparece",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "id": "navegador",
+   "que": "De una pantalla a tres puestos de práctica",
+   "dur": 6.2,
+   "entra": "fundido",
+   "cursor": false,
+   "fuente": {
+    "tipo": "html",
+    "archivo": "tera3d/navegador.html"
+   },
+   "textos": [
+    {
+     "t": 0.5,
+     "dur": 5.3,
+     "texto": "Tu equipo practica *desde el navegador*",
+     "pos": "abajo-izq",
+     "num": 3
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "html",
+     "archivo": "tera3d/navegador.html"
+    },
+    "textos": [
+     {
+      "t": 0.5,
+      "dur": 5.3,
+      "texto": "Tu equipo practica *desde el navegador*",
+      "pos": "abajo",
+      "num": 3
+     }
+    ]
+   },
+   "sonidos": []
+  },
+  {
+   "id": "rubros",
+   "que": "La misma maqueta cambia de rubro: depósito, línea de producción y obra",
+   "dur": 12.6,
+   "entra": "corte",
+   "cursor": false,
+   "fuente": {
+    "tipo": "html",
+    "archivo": "tera3d/rubros.html"
+   },
+   "textos": [
+    {
+     "t": 0.7,
+     "dur": 3.2,
+     "texto": "Tu *depósito*",
+     "pos": "abajo-izq"
+    },
+    {
+     "t": 4.9,
+     "dur": 3.2,
+     "texto": "Tu *línea de producción*",
+     "pos": "abajo-izq"
+    },
+    {
+     "t": 9.1,
+     "dur": 3.2,
+     "texto": "Tu *obra*",
+     "pos": "abajo-izq"
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "html",
+     "archivo": "tera3d/rubros.html"
+    },
+    "textos": [
+     {
+      "t": 0.7,
+      "dur": 3.2,
+      "texto": "Tu *depósito*",
+      "pos": "abajo"
+     },
+     {
+      "t": 4.9,
+      "dur": 3.2,
+      "texto": "Tu *línea de producción*",
+      "pos": "abajo"
+     },
+     {
+      "t": 9.1,
+      "dur": 3.2,
+      "texto": "Tu *obra*",
+      "pos": "abajo"
+     }
+    ]
+   },
+   "sonidos": [
+    {
+     "t": 0.45,
+     "fx": "golpe",
+     "vol": 0.4
+    },
+    {
+     "t": 0.8,
+     "fx": "golpe",
+     "vol": 0.35
+    },
+    {
+     "t": 1.3,
+     "fx": "aparece",
+     "vol": 0.45
+    },
+    {
+     "t": 4.65,
+     "fx": "golpe",
+     "vol": 0.4
+    },
+    {
+     "t": 5.0,
+     "fx": "golpe",
+     "vol": 0.35
+    },
+    {
+     "t": 5.5,
+     "fx": "aparece",
+     "vol": 0.45
+    },
+    {
+     "t": 8.85,
+     "fx": "golpe",
+     "vol": 0.4
+    },
+    {
+     "t": 9.2,
+     "fx": "golpe",
+     "vol": 0.35
+    },
+    {
+     "t": 9.7,
+     "fx": "aparece",
+     "vol": 0.45
+    }
+   ]
+  },
+  {
+   "id": "datos",
+   "que": "Quien está a cargo mira el informe de una práctica",
+   "dur": 5.8,
+   "entra": "fundido",
+   "cursor": false,
+   "fuente": {
+    "tipo": "html",
+    "archivo": "tera3d/datos.html"
+   },
+   "textos": [
+    {
+     "t": 0.4,
+     "dur": 2.4,
+     "texto": "Y cada práctica *deja sus datos*",
+     "pos": "abajo-izq"
+    },
+    {
+     "t": 3.1,
+     "dur": 2.5,
+     "texto": "Puntaje, tiempo *y errores*",
+     "pos": "abajo-izq"
+    }
+   ],
+   "vertical": {
+    "fuente": {
+     "tipo": "html",
+     "archivo": "tera3d/datos.html"
+    },
+    "textos": [
+     {
+      "t": 0.4,
+      "dur": 2.4,
+      "texto": "Y cada práctica *deja sus datos*",
+      "pos": "abajo"
+     },
+     {
+      "t": 3.1,
+      "dur": 2.5,
+      "texto": "Puntaje, tiempo *y errores*",
+      "pos": "abajo"
+     }
+    ]
+   },
+   "sonidos": [
+    {
+     "t": 0.3,
+     "fx": "campana",
+     "vol": 0.3
+    }
+   ]
+  },
+  {
+   "id": "cierre",
+   "que": "Marca y una sola acción",
+   "dur": 5,
+   "entra": "fundido",
+   "cursor": false,
+   "fuente": {
+    "tipo": "placa",
+    "titulo": "Capacitaciones a medida",
+    "bajada": "Tera · Cooperativa de Tecnología",
+    "boton": "Contanos tu proceso",
+    "fondo": {
+     "tipo": "clip",
+     "archivo": "tomas/cintas",
+     "desde": 3,
+     "desenfoque": 0,
+     "brillo": 1
+    }
+   },
+   "vertical": {
+    "fuente": {
+     "tipo": "placa",
+     "titulo": "Capacitaciones a medida",
+     "bajada": "Tera · Cooperativa de Tecnología",
+     "boton": "Contanos tu proceso",
+     "fondo": {
+      "tipo": "clip",
+      "archivo": "tomas/cintas",
+      "desde": 3,
+      "desenfoque": 0,
+      "brillo": 1
+     }
+    }
+   }
+  }
+ ]
+}
