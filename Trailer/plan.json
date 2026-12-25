@@ -1,0 +1,557 @@
+{
+ "titulo": "Simulador LOTO",
+ "modo": "cine",
+ "fps": 30,
+ "estilo": {
+  "fondo": "#1f2328",
+  "texto": "#f3f1ec",
+  "acento": "#f2be2e",
+  "cartel": "#23272e",
+  "cartelTexto": "#f3f1ec",
+  "forma": "tarjeta",
+  "fuente": "marca/Barlow-SemiBold.ttf",
+  "css": "marca/estilo.css"
+ },
+ "musica": {
+  "sintetica": "tension",
+  "bpm": 92
+ },
+ "escenas": [
+  {
+   "id": "chispa",
+   "que": "Primera persona: la bomba en marcha, la mano baja la palanca del tablero. Salta una chispa",
+   "dur": 4.6,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/borrador/chispa.mp4",
+    "desde": 0
+   },
+   "locucion": "Cortó la corriente con la bomba en marcha.",
+   "textos": [
+    {
+     "t": 2.1,
+     "dur": 2.2,
+     "texto": "Cortó sin *parar la bomba*",
+     "pos": "abajo-izq"
+    }
+   ],
+   "corto": true,
+   "camara": [
+    {
+     "t": 0,
+     "x": 0.5,
+     "y": 0.5,
+     "z": 1.02
+    },
+    {
+     "t": 4.6,
+     "x": 0.5,
+     "y": 0.5,
+     "z": 1.1
+    }
+   ],
+   "sonidos": [
+    {
+     "t": 1.6,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_SwitchLever_0.ogg",
+     "vol": 0.9
+    },
+    {
+     "t": 1.7,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_Spark.wav",
+     "vol": 1
+    }
+   ]
+  },
+  {
+   "id": "reaccion",
+   "que": "El operador se da vuelta y avisa en su globo: «¡Eso hizo chispa! Primero parala con STOP»",
+   "dur": 4.6,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/borrador/reaccion.mp4",
+    "desde": 0
+   },
+   "locucion": "En una planta, ese error lastima. Acá, se explica.",
+   "textos": [
+    {
+     "t": 1.6,
+     "dur": 2.7,
+     "texto": "Acá el error *se explica*",
+     "pos": "abajo"
+    }
+   ],
+   "corto": true,
+   "camara": [
+    {
+     "t": 0,
+     "x": 0.5,
+     "y": 0.5,
+     "z": 1.02
+    },
+    {
+     "t": 4.6,
+     "x": 0.5,
+     "y": 0.5,
+     "z": 1.1
+    }
+   ],
+   "sonidos": []
+  },
+  {
+   "id": "titulo",
+   "que": "La toma de la chispa retrocede y queda la sala entera. Título",
+   "dur": 4,
+   "entra": "barrido",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/borrador/titulo.mp4",
+    "desde": 0
+   },
+   "locucion": "Simulador de bloqueo y etiquetado.",
+   "textos": [
+    {
+     "t": 1.4,
+     "dur": 2.3,
+     "texto": "Simulador LOTO",
+     "pos": "centro",
+     "estilo": "gigante"
+    }
+   ],
+   "corto": true,
+   "camara": [
+    {
+     "t": 0,
+     "x": 0.5,
+     "y": 0.5,
+     "z": 1.02
+    },
+    {
+     "t": 4,
+     "x": 0.5,
+     "y": 0.5,
+     "z": 1.1
+    }
+   ],
+   "sonidos": [
+    {
+     "t": 0,
+     "fx": "reversa",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "id": "avisa",
+   "que": "Habla con el operador y elige qué decirle entre tres mensajes",
+   "dur": 4.8,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/borrador/avisa.mp4",
+    "desde": 0
+   },
+   "locucion": "Primero, avisar.",
+   "textos": [
+    {
+     "t": 0.6,
+     "dur": 3.9,
+     "texto": "Primero, *avisar*",
+     "pos": "abajo",
+     "num": 1
+    }
+   ],
+   "camara": [
+    {
+     "t": 0,
+     "x": 0.5,
+     "y": 0.6,
+     "z": 1.5
+    },
+    {
+     "t": 4.8,
+     "x": 0.5,
+     "y": 0.6,
+     "z": 1.58
+    }
+   ],
+   "sonidos": [
+    {
+     "t": 2.6,
+     "archivo": "../Assets/_Project/Audio/UI/UI_Click.ogg",
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "id": "detiene",
+   "que": "Aprieta STOP en la botonera y la bomba se frena",
+   "dur": 4.4,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/borrador/detiene.mp4",
+    "desde": 0
+   },
+   "locucion": "Detener la bomba.",
+   "textos": [
+    {
+     "t": 0.5,
+     "dur": 3.6,
+     "texto": "Detener la *bomba*",
+     "pos": "arriba-der",
+     "num": 2
+    }
+   ],
+   "camara": [
+    {
+     "t": 0,
+     "x": 0.5,
+     "y": 0.5,
+     "z": 1.02
+    },
+    {
+     "t": 4.4,
+     "x": 0.5,
+     "y": 0.5,
+     "z": 1.1
+    }
+   ],
+   "sonidos": [
+    {
+     "t": 0.5,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_Button.ogg",
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "id": "bloquea",
+   "que": "Baja la palanca, sin chispa, y cierra el candado: clic",
+   "dur": 4.6,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/borrador/bloquea.mp4",
+    "desde": 0
+   },
+   "locucion": "Cortar y bloquear.",
+   "textos": [
+    {
+     "t": 0.6,
+     "dur": 3.7,
+     "texto": "Cortar y *bloquear*",
+     "pos": "abajo-izq",
+     "num": 3
+    }
+   ],
+   "corto": true,
+   "camara": [
+    {
+     "t": 0,
+     "x": 0.5,
+     "y": 0.5,
+     "z": 1.02
+    },
+    {
+     "t": 4.6,
+     "x": 0.5,
+     "y": 0.5,
+     "z": 1.1
+    }
+   ],
+   "sonidos": [
+    {
+     "t": 1.5,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_SwitchLever_1.ogg",
+     "vol": 0.9
+    },
+    {
+     "t": 2.6,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_PadlockClose_0.ogg",
+     "vol": 1
+    }
+   ]
+  },
+  {
+   "id": "etiqueta",
+   "que": "La etiqueta de cerca: PELIGRO, PROHIBIDO MANIOBRAR, con su nombre y el motivo",
+   "dur": 3.8,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/borrador/etiqueta.mp4",
+    "desde": 0
+   },
+   "locucion": "La llave la tiene quien trabaja.",
+   "textos": [
+    {
+     "t": 0.7,
+     "dur": 2.8,
+     "texto": "La llave la tiene *quien trabaja*",
+     "pos": "abajo-izq"
+    }
+   ],
+   "camara": [
+    {
+     "t": 0,
+     "x": 0.5,
+     "y": 0.5,
+     "z": 1.05
+    },
+    {
+     "t": 3.8,
+     "x": 0.5,
+     "y": 0.45,
+     "z": 1.35
+    }
+   ],
+   "sonidos": [
+    {
+     "t": 0.3,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_TagAttach_0.ogg",
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "id": "mide",
+   "que": "Prueba el detector, mide en los bornes: sin tensión",
+   "dur": 4.8,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/borrador/mide.mp4",
+    "desde": 0
+   },
+   "locucion": "Comprobar que no hay tensión.",
+   "textos": [
+    {
+     "t": 0.6,
+     "dur": 3.9,
+     "texto": "Comprobar que *no hay tensión*",
+     "pos": "abajo-der",
+     "num": 4
+    }
+   ],
+   "camara": [
+    {
+     "t": 0,
+     "x": 0.66,
+     "y": 0.345,
+     "z": 1.46
+    },
+    {
+     "t": 4.8,
+     "x": 0.66,
+     "y": 0.345,
+     "z": 1.52
+    }
+   ],
+   "sonidos": [
+    {
+     "t": 1.8,
+     "archivo": "../Assets/_Project/Audio/UI/UI_Confirm.ogg",
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "id": "purga",
+   "que": "Abre la purga, sale el agua y el manómetro baja de 4 bar a cero",
+   "dur": 5.4,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/borrador/purga.mp4",
+    "desde": 0
+   },
+   "locucion": "Bajar la presión a cero.",
+   "textos": [
+    {
+     "t": 3,
+     "dur": 2.1,
+     "texto": "Presión en *cero*",
+     "pos": "arriba-der",
+     "num": 5
+    }
+   ],
+   "corto": true,
+   "camara": [
+    {
+     "t": 0,
+     "x": 0.5,
+     "y": 0.5,
+     "z": 1.02
+    },
+    {
+     "t": 5.4,
+     "x": 0.5,
+     "y": 0.5,
+     "z": 1.1
+    }
+   ],
+   "sonidos": [
+    {
+     "t": 1.2,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_WaterBleed.wav",
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "id": "trabaja",
+   "que": "Recién ahora saca el protector y cambia el sello de la bomba",
+   "dur": 5,
+   "entra": "corte",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/borrador/trabaja.mp4",
+    "desde": 0
+   },
+   "locucion": "Y recién ahora, trabajar.",
+   "textos": [
+    {
+     "t": 0.7,
+     "dur": 4.0,
+     "texto": "Recién ahora, *trabajar*",
+     "pos": "abajo-izq",
+     "num": 6
+    }
+   ],
+   "camara": [
+    {
+     "t": 0,
+     "x": 0.5,
+     "y": 0.5,
+     "z": 1.02
+    },
+    {
+     "t": 5,
+     "x": 0.5,
+     "y": 0.5,
+     "z": 1.1
+    }
+   ],
+   "sonidos": [
+    {
+     "t": 2.5,
+     "archivo": "../Assets/_Project/Audio/SFX/SFX_PickUp_0.ogg",
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "id": "reporte",
+   "que": "El reporte final: puntaje, tiempo y la chispa del principio anotada como error",
+   "dur": 5.2,
+   "entra": "fundido",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/borrador/reporte.mp4",
+    "desde": 0
+   },
+   "locucion": "Al final, cada error queda registrado.",
+   "textos": [
+    {
+     "t": 2.2,
+     "dur": 2.7,
+     "texto": "Cada error *queda registrado*",
+     "pos": "abajo-der"
+    }
+   ],
+   "corto": true,
+   "camara": [
+    {
+     "t": 0,
+     "x": 0.5,
+     "y": 0.5,
+     "z": 1
+    },
+    {
+     "t": 1,
+     "x": 0.5,
+     "y": 0.5,
+     "z": 1
+    },
+    {
+     "t": 2.2,
+     "x": 0.5,
+     "y": 0.4,
+     "z": 1.24
+    },
+    {
+     "t": 5.2,
+     "x": 0.5,
+     "y": 0.4,
+     "z": 1.28
+    }
+   ],
+   "sonidos": [
+    {
+     "t": 0.2,
+     "archivo": "../Assets/_Project/Audio/UI/UI_Report.ogg",
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "id": "medida",
+   "que": "La cámara gira alrededor de la bomba: del modelo gris al equipo terminado",
+   "dur": 5.4,
+   "entra": "fundido",
+   "fuente": {
+    "tipo": "video",
+    "archivo": "tomas/borrador/medida.mp4",
+    "desde": 0
+   },
+   "locucion": "Se puede hacer con tu equipo y tu procedimiento.",
+   "textos": [
+    {
+     "t": 1.4,
+     "dur": 3.7,
+     "texto": "Tu equipo. *Tu procedimiento.*",
+     "pos": "arriba-izq"
+    }
+   ],
+   "camara": [
+    {
+     "t": 0,
+     "x": 0.5,
+     "y": 0.5,
+     "z": 1.02
+    },
+    {
+     "t": 5.4,
+     "x": 0.5,
+     "y": 0.5,
+     "z": 1.1
+    }
+   ],
+   "sonidos": [
+    {
+     "t": 1.6,
+     "fx": "aparece",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "id": "cierre",
+   "que": "Cierre: pregunta y dónde probarlo",
+   "dur": 4,
+   "entra": "fundido",
+   "corto": true,
+   "locucion": "¿Qué tarea necesitás enseñar?",
+   "fuente": {
+    "tipo": "placa",
+    "titulo": "¿Qué tarea necesitás enseñar?",
+    "bajada": "Capacitaciones 3D a medida",
+    "boton": "tamara1001.itch.io/capacitacion-loto",
+    "chica": "Demo con un procedimiento simplificado"
+   }
+  }
+ ]
+}
